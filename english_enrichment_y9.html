@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Power of Language – Y9 English Enrichment</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Karla:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #faf6ef;
+  --surface: #f5ede0;
+  --card:    #fffdf8;
+  --card2:   #f5ede0;
+  --border:  #d9c8b0;
+  --ink:     #1a1209;
+  --muted:   #7a6548;
+  --crimson: #8b1a1a;
+  --crimson-l:#fdf0f0;
+  --gold:    #b8860b;
+  --gold-l:  #fdf8e8;
+  --teal:    #1a5c5c;
+  --teal-l:  #eaf5f5;
+  --plum:    #5c1a5c;
+  --plum-l:  #f5eaf5;
+  --moss:    #2d5016;
+  --moss-l:  #eef5ea;
+  --navy:    #1a1a5c;
+  --navy-l:  #eaeaf5;
+
+  --l1c:#8b1a1a; --l1l:#fdf0f0;
+  --l2c:#b8860b; --l2l:#fdf8e8;
+  --l3c:#1a5c5c; --l3l:#eaf5f5;
+  --l4c:#5c1a5c; --l4l:#f5eaf5;
+  --l5c:#2d5016; --l5l:#eef5ea;
+  --l6c:#1a1a5c; --l6l:#eaeaf5;
+
+  --radius:10px;
+  --shadow:0 2px 20px rgba(26,18,9,0.09);
+  --ff-display:'Cormorant Garamond',serif;
+  --ff-body:   'Karla',sans-serif;
+  --ff-mono:   'Courier Prime',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--ff-body);
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+}
+
+/* ── MASTHEAD ── */
+.hero{
+  background:var(--ink);
+  color:var(--bg);
+  padding:0;
+  position:relative;overflow:hidden;
+}
+.hero-rule{height:6px;background:repeating-linear-gradient(90deg,var(--crimson) 0,var(--crimson) 33%,var(--gold) 33%,var(--gold) 66%,var(--teal) 66%,var(--teal) 100%);}
+.hero-inner{padding:52px 24px 44px;text-align:center;position:relative;}
+.hero-inner::before{
+  content:'"';
+  position:absolute;left:24px;top:20px;
+  font-family:var(--ff-display);font-size:200px;
+  color:rgba(255,255,255,0.04);line-height:1;
+  pointer-events:none;
+}
+.hero-vol{font-family:var(--ff-mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:16px;}
+.hero h1{
+  font-family:var(--ff-display);
+  font-size:clamp(36px,7vw,72px);
+  font-weight:700;line-height:1.0;
+  margin-bottom:10px;
+  letter-spacing:-0.5px;
+}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-rule2{width:80px;height:2px;background:var(--crimson);margin:16px auto;}
+.hero-deck{
+  font-family:var(--ff-display);font-style:italic;
+  font-size:clamp(16px,2.5vw,22px);
+  color:rgba(255,255,255,0.7);
+  max-width:560px;margin:0 auto 28px;line-height:1.6;
+}
+.hero-credits{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:16px;
+  font-family:var(--ff-mono);font-size:11px;color:rgba(255,255,255,0.35);
+  letter-spacing:1px;text-transform:uppercase;
+}
+
+/* ── NAV ── */
+nav{
+  background:var(--card);border-bottom:2px solid var(--ink);
+  display:flex;overflow-x:auto;scrollbar-width:none;
+  position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(26,18,9,0.1);
+}
+nav::-webkit-scrollbar{display:none;}
+.nav-tab{
+  flex-shrink:0;padding:14px 18px;border:none;background:none;
+  font-family:var(--ff-body);font-size:12px;font-weight:700;
+  color:var(--muted);cursor:pointer;
+  border-bottom:3px solid transparent;margin-bottom:-2px;
+  transition:all 0.2s;white-space:nowrap;
+  display:flex;align-items:center;gap:7px;
+  letter-spacing:0.3px;
+}
+.nav-tab:hover{color:var(--ink);}
+.nav-tab.active{color:var(--crimson);border-bottom-color:var(--crimson);}
+.nt-check{display:none;color:var(--moss);font-size:10px;}
+.nav-tab.visited .nt-check{display:inline;}
+
+/* ── MAIN ── */
+main{max-width:960px;margin:0 auto;padding:44px 16px 100px;}
+.panel{display:none;animation:fadeUp 0.35s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ── LESSON BANNER ── */
+.lesson-banner{
+  border-radius:var(--radius);padding:0;margin-bottom:28px;
+  overflow:hidden;border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.lb-rule{height:5px;}
+.lb-body{padding:28px 32px;display:flex;align-items:flex-start;gap:20px;}
+.lb-icon{font-size:44px;flex-shrink:0;}
+.lb-meta .lb-tag{font-family:var(--ff-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.lb-meta h2{font-family:var(--ff-display);font-size:clamp(22px,4vw,32px);font-weight:700;line-height:1.1;margin-bottom:7px;}
+.lb-meta p{font-size:14px;line-height:1.7;max-width:520px;color:#4a3820;}
+.lb-out{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,0.06);border-radius:5px;padding:4px 12px;font-family:var(--ff-mono);font-size:11px;font-weight:700;margin-top:10px;letter-spacing:0.3px;color:var(--ink);}
+
+/* ── CARD ── */
+.card{background:var(--card);border-radius:var(--radius);padding:26px;margin-bottom:20px;border:1px solid var(--border);box-shadow:var(--shadow);}
+.card h3{font-family:var(--ff-display);font-size:21px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px;color:var(--ink);}
+.card p{font-size:14px;line-height:1.85;color:#3a2810;margin-bottom:12px;}
+.card p:last-child{margin-bottom:0;}
+.card p strong{color:var(--ink);font-weight:700;}
+.card p em{font-style:italic;font-family:var(--ff-display);}
+
+/* ── PULL QUOTE ── */
+.pull-quote{
+  border-left:4px solid var(--crimson);
+  padding:14px 20px;margin:16px 0;
+  background:var(--crimson-l);border-radius:0 8px 8px 0;
+}
+.pq-text{font-family:var(--ff-display);font-style:italic;font-size:17px;line-height:1.5;color:var(--crimson);margin-bottom:6px;}
+.pq-attr{font-family:var(--ff-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+
+/* ── CALLOUT BOXES ── */
+.fbox{border-radius:9px;padding:15px 19px;margin:13px 0;border-left:3px solid;}
+.fbox .fb-tag{font-family:var(--ff-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;}
+.fbox p{font-size:14px;line-height:1.75;margin:0;color:#3a2810;}
+.fbox p strong{color:var(--ink);}
+.fbox p em{font-style:italic;font-family:var(--ff-display);}
+.fbox.crim{border-color:var(--crimson);background:var(--crimson-l);} .fbox.crim .fb-tag{color:var(--crimson);}
+.fbox.gold{border-color:var(--gold);background:var(--gold-l);}       .fbox.gold .fb-tag{color:var(--gold);}
+.fbox.teal{border-color:var(--teal);background:var(--teal-l);}       .fbox.teal .fb-tag{color:var(--teal);}
+.fbox.plum{border-color:var(--plum);background:var(--plum-l);}       .fbox.plum .fb-tag{color:var(--plum);}
+.fbox.moss{border-color:var(--moss);background:var(--moss-l);}       .fbox.moss .fb-tag{color:var(--moss);}
+.fbox.navy{border-color:var(--navy);background:var(--navy-l);}       .fbox.navy .fb-tag{color:var(--navy);}
+
+/* ── OBJECTIVES ── */
+.objectives{background:var(--gold-l);border:1px solid var(--gold);border-radius:var(--radius);padding:18px 22px;margin-bottom:22px;}
+.objectives h4{font-family:var(--ff-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.obj-row{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#3a2810;margin-bottom:8px;line-height:1.5;}
+.obj-row:last-child{margin-bottom:0;}
+.obj-n{width:22px;height:22px;background:var(--ink);color:var(--bg);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+
+/* ── ACTIVITY ── */
+.activity{border-radius:var(--radius);padding:22px;margin-bottom:20px;border:2px dashed var(--gold);background:var(--gold-l);}
+.act-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.act-hdr h3{font-family:var(--ff-display);font-size:19px;font-weight:700;color:var(--ink);}
+.act-tag{background:var(--ink);color:var(--bg);border-radius:5px;padding:2px 10px;font-size:10px;font-weight:700;font-family:var(--ff-body);text-transform:uppercase;letter-spacing:1px;}
+.activity p{font-size:14px;line-height:1.75;color:#3a2810;margin-bottom:10px;}
+.activity p:last-child{margin-bottom:0;}
+
+/* ── FRAMING COMPARE ── */
+.framing-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:560px){.framing-pair{grid-template-columns:1fr;}}
+.framing-box{border-radius:8px;padding:16px;border:1px solid var(--border);background:var(--card);cursor:pointer;transition:all 0.2s;user-select:none;}
+.framing-box:hover:not(.fb-open){border-color:var(--ink);transform:translateY(-2px);}
+.fb-headline{font-family:var(--ff-display);font-size:17px;font-weight:700;line-height:1.3;margin-bottom:8px;}
+.fb-source{font-family:var(--ff-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.fb-analysis{display:none;font-size:13px;color:#3a2810;line-height:1.7;padding-top:12px;border-top:1px solid var(--border);margin-top:8px;}
+.fb-analysis.show{display:block;animation:fadeUp 0.3s ease;}
+.fb-verdict{font-size:11px;font-weight:700;padding:4px 10px;border-radius:5px;margin-top:8px;display:inline-block;font-family:var(--ff-mono);}
+.fv-pro{background:var(--crimson-l);color:var(--crimson);border:1px solid rgba(139,26,26,0.25);}
+.fv-anti{background:var(--teal-l);color:var(--teal);border:1px solid rgba(26,92,92,0.25);}
+.fv-neutral{background:var(--gold-l);color:var(--gold);border:1px solid rgba(184,134,11,0.25);}
+
+/* ── RHETORIC ANALYSER ── */
+.speech-card{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:18px;margin-bottom:12px;cursor:pointer;transition:all 0.2s;user-select:none;}
+.speech-card:hover:not(.sc-open){border-color:var(--crimson);transform:translateY(-2px);}
+.sc-title{font-family:var(--ff-display);font-size:16px;font-weight:700;margin-bottom:3px;}
+.sc-who{font-family:var(--ff-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.sc-excerpt{font-family:var(--ff-display);font-style:italic;font-size:14px;color:#3a2810;line-height:1.6;border-left:3px solid var(--crimson);padding-left:12px;margin-bottom:10px;}
+.sc-analysis{display:none;padding-top:12px;border-top:1px solid var(--border);margin-top:8px;}
+.sc-analysis.show{display:block;animation:fadeUp 0.3s ease;}
+.rhetoric-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.rp{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;font-family:var(--ff-mono);}
+.rp-ethos{background:var(--crimson-l);color:var(--crimson);border:1px solid rgba(139,26,26,0.3);}
+.rp-pathos{background:var(--plum-l);color:var(--plum);border:1px solid rgba(92,26,92,0.3);}
+.rp-logos{background:var(--navy-l);color:var(--navy);border:1px solid rgba(26,26,92,0.3);}
+.sc-breakdown{font-size:13px;color:#3a2810;line-height:1.7;}
+
+/* ── STORY BUILDER ── */
+.hero-journey{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px;}
+.hj-stage{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;cursor:pointer;transition:all 0.2s;user-select:none;text-align:center;}
+.hj-stage:hover:not(.hjs-open){border-color:var(--teal);transform:translateY(-2px);}
+.hj-icon{font-size:24px;margin-bottom:6px;}
+.hj-name{font-family:var(--ff-display);font-size:13px;font-weight:700;margin-bottom:3px;}
+.hj-num{font-family:var(--ff-mono);font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;}
+.hj-detail{display:none;font-size:12px;color:#3a2810;line-height:1.6;text-align:left;padding-top:8px;border-top:1px solid var(--border);margin-top:6px;}
+.hj-detail.show{display:block;animation:fadeUp 0.3s ease;}
+.hj-example{font-style:italic;font-family:var(--ff-display);color:var(--teal);font-size:12px;margin-top:5px;}
+
+/* ── ETYMOLOGY EXPLORER ── */
+.etym-word{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:18px;margin-bottom:12px;cursor:pointer;transition:all 0.2s;user-select:none;}
+.etym-word:hover:not(.ew-open){border-color:var(--moss);transform:translateY(-2px);}
+.ew-word{font-family:var(--ff-display);font-size:24px;font-weight:700;margin-bottom:4px;}
+.ew-modern{font-size:13px;color:var(--muted);margin-bottom:8px;font-family:var(--ff-mono);}
+.ew-history{display:none;font-size:14px;color:#3a2810;line-height:1.8;padding-top:12px;border-top:1px solid var(--border);margin-top:8px;}
+.ew-history.show{display:block;animation:fadeUp 0.3s ease;}
+.ew-timeline{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+.ew-step{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#3a2810;line-height:1.5;}
+.ew-year{font-family:var(--ff-mono);font-size:11px;font-weight:700;color:var(--moss);white-space:nowrap;padding-top:1px;min-width:70px;}
+
+/* ── VOICE COMPARISON ── */
+.voice-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+@media(max-width:560px){.voice-pair{grid-template-columns:1fr;}}
+.voice-box{border-radius:8px;padding:16px;border:1px solid var(--border);}
+.voice-box.dominant{background:var(--navy-l);border-color:var(--navy);}
+.voice-box.marginalised{background:var(--plum-l);border-color:var(--plum);}
+.vb-label{font-family:var(--ff-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-weight:700;}
+.dominant .vb-label{color:var(--navy);}
+.marginalised .vb-label{color:var(--plum);}
+.vb-text{font-family:var(--ff-display);font-style:italic;font-size:14px;line-height:1.7;color:#3a2810;}
+
+/* ── QUIZ ── */
+.quiz-q{margin-bottom:18px;}
+.qq-text{font-size:15px;font-weight:600;margin-bottom:10px;color:var(--ink);line-height:1.4;}
+.quiz-opts{display:flex;flex-direction:column;gap:7px;}
+.quiz-opt{padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;transition:all 0.18s;background:var(--card);display:flex;align-items:center;gap:10px;user-select:none;color:#3a2810;}
+.quiz-opt:hover:not(.qlocked){border-color:var(--ink);}
+.quiz-opt .qb{width:23px;height:23px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:var(--muted);}
+.quiz-opt.qok{border-color:var(--moss);background:var(--moss-l);color:var(--moss);}
+.quiz-opt.qok .qb{background:var(--moss);color:white;}
+.quiz-opt.qno{border-color:var(--crimson);background:var(--crimson-l);color:var(--crimson);}
+.quiz-opt.qno .qb{background:var(--crimson);color:white;}
+.quiz-fb{font-size:13px;font-weight:700;margin-top:7px;min-height:16px;}
+.quiz-fb.qgood{color:var(--moss);}
+.quiz-fb.qbad{color:var(--crimson);}
+
+/* ── WORKSHEET ── */
+.worksheet{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;margin-bottom:20px;box-shadow:var(--shadow);}
+.ws-header{padding:14px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.ws-icon{font-size:22px;}
+.ws-header h3{font-family:var(--ff-display);font-size:18px;font-weight:700;color:var(--ink);}
+.ws-header p{font-size:12px;color:var(--muted);margin-top:2px;}
+.ws-body{padding:22px;}
+.ws-field{margin-bottom:18px;}
+.ws-field:last-child{margin-bottom:0;}
+.ws-field label{display:block;font-family:var(--ff-mono);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.ws-hint{font-size:12px;color:#a09070;font-style:italic;display:block;margin-bottom:7px;font-family:var(--ff-display);}
+.ws-field textarea,.ws-field input[type=text]{width:100%;padding:11px 14px;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;font-family:var(--ff-body);font-size:14px;color:var(--ink);resize:vertical;transition:border-color 0.2s;}
+.ws-field textarea:focus,.ws-field input[type=text]:focus{outline:none;border-color:var(--crimson);background:white;}
+.ws-field textarea::placeholder,.ws-field input[type=text]::placeholder{color:#c0a880;}
+.ws-field textarea{min-height:80px;}
+.ws-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:540px){.ws-row{grid-template-columns:1fr;}}
+
+/* ── GLOSSARY ── */
+.gl-row{display:grid;grid-template-columns:160px 1fr;gap:0;border-bottom:1px solid var(--border);padding:10px 0;align-items:start;}
+.gl-row:last-child{border-bottom:none;}
+.gl-term{font-family:var(--ff-display);font-size:15px;font-weight:700;color:var(--crimson);padding-right:14px;line-height:1.4;padding-top:8px;font-style:italic;}
+.gl-def{width:100%;padding:8px 12px;background:var(--bg);border:1.5px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:13px;color:var(--ink);resize:none;min-height:46px;transition:border-color 0.2s;}
+.gl-def:focus{outline:none;border-color:var(--crimson);}
+.gl-def::placeholder{color:#c0a880;}
+@media(max-width:520px){.gl-row{grid-template-columns:1fr;gap:6px;}}
+
+/* ── STARTER CHIPS ── */
+.s-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.s-chip{background:var(--card);border:1.5px solid var(--border);color:#3a2810;border-radius:6px;padding:4px 11px;font-size:12px;cursor:pointer;transition:all 0.15s;font-family:var(--ff-body);}
+.s-chip:hover{border-color:var(--crimson);background:var(--crimson-l);color:var(--crimson);}
+
+/* ── CHECKLIST ── */
+.cl-item{display:flex;align-items:center;gap:12px;padding:11px 15px;background:var(--card);border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.18s;font-size:14px;font-weight:500;user-select:none;color:#3a2810;margin-bottom:8px;}
+.cl-item:hover{border-color:var(--crimson);}
+.cl-item.checked{border-color:var(--moss);background:var(--moss-l);color:var(--moss);}
+.cl-box{width:22px;height:22px;border:1.5px solid var(--border);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all 0.18s;}
+.cl-item.checked .cl-box{background:var(--moss);border-color:var(--moss);color:white;}
+
+/* ── SPECTRUM ── */
+.spec-wrap{margin:14px 0;}
+.spec-q{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.4;}
+.spec-row{display:flex;align-items:center;gap:12px;}
+.spec-row input[type=range]{flex:1;accent-color:var(--crimson);}
+.spec-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px;}
+.spec-val{font-family:var(--ff-mono);font-size:18px;font-weight:700;color:var(--crimson);min-width:44px;text-align:center;}
+
+/* ── WRITING EDITOR ── */
+.writing-editor{background:white;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:20px;box-shadow:var(--shadow);}
+.we-header{background:var(--ink);color:var(--bg);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.we-title{font-family:var(--ff-display);font-size:16px;font-weight:700;font-style:italic;}
+.we-wordcount{font-family:var(--ff-mono);font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:1px;}
+.we-toolbar{background:var(--card2);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.we-tool{background:white;border:1px solid var(--border);border-radius:5px;padding:4px 10px;font-family:var(--ff-mono);font-size:11px;cursor:pointer;transition:all 0.15s;color:var(--ink);}
+.we-tool:hover{background:var(--ink);color:white;border-color:var(--ink);}
+.we-textarea{width:100%;padding:24px 28px;border:none;font-family:var(--ff-display);font-size:17px;line-height:1.9;color:var(--ink);resize:vertical;min-height:200px;background:white;}
+.we-textarea:focus{outline:none;}
+.we-textarea::placeholder{color:#c0a880;font-style:italic;}
+.we-footer{background:var(--card2);padding:10px 20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.we-craft-note{font-size:12px;color:var(--muted);font-family:var(--ff-display);font-style:italic;}
+
+/* ── NEWSPAPER REWRITE ── */
+.newspaper-rewrite{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+@media(max-width:560px){.newspaper-rewrite{grid-template-columns:1fr;}}
+.nr-box{border-radius:9px;overflow:hidden;border:1px solid var(--border);}
+.nr-masthead{padding:10px 14px;display:flex;align-items:center;gap:8px;}
+.nr-masthead.pro-framing{background:var(--crimson);color:white;}
+.nr-masthead.anti-framing{background:var(--teal);color:white;}
+.nr-paper-name{font-family:var(--ff-display);font-size:14px;font-weight:700;font-style:italic;}
+.nr-stance{font-family:var(--ff-mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;opacity:0.7;margin-left:auto;}
+.nr-body{padding:14px;}
+.nr-label{font-family:var(--ff-mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.nr-textarea{width:100%;padding:8px;background:var(--bg);border:1.5px solid var(--border);border-radius:7px;font-family:var(--ff-display);font-size:14px;font-weight:600;resize:none;line-height:1.4;color:var(--ink);}
+.nr-textarea:focus{outline:none;border-color:var(--crimson);}
+.nr-textarea::placeholder{color:#c0a880;font-weight:400;}
+.nr-body-text{width:100%;padding:8px;background:var(--bg);border:1.5px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:13px;resize:vertical;min-height:80px;color:var(--ink);line-height:1.6;}
+.nr-body-text:focus{outline:none;border-color:var(--crimson);}
+.nr-body-text::placeholder{color:#c0a880;}
+
+/* ── FINAL PIECE ── */
+.final-piece{background:white;border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;margin-bottom:20px;box-shadow:var(--shadow);}
+.fp-header{background:var(--ink);color:white;padding:16px 24px;}
+.fp-label{font-family:var(--ff-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:6px;}
+.fp-title-input{width:100%;background:transparent;border:none;font-family:var(--ff-display);font-size:24px;font-weight:700;color:white;font-style:italic;}
+.fp-title-input:focus{outline:1px dashed rgba(255,255,255,0.3);border-radius:3px;}
+.fp-title-input::placeholder{color:rgba(255,255,255,0.25);}
+.fp-byline{font-family:var(--ff-mono);font-size:11px;color:rgba(255,255,255,0.4);margin-top:6px;letter-spacing:1px;}
+.fp-body{padding:28px 32px;}
+.fp-textarea{width:100%;border:none;font-family:var(--ff-display);font-size:17px;line-height:2.0;color:var(--ink);resize:none;min-height:280px;background:white;}
+.fp-textarea:focus{outline:none;}
+.fp-textarea::placeholder{color:#c0a880;font-style:italic;}
+.fp-footer{background:var(--card2);padding:12px 24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.fp-wc{font-family:var(--ff-mono);font-size:11px;color:var(--muted);}
+.fp-genre{font-family:var(--ff-display);font-style:italic;font-size:13px;color:var(--muted);}
+
+/* ── SEARCH TASK ── */
+.search-task{background:var(--teal-l);border:1px solid var(--teal);border-radius:var(--radius);padding:20px;margin-bottom:20px;}
+.st-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(26,92,92,0.2);}
+.st-hdr h4{font-family:var(--ff-display);font-size:18px;font-weight:700;color:var(--ink);}
+.sn{width:30px;height:30px;background:var(--teal);color:white;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.s-steps{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
+.s-step{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#1a3a3a;line-height:1.5;}
+.ss-n{width:19px;height:19px;background:var(--teal);color:white;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:7px;border:none;font-family:var(--ff-body);font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-ink{background:var(--ink);color:var(--bg);}
+.btn-ink:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(26,18,9,0.25);}
+.btn-crimson{background:var(--crimson);color:white;}
+.btn-crimson:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(139,26,26,0.3);}
+.btn-outline{background:transparent;border:2px solid var(--ink);color:var(--ink);}
+.btn-outline:hover{background:var(--ink);color:var(--bg);}
+.btn-ghost{background:var(--card2);border:1.5px solid var(--border);color:var(--muted);}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink);}
+.btn-sm{padding:7px 14px;font-size:12px;}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+
+/* ── END CARD ── */
+.end-card{border-radius:var(--radius);padding:32px;text-align:center;margin-top:8px;background:var(--ink);color:var(--bg);}
+.end-card .ee{font-size:48px;margin-bottom:12px;}
+.end-card h3{font-family:var(--ff-display);font-size:26px;font-weight:700;font-style:italic;margin-bottom:8px;}
+.end-card p{font-size:14px;color:rgba(255,255,255,0.6);max-width:420px;margin:0 auto 20px;line-height:1.7;}
+
+@media(max-width:600px){.lb-body{padding:20px;flex-direction:column;}.lb-icon{font-size:34px;}}
+</style>
+</head>
+<body>
+
+<!-- ══ MASTHEAD ══ -->
+<header class="hero">
+  <div class="hero-rule"></div>
+  <div class="hero-inner">
+    <div class="hero-vol">Y9 Enrichment · 6 Lessons · English Language &amp; Literature</div>
+    <h1>The Power of <em>Language</em></h1>
+    <div class="hero-rule2"></div>
+    <div class="hero-deck">Words are not neutral. They frame, persuade, silence, reveal and deceive. Six lessons in how language actually works — and how to use it with intention.</div>
+    <div class="hero-credits">
+      <span>📰 Framing &amp; Connotation</span>
+      <span>🎭 Rhetoric</span>
+      <span>📖 Narrative Structure</span>
+      <span>🔇 Voice &amp; Power</span>
+      <span>🌱 Language Change</span>
+      <span>✍️ Your Voice</span>
+    </div>
+  </div>
+  <div class="hero-rule"></div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <button class="nav-tab active" onclick="goTo('l1',this)" data-panel="l1"><span class="nt-check">✓</span>📰 L1: Framing</button>
+  <button class="nav-tab" onclick="goTo('l2',this)" data-panel="l2"><span class="nt-check">✓</span>🎭 L2: Rhetoric</button>
+  <button class="nav-tab" onclick="goTo('l3',this)" data-panel="l3"><span class="nt-check">✓</span>📖 L3: Story Structure</button>
+  <button class="nav-tab" onclick="goTo('l4',this)" data-panel="l4"><span class="nt-check">✓</span>🔇 L4: Voice &amp; Power</button>
+  <button class="nav-tab" onclick="goTo('l5',this)" data-panel="l5"><span class="nt-check">✓</span>🌱 L5: Language Change</button>
+  <button class="nav-tab" onclick="goTo('l6',this)" data-panel="l6"><span class="nt-check">✓</span>✍️ L6: Your Voice</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════
+  L1: FRAMING AND CONNOTATION
+═══════════════════════════════ -->
+<div class="panel active" id="panel-l1">
+  <div class="lesson-banner">
+    <div class="lb-rule" style="background:var(--l1c);"></div>
+    <div class="lb-body">
+      <div class="lb-icon">📰</div>
+      <div class="lb-meta">
+        <div class="lb-tag">Lesson 1 of 6</div>
+        <h2>The Words We Choose — Framing &amp; Connotation</h2>
+        <p>The same fact, told two different ways, produces two completely different realities. Language doesn't just describe the world — it shapes how we think about it.</p>
+        <div class="lb-out">📋 Output: Rewrite the Same Story Twice</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand the difference between denotation and connotation</div>
+    <div class="obj-row"><div class="obj-n">2</div>Recognise how framing changes meaning without lying</div>
+    <div class="obj-row"><div class="obj-n">3</div>Analyse real newspaper headlines for framing techniques</div>
+    <div class="obj-row"><div class="obj-n">4</div>Write the same story from two opposing framings</div>
+  </div>
+
+  <div class="card">
+    <h3>📰 Denotation and Connotation</h3>
+    <p>Every word has two layers of meaning. The <strong>denotation</strong> is the dictionary definition — the literal meaning. The <strong>connotation</strong> is everything else the word carries: its emotional weight, its associations, the assumptions it smuggles in.</p>
+    <div class="fbox crim"><div class="fb-tag">Classic Example</div><p>Consider three words: <em>slender, thin, gaunt.</em> All three denote roughly the same thing — a person with low body weight. But their connotations are completely different. Slender suggests elegance and attractiveness. Thin is neutral. Gaunt suggests illness, deprivation, something frightening. A journalist choosing between these three words is making a political choice about how to frame a person.</p></div>
+    <div class="fbox gold"><div class="fb-tag">George Orwell — "Politics and the English Language" (1946)</div><p>Orwell argued that vague, imprecise language is the enemy of clear thought — and that those in power deliberately exploit this. His examples remain shockingly current: <em>"pacification"</em> for bombing villages, <em>"transfer of population"</em> for forced displacement, <em>"elimination of unreliable elements"</em> for killing people. <strong>The euphemism is not just linguistic — it is moral.</strong> Language that obscures action obscures responsibility.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Framing — The Same Fact, Different Realities</h3>
+    <p>Framing is the selection of certain aspects of reality and making them more prominent in a communication. You frame a story not just with word choice, but with what you include, what you omit, what you lead with, and whose voice you quote.</p>
+    <div class="fbox teal"><div class="fb-tag">Practical Example — Immigration</div><p>Consider these framings of identical statistics:<br><br>
+    <em>Frame A:</em> "Immigration surges to record high as borders overwhelmed."<br>
+    <em>Frame B:</em> "Net migration reaches record levels as UK labour market attracts skilled workers."<br>
+    <em>Frame C:</em> "Record numbers flee war and poverty seeking safety in UK."<br><br>
+    Same number. Three completely different stories. Three different emotional responses. Three different policy implications. None of them is technically lying.</p></div>
+    <div class="fbox plum"><div class="fb-tag">The Sapir-Whorf Hypothesis</div><p>Linguists Benjamin Lee Whorf and Edward Sapir proposed that the language you speak shapes the thoughts you can think. In its strong form this is probably too extreme — but evidence supports a weaker version: the words available to you influence how you perceive and categorise experience. If you only have one word for a concept, you process it differently than if you have five. <strong>Vocabulary is power.</strong></p></div>
+  </div>
+
+  <!-- FRAMING COMPARE ACTIVITY -->
+  <div class="activity">
+    <div class="act-hdr"><h3>📰 Activity — Spot the Framing</h3><div class="act-tag">Interactive</div></div>
+    <p>Each pair below shows two headlines covering <em>identical events</em>. Click each to reveal the framing techniques being used. How does each version position the reader?</p>
+    <div id="framing-container"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card">
+    <h3>❓ Quick Check</h3>
+    <div class="quiz-q">
+      <div class="qq-text">1. What is the difference between denotation and connotation?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>Denotation is for adjectives; connotation is for verbs</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">B</div>Denotation is the literal dictionary meaning; connotation is the emotional and cultural associations a word carries</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">C</div>Connotation is the literal meaning; denotation is the metaphorical meaning</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+    <div class="quiz-q">
+      <div class="qq-text">2. Orwell argued that vague political language serves what function?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>It makes complex ideas more accessible to ordinary people</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">B</div>It is simply a sign of poor writing that should be corrected</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">C</div>It deliberately obscures action and responsibility, allowing those in power to avoid accountability</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO: REWRITE THE STORY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Rewrite the Same Story Twice</h3><p>Same facts. Two completely different framings. No lying allowed.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>Your news story — the bare facts (keep this neutral)</label>
+        <span class="ws-hint">Choose a real current story, or use: "A protest took place in the city centre. 200 people attended. Three windows were broken. Police made 5 arrests."</span>
+        <textarea placeholder="The facts: [number] people [did X] in [place] on [date]. [What happened]. [Outcome]."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="newspaper-rewrite">
+    <div class="nr-box">
+      <div class="nr-masthead pro-framing">
+        <div class="nr-paper-name">The Chronicle</div>
+        <div class="nr-stance">Sympathetic framing</div>
+      </div>
+      <div class="nr-body">
+        <div class="nr-label">Headline</div>
+        <textarea class="nr-textarea" rows="2" placeholder="Write a headline sympathetic to the protesters…"></textarea>
+        <div class="nr-label" style="margin-top:10px;">Opening paragraph</div>
+        <textarea class="nr-body-text" placeholder="Hundreds of passionate campaigners gathered…"></textarea>
+        <div class="nr-label" style="margin-top:10px;">Word choices used — and why</div>
+        <textarea class="nr-body-text" rows="2" placeholder="I used words like... because they connote..."></textarea>
+      </div>
+    </div>
+    <div class="nr-box">
+      <div class="nr-masthead anti-framing">
+        <div class="nr-paper-name">The Tribune</div>
+        <div class="nr-stance">Critical framing</div>
+      </div>
+      <div class="nr-body">
+        <div class="nr-label">Headline</div>
+        <textarea class="nr-textarea" rows="2" placeholder="Write a headline critical of the protesters…"></textarea>
+        <div class="nr-label" style="margin-top:10px;">Opening paragraph</div>
+        <textarea class="nr-body-text" placeholder="Rioters descended on the city centre…"></textarea>
+        <div class="nr-label" style="margin-top:10px;">Word choices used — and why</div>
+        <textarea class="nr-body-text" rows="2" placeholder="I used words like... because they connote..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">🤔</div><div><h3>Reflection</h3></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>Which was harder to write — and what does that tell you?</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The harder version to write was... because ')">The harder version…</div>
+          <div class="s-chip" onclick="sApp(this,'This tells me that my own default framing tends to be ')">My default framing…</div>
+        </div>
+        <textarea placeholder="I found it harder to write the... version because..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>What does this exercise reveal about how we should read the news?</label>
+        <textarea placeholder="This exercise shows that when reading news we should..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 1</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Denotation</div><textarea class="gl-def" placeholder="Denotation is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Connotation</div><textarea class="gl-def" placeholder="Connotation is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Framing</div><textarea class="gl-def" placeholder="Framing in language means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Euphemism</div><textarea class="gl-def" placeholder="A euphemism is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row"><button class="btn btn-crimson" onclick="goTo('l2',getTab('l2'))">Next: Rhetoric →</button></div>
+</div>
+
+<!-- ═══════════════════════════════
+  L2: RHETORIC
+═══════════════════════════════ -->
+<div class="panel" id="panel-l2">
+  <div class="lesson-banner">
+    <div class="lb-rule" style="background:var(--l2c);"></div>
+    <div class="lb-body">
+      <div class="lb-icon">🎭</div>
+      <div class="lb-meta">
+        <div class="lb-tag">Lesson 2 of 6</div>
+        <h2>Rhetoric — The Ancient Art of Persuasion</h2>
+        <p>Aristotle identified three modes of persuasion 2,400 years ago. They are still present in every political speech, every advertisement, and every argument you will ever have.</p>
+        <div class="lb-out">📋 Output: Rhetorical Analysis + Your Own Persuasive Piece</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand ethos, pathos and logos — and how they work together</div>
+    <div class="obj-row"><div class="obj-n">2</div>Analyse real speeches for rhetorical technique</div>
+    <div class="obj-row"><div class="obj-n">3</div>Know six specific rhetorical devices and be able to use them</div>
+    <div class="obj-row"><div class="obj-n">4</div>Write a short persuasive piece using at least three rhetorical techniques deliberately</div>
+  </div>
+
+  <div class="card">
+    <h3>🏛️ Aristotle's Three Modes of Persuasion</h3>
+    <div class="fbox crim"><div class="fb-tag">Ethos — The Appeal to Character</div><p>Ethos establishes the speaker's credibility, authority and trustworthiness. Why should the audience listen to you? <em>"As a doctor with 20 years' experience…"</em> builds ethos through expertise. <em>"As a parent, I know exactly how you feel…"</em> builds ethos through shared experience. Without ethos, even a strong argument struggles — we distrust speakers we don't trust as people.</p></div>
+    <div class="fbox gold"><div class="fb-tag">Pathos — The Appeal to Emotion</div><p>Pathos engages the audience's emotions — fear, hope, anger, pride, love, pity. The most powerful political speeches almost always anchor their argument in a single human story before presenting data. <em>"I want to tell you about Maria, a nurse from Wigan who…"</em> is pathos. We are moved by the particular before we can be persuaded by the general.</p></div>
+    <div class="fbox navy"><div class="fb-tag">Logos — The Appeal to Logic</div><p>Logos is the rational argument: evidence, statistics, logical reasoning. <em>"Research shows that this policy reduced crime by 18%."</em> Logos alone is rarely sufficient — we are not purely rational beings. But without logos, an argument is all feeling with no foundation. The most effective rhetoric combines all three.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🔧 Six Rhetorical Devices — Your Toolkit</h3>
+    <div class="fbox crim"><div class="fb-tag">Anaphora</div><p>Repetition of a word or phrase at the beginning of successive clauses. Creates rhythm, emphasis, and memorability. Martin Luther King: <em>"I have a dream… I have a dream… I have a dream."</em> Churchill: <em>"We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields…"</em></p></div>
+    <div class="fbox gold"><div class="fb-tag">Rhetorical Question</div><p>A question that does not expect an answer — it makes the audience mentally agree with your implied point. <em>"How long must we accept this injustice?"</em> The audience answers internally: "No longer!" You have just persuaded them without making an argument.</p></div>
+    <div class="fbox teal"><div class="fb-tag">Rule of Three (Tricolon)</div><p>Three is the minimum number of items needed to create a pattern, and the maximum before the pattern feels excessive. <em>"Life, liberty and the pursuit of happiness."</em> <em>"Friends, Romans, countrymen."</em> <em>"Education, education, education."</em> Three feels complete. Two feels incomplete. Four feels excessive.</p></div>
+    <div class="fbox plum"><div class="fb-tag">Antithesis</div><p>Placing contrasting ideas in parallel structure. Creates dramatic emphasis through opposition. <em>"Ask not what your country can do for you — ask what you can do for your country."</em> <em>"One small step for man, one giant leap for mankind."</em></p></div>
+    <div class="fbox moss"><div class="fb-tag">Hypophora</div><p>Asking a question and then immediately answering it yourself. Controls the narrative: you raise the objection before your opponent does, and you provide the answer. <em>"Will this policy be costly? Yes — but the alternative will cost us far more."</em></p></div>
+    <div class="fbox navy"><div class="fb-tag">Apophasis</div><p>Drawing attention to something by claiming to pass over it. <em>"I won't even mention the allegations against my opponent."</em> You just mentioned them. This is one of the oldest tricks in rhetoric — and one of the most effective.</p></div>
+  </div>
+
+  <!-- SPEECH ANALYSER -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🎭 Activity — Speech Analyser</h3><div class="act-tag">Interactive</div></div>
+    <p>Click each speech extract to see the rhetorical analysis — which techniques are used, how they work, and why they are effective. Then find one technique in the extract and explain it in your own words.</p>
+    <div id="speech-container"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card">
+    <h3>❓ Quick Check</h3>
+    <div class="quiz-q">
+      <div class="qq-text">1. Which of these best illustrates anaphora?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>"Ask not what your country can do for you — ask what you can do for your country."</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">B</div>"We shall fight on the beaches, we shall fight in the fields, we shall fight in the streets."</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">C</div>"I won't even mention the scandal surrounding my opponent."</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+    <div class="quiz-q">
+      <div class="qq-text">2. A speaker says: "As someone who has worked in healthcare for 30 years, I can tell you…" Which appeal is this primarily?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">A</div>Ethos — establishing credibility and authority</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">B</div>Pathos — appealing to the audience's emotions</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">C</div>Logos — presenting logical evidence</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO: YOUR PERSUASIVE PIECE -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Your Persuasive Piece</h3><p>Write a short (150–200 words) persuasive argument. You must use at least three rhetorical techniques deliberately — label them in the analysis below.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>Your topic (choose something you genuinely care about)</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'School uniform should be abolished because ')">School uniform…</div>
+          <div class="s-chip" onclick="sApp(this,'Social media companies should be banned from targeting under-16s because ')">Social media…</div>
+          <div class="s-chip" onclick="sApp(this,'The voting age should be lowered to 16 because ')">Voting age…</div>
+          <div class="s-chip" onclick="sApp(this,'Animals should have legal rights because ')">Animal rights…</div>
+        </div>
+        <input type="text" placeholder="I am arguing that...">
+      </div>
+    </div>
+  </div>
+
+  <div class="writing-editor">
+    <div class="we-header">
+      <div class="we-title">My Persuasive Argument</div>
+      <div class="we-wordcount" id="persuasive-wc">0 words</div>
+    </div>
+    <div class="we-toolbar">
+      <span style="font-family:var(--ff-mono);font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Techniques to use:</span>
+      <div class="we-tool" title="Start consecutive sentences with the same word">Anaphora</div>
+      <div class="we-tool" title="Appeal to shared emotion or experience">Pathos</div>
+      <div class="we-tool" title="Use a three-part list">Rule of 3</div>
+      <div class="we-tool" title="Ask a question that implies your answer">Rhetorical Q</div>
+      <div class="we-tool" title="Contrast two opposing ideas">Antithesis</div>
+      <div class="we-tool" title="Cite evidence, statistics, experts">Logos</div>
+    </div>
+    <textarea class="we-textarea" id="persuasive-text" placeholder="Begin your persuasive piece here. Remember: ethos first (why should they listen to you?), then pathos (make them feel it), then logos (prove it)..." oninput="updateWC('persuasive-text','persuasive-wc')"></textarea>
+    <div class="we-footer">
+      <div class="we-craft-note">Aim for 150–200 words. Quality over quantity.</div>
+    </div>
+  </div>
+
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">🔍</div><div><h3>Technique Analysis</h3><p>Label the techniques you used — be specific about where and why.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>Technique 1 — name, location, effect</label>
+        <textarea placeholder="I used [technique] in the sentence beginning '...' because it creates the effect of..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Technique 2 — name, location, effect</label>
+        <textarea placeholder="I used [technique] when I wrote '...' because..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Technique 3 — name, location, effect</label>
+        <textarea placeholder="I used [technique] because..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 2</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Ethos</div><textarea class="gl-def" placeholder="Ethos is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Pathos</div><textarea class="gl-def" placeholder="Pathos is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Logos</div><textarea class="gl-def" placeholder="Logos is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Anaphora</div><textarea class="gl-def" placeholder="Anaphora is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l1',getTab('l1'))">← Back</button>
+    <button class="btn btn-crimson" onclick="goTo('l3',getTab('l3'))">Next: Story Structure →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+  L3: STORY STRUCTURE
+═══════════════════════════════ -->
+<div class="panel" id="panel-l3">
+  <div class="lesson-banner">
+    <div class="lb-rule" style="background:var(--l3c);"></div>
+    <div class="lb-body">
+      <div class="lb-icon">📖</div>
+      <div class="lb-meta">
+        <div class="lb-tag">Lesson 3 of 6</div>
+        <h2>The Story We Tell — Why Narrative is Everything</h2>
+        <p>From cave paintings to Netflix, humans have told the same story structure for 40,000 years. Understanding it gives you power over both the stories you consume and the stories you tell.</p>
+        <div class="lb-out">📋 Output: A 300-Word Hero's Journey Story</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand why narrative is the most powerful form of human communication</div>
+    <div class="obj-row"><div class="obj-n">2</div>Know Campbell's Hero's Journey and identify it in texts and films</div>
+    <div class="obj-row"><div class="obj-n">3</div>Understand how the same structure appears in advertising, politics and journalism</div>
+    <div class="obj-row"><div class="obj-n">4</div>Write a 300-word story using the hero's journey structure</div>
+  </div>
+
+  <div class="card">
+    <h3>📖 Why We Tell Stories</h3>
+    <p>Humans began telling stories at least 40,000 years ago — the cave paintings at Lascaux and Chauvet are not just images, they are narrative sequences. We are the only species that tells stories about things that don't exist: past events we didn't witness, possible futures, imaginary people. This is not trivial. Storytelling is what allowed humans to cooperate in large groups — by sharing myths, histories and values that created shared identity.</p>
+    <div class="fbox teal"><div class="fb-tag">Jonathan Gottschall — "The Storytelling Animal"</div><p>Cognitive scientist Jonathan Gottschall argues that fiction is not a luxury — it is a cognitive training simulation. When you read a novel, your brain processes the social situations in the story using the same neural networks it uses for real social situations. <strong>Reading fiction literally makes you better at understanding other people.</strong> This is why narrative is the most persuasive form of communication: we process stories with our whole selves, not just our rational minds.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🗺️ The Hero's Journey — The Universal Story</h3>
+    <p>Mythologist Joseph Campbell, in <em>The Hero with a Thousand Faces</em> (1949), identified a common narrative structure across cultures separated by thousands of years and miles. He called it the <strong>monomyth</strong> or Hero's Journey. George Lucas acknowledged using it as the explicit template for Star Wars. It appears in Harry Potter, The Lion King, The Hunger Games, the Odyssey, Beowulf, and almost every story ever told.</p>
+  </div>
+
+  <!-- HERO JOURNEY EXPLORER -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🗺️ Activity — The Hero's Journey Explorer</h3><div class="act-tag">Interactive</div></div>
+    <p>Click each stage to see what it means, a classic example, and a modern example. Then think of a story you know and track which stages it follows.</p>
+    <div class="hero-journey" id="hero-journey-grid"></div>
+    <div class="ws-field" style="margin-top:12px;">
+      <label>Choose a story you know — which stages can you identify?</label>
+      <textarea placeholder="In [story name], the hero's journey begins when... The call to adventure is... The threshold guardian is... The ordeal is... The return is..."></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📺 The Hero's Journey in Unexpected Places</h3>
+    <p>Once you can see this structure, you cannot unsee it:</p>
+    <div class="fbox gold"><div class="fb-tag">Advertising</div><p>Nike's "Just Do It" campaigns consistently use a hero's journey structure in 30 seconds: ordinary person (ordinary world) → faces a challenge (the call) → almost gives up (the ordeal) → pushes through (the transformation) → achieves something extraordinary (the return with elixir). You, the viewer, are invited to identify with the hero. The product is the magical talisman that enabled the journey.</p></div>
+    <div class="fbox crim"><div class="fb-tag">Political Speeches</div><p>Every successful political leader presents a hero's journey narrative — usually with the nation as the hero. <em>"Our country once was great (ordinary world). It was taken from us (the call to adventure). The forces of [opponent] threaten us (trials and enemies). But together (allies), we can reclaim what is ours (the road back and return)."</em> This structure is deployed regardless of political ideology. It is not a particular political trick — it is a universal human one.</p></div>
+    <div class="fbox plum"><div class="fb-tag">Journalism</div><p>The best feature journalism follows narrative structure. The most influential reports — whether about individual injustice or global crisis — begin with a single human story (the hero), then expand to the larger world (the journey), before returning to that individual (the transformation). Data alone rarely changes minds. Stories do.</p></div>
+  </div>
+
+  <!-- PORTFOLIO: WRITE A HERO'S JOURNEY -->
+  <div class="writing-editor">
+    <div class="we-header">
+      <div class="we-title">My Hero's Journey Story</div>
+      <div class="we-wordcount" id="hero-wc">0 words</div>
+    </div>
+    <div class="we-toolbar">
+      <span style="font-family:var(--ff-mono);font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Stages to include:</span>
+      <div class="we-tool">Ordinary World</div>
+      <div class="we-tool">The Call</div>
+      <div class="we-tool">Threshold</div>
+      <div class="we-tool">Ordeal</div>
+      <div class="we-tool">Transformation</div>
+      <div class="we-tool">Return</div>
+    </div>
+    <textarea class="we-textarea" id="hero-text" placeholder="Your hero begins in their ordinary world — describe it in two or three sentences. Make us feel why this world is too small for them…" oninput="updateWC('hero-text','hero-wc')"></textarea>
+    <div class="we-footer">
+      <div class="we-craft-note">300 words. Every sentence must earn its place.</div>
+      <div class="we-wordcount" id="hero-wc2" style="font-family:var(--ff-mono);font-size:11px;color:var(--muted);"></div>
+    </div>
+  </div>
+
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">🔍</div><div><h3>Structural Annotation</h3><p>Map your story onto the journey stages.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field"><label>Where does your hero's ordinary world end?</label><input type="text" placeholder="The ordinary world ends when..."></div>
+      <div class="ws-field"><label>What is your call to adventure?</label><input type="text" placeholder="The call to adventure is..."></div>
+      <div class="ws-field"><label>What is your hero's central ordeal?</label><input type="text" placeholder="The ordeal is..."></div>
+      <div class="ws-field"><label>What has your hero learned or changed by the return?</label><textarea placeholder="By the end, my hero has learned..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 3</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Monomyth</div><textarea class="gl-def" placeholder="The monomyth is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Narrative arc</div><textarea class="gl-def" placeholder="A narrative arc is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Threshold guardian</div><textarea class="gl-def" placeholder="A threshold guardian in story is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Transformation</div><textarea class="gl-def" placeholder="In narrative, transformation refers to..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l2',getTab('l2'))">← Back</button>
+    <button class="btn btn-crimson" onclick="goTo('l4',getTab('l4'))">Next: Voice &amp; Power →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+  L4: VOICE AND POWER
+═══════════════════════════════ -->
+<div class="panel" id="panel-l4">
+  <div class="lesson-banner">
+    <div class="lb-rule" style="background:var(--l4c);"></div>
+    <div class="lb-body">
+      <div class="lb-icon">🔇</div>
+      <div class="lb-meta">
+        <div class="lb-tag">Lesson 4 of 6</div>
+        <h2>Who Gets to Speak? — Voice, Power &amp; Silence</h2>
+        <p>Literature has gatekeepers. Language has hierarchies. Whose stories get told, whose voices are treated as "standard," and what is lost when voices are silenced?</p>
+        <div class="lb-out">📋 Output: A Counter-Narrative</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand the concept of literary gatekeeping and how it has shaped what we read</div>
+    <div class="obj-row"><div class="obj-n">2</div>Engage with the debate about "Standard English" and language hierarchies</div>
+    <div class="obj-row"><div class="obj-n">3</div>Understand the concept of a counter-narrative</div>
+    <div class="obj-row"><div class="obj-n">4</div>Write a counter-narrative — a familiar story told from the silenced perspective</div>
+  </div>
+
+  <div class="card">
+    <h3>🚪 The Literary Gatekeepers</h3>
+    <p>For most of recorded literary history, the people who decided which stories were published, reviewed, taught in schools, and remembered were a remarkably narrow demographic: largely white, male, wealthy, and European. This is not a conspiracy — it reflects who had access to education, publishing, and cultural institutions. But its effects were real.</p>
+    <div class="fbox plum"><div class="fb-tag">Whose Stories?</div><p>Until the 20th century, the experience of women, working-class people, colonised peoples, and LGBTQ+ individuals was largely absent from the "canonical" texts taught in schools. This did not mean those stories weren't told — they were, in folk traditions, oral cultures, private letters, and suppressed texts. It means they were not treated as Literature with a capital L. <strong>The canon is not a list of the greatest works ever written. It is a list of the works that those with power chose to elevate.</strong></p></div>
+    <div class="fbox crim"><div class="fb-tag">Chimamanda Ngozi Adichie — "The Danger of a Single Story"</div><p>In her widely watched 2009 TED Talk, Adichie describes growing up in Nigeria reading British and American children's books — and writing stories featuring white children eating apples, despite having never seen an apple. The single story she had been given about what a story looks like shaped her imagination. She argues that the danger of a single story is not that it is untrue — it is that it is <em>incomplete.</em> Every person, place and culture is diminished when only one story is told about them.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🗣️ Standard English — Who Decided?</h3>
+    <p>There is no such thing as a linguistically "correct" dialect of English. Every dialect — including what we call "Standard English" — is a complete, rule-governed system with its own grammar, vocabulary and phonology. What we call Standard English is the dialect that happened to be spoken by the people who controlled education, government and media in the 18th and 19th centuries.</p>
+    <div class="fbox teal"><div class="fb-tag">African American Vernacular English (AAVE)</div><p>AAVE is a dialect of English with its own consistent grammatical rules — rules that differ from Standard English but are no less systematic. <em>"He been done"</em> (remote past perfect — he finished long ago), the habitual <em>"be"</em> (<em>"She be working Saturdays"</em> — she works every Saturday), and many other features follow predictable patterns. Treating AAVE as "incorrect English" is a linguistic error — it conflates difference with deficiency. Yet speakers of AAVE are routinely disadvantaged in educational and employment contexts based on their dialect.</p></div>
+    <div class="fbox gold"><div class="fb-tag">Code-Switching</div><p>Many people from non-dominant linguistic or cultural backgrounds develop the ability to <strong>code-switch</strong> — to shift between their home dialect or language and the dominant one depending on context. This is a sophisticated cognitive skill. It is also a form of labour that speakers of dominant dialects are not required to perform. The question of whether schools should teach code-switching as an empowerment tool, or whether this reinforces unjust hierarchies, is genuinely contested.</p></div>
+  </div>
+
+  <!-- VOICE COMPARISON -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🔇 Activity — Two Versions of the Same Story</h3><div class="act-tag">Analysis</div></div>
+    <p>Read each pair of texts. The left column is the "dominant" version of events — the one typically told. The right column is the same event from the perspective that was silenced. What changes? What is revealed?</p>
+    <div id="voice-container"></div>
+  </div>
+
+  <!-- PORTFOLIO: COUNTER-NARRATIVE -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Write a Counter-Narrative</h3><p>Choose a familiar story — a fairy tale, a myth, a historical event, a story from another lesson. Now tell it from the perspective that was silenced, omitted or villainised in the original.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>Your chosen story and whose perspective you will take</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'Cinderella, told from the perspective of the stepmother')">Cinderella's stepmother</div>
+          <div class="s-chip" onclick="sApp(this,'The Three Little Pigs, told from the wolf\'s perspective')">The wolf's story</div>
+          <div class="s-chip" onclick="sApp(this,'Robinson Crusoe, told from Friday\'s perspective')">Friday's story</div>
+          <div class="s-chip" onclick="sApp(this,'A historical conquest, told from the perspective of the conquered')">The conquered</div>
+          <div class="s-chip" onclick="sApp(this,'A fairy tale villain, explaining their own motivation')">The villain's truth</div>
+        </div>
+        <input type="text" placeholder="I will retell [story] from the perspective of [character/group]">
+      </div>
+      <div class="ws-field">
+        <label>What does this perspective reveal that the original hides?</label>
+        <textarea placeholder="Telling this story from [perspective] reveals that..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="writing-editor">
+    <div class="we-header">
+      <div class="we-title">My Counter-Narrative</div>
+      <div class="we-wordcount" id="counter-wc">0 words</div>
+    </div>
+    <textarea class="we-textarea" id="counter-text" placeholder="Begin your counter-narrative here. Establish your narrator's voice immediately — make it distinct from the dominant version. Let us understand the world through their eyes…" oninput="updateWC('counter-text','counter-wc')"></textarea>
+    <div class="we-footer">
+      <div class="we-craft-note">200–300 words. The voice must feel distinctly different from the original.</div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 4</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">The canon</div><textarea class="gl-def" placeholder="The literary canon is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Counter-narrative</div><textarea class="gl-def" placeholder="A counter-narrative is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Code-switching</div><textarea class="gl-def" placeholder="Code-switching is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Dialect</div><textarea class="gl-def" placeholder="A dialect is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l3',getTab('l3'))">← Back</button>
+    <button class="btn btn-crimson" onclick="goTo('l5',getTab('l5'))">Next: Language Change →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+  L5: LANGUAGE CHANGE
+═══════════════════════════════ -->
+<div class="panel" id="panel-l5">
+  <div class="lesson-banner">
+    <div class="lb-rule" style="background:var(--l5c);"></div>
+    <div class="lb-body">
+      <div class="lb-icon">🌱</div>
+      <div class="lb-meta">
+        <div class="lb-tag">Lesson 5 of 6</div>
+        <h2>Language Change — How English Got Here</h2>
+        <p>English is a historical accident. Why do we spell "knight" with a silent K? Why does "awful" mean terrible when it used to mean inspiring awe? Language is living history.</p>
+        <div class="lb-out">📋 Output: Etymology Investigation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand how English emerged from multiple language invasions</div>
+    <div class="obj-row"><div class="obj-n">2</div>Know what the Great Vowel Shift was and how it explains modern spelling</div>
+    <div class="obj-row"><div class="obj-n">3</div>Understand pejoration, amelioration and semantic change</div>
+    <div class="obj-row"><div class="obj-n">4</div>Trace the history of a word for your portfolio</div>
+  </div>
+
+  <div class="card">
+    <h3>🛡️ The Violent History of English</h3>
+    <p>English is not one language — it is a collision of many. Each major invasion and cultural contact left a permanent layer in the vocabulary:</p>
+    <div class="fbox moss"><div class="fb-tag">Old English (Anglo-Saxon) — the foundation</div><p>The Germanic tribes who settled Britain after the Romans brought the core vocabulary: <em>man, woman, child, house, eat, drink, sleep, love, death.</em> The most common words in English are still Anglo-Saxon. When you swear, you are almost certainly using an Anglo-Saxon word — these short, blunt words carried the most emotional weight.</p></div>
+    <div class="fbox gold"><div class="fb-tag">1066 — The Norman Conquest changes everything</div><p>When William the Conqueror took the throne, French became the language of power — law, government, aristocracy, literature. English survived among the peasantry. This is why English has so many near-synonymous pairs: <em>ask/inquire, begin/commence, buy/purchase, hide/conceal, help/assist.</em> The Anglo-Saxon word is always shorter and more direct. The French-derived word is longer, more formal, carries higher social register. The class system is embedded in English vocabulary.</p></div>
+    <div class="fbox teal"><div class="fb-tag">The Great Vowel Shift (1400–1700)</div><p>Between roughly 1400 and 1700, educated English speakers systematically shifted how they pronounced vowels — each vowel moved to the sound of the vowel "above" it. <em>Time</em> was pronounced <em>"teem,"</em> <em>house</em> was pronounced <em>"hoose."</em> The spelling had been fixed by the printing press (c. 1476) before the shift completed. This is why English spelling is so irregular — it preserves the pronunciation of a language that no longer exists. The K in "knight" was pronounced in 1400. The GH in "night" represented a sound like the Scottish "loch."</p></div>
+  </div>
+
+  <div class="card">
+    <h3>📈 How Words Change Meaning</h3>
+    <div class="fbox crim"><div class="fb-tag">Pejoration — words decline in meaning</div><p><em>Awful</em> once meant "inspiring awe" — a positive term for something magnificent. Now it means terrible. <em>Silly</em> once meant "blessed" in Old English. <em>Villain</em> originally just meant "peasant" (one who works the villa/farm). <em>Hussy</em> was simply "housewife." As the groups associated with these words gained negative connotations, the words followed. This pattern is especially common with words applied to women and lower-class groups.</p></div>
+    <div class="fbox moss"><div class="fb-tag">Amelioration — words improve in meaning</div><p><em>Knight</em> originally meant "servant boy." <em>Pretty</em> once meant "crafty" or "cunning." <em>Nice</em> in the 13th century meant "foolish" or "silly." Amelioration is less common than pejoration — words more often decline than improve. When a word ameliorates, it often reflects a group gaining social status.</p></div>
+    <div class="fbox plum"><div class="fb-tag">Reclamation — communities take back words</div><p>Some communities have deliberately reclaimed words used as slurs against them — using them internally as terms of identity and solidarity, stripping the oppressor's power from the word. This process is linguistically fascinating and politically contested. The same word can be empowering in one context and weaponised in another. <strong>Who says a word, to whom, in what context, determines its meaning.</strong></p></div>
+  </div>
+
+  <!-- ETYMOLOGY EXPLORER -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🌱 Activity — Etymology Explorer</h3><div class="act-tag">Interactive</div></div>
+    <p>Click each word to trace its history. Every word has travelled centuries to reach you. What does its journey reveal?</p>
+    <div id="etym-container"></div>
+  </div>
+
+  <!-- PORTFOLIO: ETYMOLOGY INVESTIGATION -->
+  <div class="search-task">
+    <div class="st-hdr"><div class="sn">🔍</div><h4>Portfolio — Etymology Investigation</h4></div>
+    <p style="font-size:14px;color:#1a3a1a;line-height:1.7;margin-bottom:14px;">Choose ONE word that interests you. Trace its full history using an online etymological dictionary. The best source is <strong>etymonline.com</strong>. Write up your findings as a short illustrated history.</p>
+    <div class="s-steps">
+      <div class="s-step"><div class="ss-n">1</div><span>Go to <strong>etymonline.com</strong> and search your chosen word</span></div>
+      <div class="s-step"><div class="ss-n">2</div><span>Note: the original language, the original meaning, how it changed, and when</span></div>
+      <div class="s-step"><div class="ss-n">3</div><span>Write your investigation below — tell the word's story as a narrative</span></div>
+    </div>
+  </div>
+
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>My Etymology Investigation</h3></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>The word</label>
+        <input type="text" placeholder="e.g. Gossip, Disaster, Treacle, Lunatic, Salary">
+      </div>
+      <div class="ws-field">
+        <label>Its modern meaning</label>
+        <input type="text" placeholder="Today it means...">
+      </div>
+      <div class="ws-field">
+        <label>Its origins — language, earliest meaning, approximate date</label>
+        <textarea placeholder="The word comes from [language], originally meaning... first recorded around [date]..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>How it changed — tell the story of its journey</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'By the [century], the word had shifted to mean ')">By the [century]…</div>
+          <div class="s-chip" onclick="sApp(this,'The meaning changed because ')">Changed because…</div>
+          <div class="s-chip" onclick="sApp(this,'This is an example of pejoration / amelioration because ')">Pejoration/amelioration…</div>
+        </div>
+        <textarea placeholder="The word's journey: originally it meant... By [date] it had shifted to... This happened because... Today..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>What does its history reveal — about society, power, or language itself?</label>
+        <textarea placeholder="The history of this word reveals that..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 5</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Etymology</div><textarea class="gl-def" placeholder="Etymology is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Pejoration</div><textarea class="gl-def" placeholder="Pejoration is when..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Amelioration</div><textarea class="gl-def" placeholder="Amelioration is when..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Semantic change</div><textarea class="gl-def" placeholder="Semantic change refers to..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l4',getTab('l4'))">← Back</button>
+    <button class="btn btn-crimson" onclick="goTo('l6',getTab('l6'))">Final Lesson: Your Voice →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+  L6: YOUR VOICE
+═══════════════════════════════ -->
+<div class="panel" id="panel-l6">
+  <div class="lesson-banner">
+    <div class="lb-rule" style="background:var(--l6c);"></div>
+    <div class="lb-body">
+      <div class="lb-icon">✍️</div>
+      <div class="lb-meta">
+        <div class="lb-tag">Lesson 6 of 6</div>
+        <h2>Your Voice — Write Something That Matters</h2>
+        <p>Five lessons of theory. Now put it into practice. Using framing, rhetoric, narrative, counter-narrative and an understanding of language's history — write something real.</p>
+        <div class="lb-out">📋 Output: Final Polished Piece (your choice of genre)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Choose a genre and a subject you genuinely care about</div>
+    <div class="obj-row"><div class="obj-n">2</div>Consciously apply techniques from all five previous lessons</div>
+    <div class="obj-row"><div class="obj-n">3</div>Draft, revise and polish a complete piece of writing</div>
+    <div class="obj-row"><div class="obj-n">4</div>Peer-review a classmate's work against a craft rubric</div>
+  </div>
+
+  <div class="card">
+    <h3>✍️ What Makes Writing Work</h3>
+    <p>Craft is the gap between what you intended to say and what the reader actually received. The techniques in this unit are not decoration — they are tools for closing that gap.</p>
+    <div class="pull-quote">
+      <div class="pq-text">"The first draft of anything is rubbish."</div>
+      <div class="pq-attr">— Ernest Hemingway</div>
+    </div>
+    <div class="fbox crim"><div class="fb-tag">On the First Sentence</div><p>The first sentence carries an enormous burden: it must make the reader want to read the second sentence. Nothing else. A great opening creates a question in the reader's mind — a question they need to keep reading to answer. <em>"It was a bright cold day in April, and the clocks were striking thirteen."</em> (Orwell, 1984). What kind of world has thirteen o'clock? You must keep reading.</p></div>
+    <div class="fbox gold"><div class="fb-tag">On Specificity</div><p>Vague writing is weak writing. <em>"A man walked down the road"</em> is forgettable. <em>"A man in a damp navy suit walked down the unmade road, stepping around the puddles with the careful precision of someone who had learned, slowly, that the world did not accommodate him."</em> Specificity creates the illusion of reality. It also reveals character, mood and world. Every abstract sentence can be improved by asking: <em>what does this actually look like?</em></p></div>
+    <div class="fbox teal"><div class="fb-tag">On Revision</div><p>Good writing is rewriting. The first draft exists to discover what you actually want to say. The revision is where you say it clearly. Cut every word that does no work. Ask of every sentence: what would be lost if I deleted this? If the answer is "nothing," delete it.</p></div>
+  </div>
+
+  <!-- GENRE CHOICE -->
+  <div class="activity">
+    <div class="act-hdr"><h3>✍️ Choose Your Genre</h3><div class="act-tag">Decision</div></div>
+    <p>Choose the form that suits your subject and your strengths. Each has different craft requirements. Click to see what's expected.</p>
+    <div id="genre-container"></div>
+  </div>
+
+  <!-- FINAL PIECE -->
+  <div class="final-piece">
+    <div class="fp-header">
+      <div class="fp-label">MY FINAL PIECE · LANGUAGE ENRICHMENT PORTFOLIO</div>
+      <input class="fp-title-input" id="fp-title" placeholder="Your title here…">
+      <div class="fp-byline">By <input style="background:transparent;border:none;color:rgba(255,255,255,0.5);font-family:var(--ff-mono);font-size:11px;letter-spacing:1px;width:200px;" placeholder="your name · genre · date"></div>
+    </div>
+    <div class="fp-body">
+      <textarea class="fp-textarea" id="fp-text" placeholder="Begin here. Your first sentence is everything — make it earn the reader's attention…" oninput="updateWC('fp-text','fp-wc')"></textarea>
+    </div>
+    <div class="fp-footer">
+      <div class="fp-genre" id="fp-genre-label">Choose your genre above</div>
+      <div class="fp-wc" id="fp-wc">0 words</div>
+    </div>
+  </div>
+
+  <!-- CRAFT CHECKLIST (SELF) -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">🔍</div><div><h3>Self-Assessment — Before You Submit</h3><p>Read your piece aloud. Tick each criterion honestly.</p></div></div>
+    <div class="ws-body">
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>My opening sentence creates a question the reader needs to answer</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I have used at least one specific sensory or physical detail</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I can identify at least one rhetorical technique I have used deliberately</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I have considered the connotations of my key word choices</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I have cut at least one sentence that was doing no work</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>The piece has a clear ending — not just a stopping point</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Someone who read this would know what I actually think or feel about the subject</div>
+    </div>
+  </div>
+
+  <!-- PEER REVIEW -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">👥</div><div><h3>Peer Review — The Craft Rubric</h3><p>Swap with a partner. Read their piece twice — once for sense, once for craft. Then complete this honestly.</p></div></div>
+    <div class="ws-body">
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>The opening made me want to read on</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I can identify at least one deliberate rhetorical technique</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>The word choices feel deliberate — not accidental</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>There is a clear perspective or point of view throughout</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>The ending feels earned — not just stopped</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I could feel the writer's genuine investment in the subject</div>
+      <div class="ws-field" style="margin-top:14px;">
+        <label>The sentence I would steal — quote it exactly</label>
+        <input type="text" placeholder="'...'">
+      </div>
+      <div class="ws-field">
+        <label>The one thing that would make this stronger</label>
+        <textarea placeholder="The piece would be stronger if..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>What this writer's voice sounds like — in three words</label>
+        <input type="text" placeholder="e.g. Urgent, intimate, precise">
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL REFLECTION -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">💭</div><div><h3>Unit Reflection</h3><p>The most important questions in the unit — answered honestly.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>Which lesson most changed how you think about language?</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The lesson that most changed my thinking was L1 (Framing) because ')">Framing…</div>
+          <div class="s-chip" onclick="sApp(this,'The lesson that most changed my thinking was L2 (Rhetoric) because ')">Rhetoric…</div>
+          <div class="s-chip" onclick="sApp(this,'The lesson that most changed my thinking was L4 (Voice &amp; Power) because ')">Voice &amp; Power…</div>
+          <div class="s-chip" onclick="sApp(this,'The lesson that most changed my thinking was L5 (Language Change) because ')">Language Change…</div>
+        </div>
+        <textarea placeholder="The lesson that changed me most was... because..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>One thing you will notice differently from now on</label>
+        <textarea placeholder="From now on, when I read / hear / write, I will notice..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>The most important sentence you have written in this unit — and why</label>
+        <textarea placeholder="The sentence I'm most proud of is '...' because..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 6</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Craft</div><textarea class="gl-def" placeholder="In writing, craft means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Register</div><textarea class="gl-def" placeholder="Register in language is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Voice</div><textarea class="gl-def" placeholder="Voice in writing means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Revision</div><textarea class="gl-def" placeholder="Revision in writing is not just checking spelling — it is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="end-card">
+    <div class="ee">✍️</div>
+    <h3>Unit Complete</h3>
+    <p>You can now read framing, analyse rhetoric, understand narrative structure, hear whose voices are missing, trace language through history, and — most importantly — use all of this in your own writing with intention.</p>
+    <div class="btn-row" style="justify-content:center;margin-top:0;">
+      <button class="btn btn-outline" onclick="goTo('l1',getTab('l1'))">← Back to Start</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── NAV ──
+const panels = ['l1','l2','l3','l4','l5','l6'];
+function goTo(id, btn) {
+  panels.forEach(p => document.getElementById('panel-'+p).classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  if (btn) { btn.classList.add('active','visited'); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function getTab(id) { return document.querySelector(`[data-panel="${id}"]`); }
+
+// ── QUIZ ──
+function qAns(el, correct) {
+  const block = el.closest('.quiz-q');
+  if (block.querySelector('.qok,.qno')) return;
+  const fb = block.querySelector('.quiz-fb');
+  if (correct) { el.classList.add('qok'); fb.textContent='✓ Correct!'; fb.className='quiz-fb qgood'; }
+  else {
+    el.classList.add('qno'); fb.textContent='✗ Not quite — re-read the section above!'; fb.className='quiz-fb qbad';
+    block.querySelectorAll('.quiz-opt').forEach(o=>o.classList.add('qlocked'));
+    setTimeout(()=>{ el.classList.remove('qno'); block.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('qlocked')); fb.textContent=''; },1500);
+  }
+}
+
+// ── STARTER CHIPS ──
+function sApp(el, text) {
+  if (typeof el === 'string') el = document.getElementById(el);
+  if (!el) return;
+  let target = el;
+  if (!el.matches('textarea,input')) {
+    let sib = el.nextElementSibling;
+    while (sib && !sib.matches('textarea,input[type=text]')) sib = sib.nextElementSibling;
+    if (!sib) { const p = el.parentElement; sib = p.querySelector('textarea') || p.querySelector('input[type=text]'); }
+    if (sib) target = sib;
+  }
+  target.value += (target.value && !target.value.endsWith(' ') ? ' ' : '') + text;
+  target.focus();
+}
+
+// ── CHECKLIST ──
+function toggleCL(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.cl-box').textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+// ── WORD COUNT ──
+function updateWC(textareaId, wcId) {
+  const ta = document.getElementById(textareaId);
+  const wc = document.getElementById(wcId);
+  if (!ta || !wc) return;
+  const words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+  wc.textContent = words + ' word' + (words !== 1 ? 's' : '');
+  // also update hero-wc2 if needed
+  if (textareaId === 'hero-text') {
+    const wc2 = document.getElementById('hero-wc2');
+    if (wc2) wc2.textContent = words + ' / 300 words';
+  }
+}
+
+// ── FRAMING PAIRS ──
+const FRAMING_PAIRS = [
+  {
+    a: { headline: 'MIGRANTS FLOOD CHANNEL AS CRISIS DEEPENS', source: 'The Daily Standard', verdict: 'pro', vtext:'Pro-restriction framing',
+      analysis: 'Flood is a natural disaster word — it implies something overwhelming, destructive, and uncontrollable. Crisis activates urgency and fear. The headline dehumanises individuals into a mass phenomenon. No individual stories, no reasons given, no official figures — just emotional escalation.' },
+    b: { headline: 'Families seek safety as Channel crossings reach five-year high', source: 'The Herald', verdict: 'anti', vtext:'Humanising framing',
+      analysis: 'Families immediately humanises. Seek safety frames the crossing as motivated by need, not invasion. Five-year high is a factual claim that sounds less alarming than "flood." The same numbers are in both headlines — the framing creates entirely different emotional contexts.' }
+  },
+  {
+    a: { headline: 'BRAVE PROTESTERS STAND AGAINST INJUSTICE IN CITY CLASH', source: 'The People\'s Voice', verdict: 'anti', vtext:'Pro-protest framing',
+      analysis: 'Brave is an explicit moral judgement presented as neutral reporting. Stand against injustice frames the protesters as righteous. Clash is ambiguous about who started violence — but protests are usually only described as clashes when violence occurs, so it subtly implies disorder while keeping sympathy with the protesters.' },
+    b: { headline: 'RIOTERS ATTACK POLICE AS VIOLENCE ESCALATES IN CITY CENTRE', source: 'The Evening Chronicle', verdict: 'pro', vtext:'Pro-authority framing',
+      analysis: 'Rioters is a legal judgement presented as established fact — but no one has been convicted. Attack frames the protesters as aggressors. Escalates implies the protesters are responsible for increasing violence. Police appear only as victims — no mention of their actions.' }
+  },
+  {
+    a: { headline: 'Scientists warn of catastrophic climate tipping points', source: 'The Guardian Science', verdict: 'neutral', vtext:'Alarmist but accurate framing',
+      analysis: 'Scientists is a credibility marker. Warn creates urgency. Catastrophic is strong but used in the original study. Tipping points is technical language used accurately. This framing is alarming — but it reflects the content of the scientific papers cited. The question is whether the emotional tone is justified by the evidence.' },
+    b: { headline: 'Climate alarmists claim "tipping point" as temperatures hold steady', source: 'The Business Tribune', verdict: 'pro', vtext:'Sceptical framing',
+      analysis: 'Alarmists is a character attack disguised as a description. The quotes around "tipping point" imply the concept is questionable. Temperatures hold steady contradicts the scientific consensus — but could refer to a short-term plateau. This is a masterclass in selective truth: every word is technically defensible but the cumulative impression is deeply misleading.' }
+  },
+];
+
+function buildFramingPairs() {
+  const container = document.getElementById('framing-container');
+  if (!container) return;
+  FRAMING_PAIRS.forEach((pair, pi) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'framing-pair';
+    [pair.a, pair.b].forEach((item, side) => {
+      const div = document.createElement('div');
+      div.className = 'framing-box'; div.id = `fb-${pi}-${side}`;
+      div.innerHTML = `
+        <div class="fb-headline">${item.headline}</div>
+        <div class="fb-source">${item.source}</div>
+        <button style="background:var(--ink);color:var(--bg);border:none;border-radius:6px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--ff-body);" onclick="openFraming(${pi},${side})">Analyse →</button>
+        <div class="fb-analysis" id="fba-${pi}-${side}">
+          ${item.analysis}
+          <div class="fb-verdict fv-${item.verdict}">${item.vtext}</div>
+          <div style="margin-top:10px;">
+            <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">Identify one specific word choice and explain its connotation:</div>
+            <textarea style="width:100%;padding:8px;background:var(--bg);border:1.5px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:12px;resize:none;min-height:44px;" placeholder="The word '...' connotes..."></textarea>
+          </div>
+        </div>`;
+      wrapper.appendChild(div);
+    });
+    container.appendChild(wrapper);
+  });
+}
+
+function openFraming(pi, side) {
+  const el = document.getElementById(`fba-${pi}-${side}`);
+  el.classList.toggle('show');
+  document.getElementById(`fb-${pi}-${side}`).classList.toggle('fb-open');
+}
+
+// ── SPEECH ANALYSER ──
+const SPEECHES = [
+  { title: 'I Have a Dream', who: 'Martin Luther King Jr. — Washington DC, 1963',
+    excerpt: '"I have a dream that one day this nation will rise up and live out the true meaning of its creed: We hold these truths to be self-evident, that all men are created equal. I have a dream that one day on the red hills of Georgia, the sons of former slaves and the sons of former slave owners will be able to sit down together at the table of brotherhood."',
+    pills: ['pathos','logos','ethos'],
+    breakdown: 'ANAPHORA: "I have a dream" repeated throughout creates rhythm and escalating emotion — each repetition builds anticipation. PATHOS: "sons of former slaves and sons of former slave owners" creates a vivid, emotionally charged image of reconciliation. LOGOS: "We hold these truths to be self-evident" — King uses America\'s own founding documents as his evidence, making the argument unimpeachable. ETHOS: Speaking as a Baptist minister, a PhD, and a civil rights leader — credibility from multiple sources simultaneously.' },
+  { title: 'We Shall Fight on the Beaches', who: 'Winston Churchill — House of Commons, June 1940',
+    excerpt: '"We shall go on to the end. We shall fight in France, we shall fight on the seas and oceans, we shall fight with growing confidence and growing strength in the air, we shall defend our island, whatever the cost may be. We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields and in the streets, we shall fight in the hills; we shall never surrender."',
+    pills: ['ethos','pathos'],
+    breakdown: 'ANAPHORA: "We shall fight" appears eight times — the repetition creates inevitability and determination. Note the pronoun: "we" not "you" — Churchill positions himself alongside the people, not above them. ANTITHESIS: The speech builds towards its emotional climax through accumulated detail, then releases with "we shall never surrender" — a simple, absolute statement after a complex sequence. ETHOS: Churchill speaks not just as Prime Minister but as a former soldier — he has credibility through shared sacrifice.' },
+  { title: 'How Dare You', who: 'Greta Thunberg — UN Climate Action Summit, 2019',
+    excerpt: '"You say you love your children above all else, and yet you are stealing their future in front of their very eyes. We are in the beginning of a mass extinction, and all you can talk about is money and fairy tales of eternal economic growth. How dare you!"',
+    pills: ['pathos','logos','ethos'],
+    breakdown: 'PATHOS: "You say you love your children" — a devastating appeal to parental love, immediately turned into accusation: "yet you are stealing their future." The emotional pivot is brutal. LOGOS: "mass extinction" — scientific language used for precision and shock. RHETORICAL QUESTION: "How dare you!" is technically a question but functions as an accusation. ETHOS: Thunberg establishes her authority not through expertise but through vulnerability — a teenager who has sacrificed her childhood. This is ethos through shared stakes, not credentials.' },
+  { title: 'Ain\'t I a Woman?', who: 'Sojourner Truth — Women\'s Rights Convention, Ohio, 1851',
+    excerpt: '"That man over there says that women need to be helped into carriages, and lifted over ditches, and to have the best place everywhere. Nobody ever helps me into carriages, or over mud-puddles, or gives me any best place! And ain\'t I a woman? Look at me! Look at my arm! I have ploughed and planted, and gathered into barns... and ain\'t I a woman?"',
+    pills: ['pathos','logos'],
+    breakdown: 'HYPOPHORA: Truth raises the objection herself ("women need to be helped") and immediately demolishes it with her own counter-example. ANAPHORA: "And ain\'t I a woman?" repeated throughout — the question forces the audience to confront the contradiction in their position. LOGOS: Physical evidence — "look at my arm" — offers lived experience as proof. ETHOS: Truth establishes authority through her own body and her own history of enslavement. This is rhetoric built from the margins — and it is devastatingly effective.' },
+];
+
+function buildSpeeches() {
+  const container = document.getElementById('speech-container');
+  if (!container) return;
+  SPEECHES.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'speech-card'; div.id = 'sc-'+i;
+    div.innerHTML = `
+      <div class="sc-title">${s.title}</div>
+      <div class="sc-who">${s.who}</div>
+      <div class="sc-excerpt">${s.excerpt}</div>
+      <div class="rhetoric-pills">${s.pills.map(p=>`<div class="rp rp-${p}">${p.toUpperCase()}</div>`).join('')}</div>
+      <button style="background:var(--crimson);color:white;border:none;border-radius:6px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--ff-body);" onclick="openSpeech(${i})">Analyse →</button>
+      <div class="sc-analysis" id="sca-${i}">
+        <div class="sc-breakdown">${s.breakdown}</div>
+        <div style="margin-top:14px;">
+          <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">Find ONE technique in this extract and explain it in your own words:</div>
+          <textarea style="width:100%;padding:8px;background:var(--bg);border:1.5px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:13px;resize:none;min-height:52px;" placeholder="I notice [technique] when the speaker says '...' — this works because..."></textarea>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function openSpeech(i) {
+  const el = document.getElementById('sca-'+i);
+  el.classList.toggle('show');
+  document.getElementById('sc-'+i).classList.toggle('sc-open');
+}
+
+// ── HERO JOURNEY ──
+const HJ_STAGES = [
+  { icon:'🏠', num:'Stage 1', name:'The Ordinary World', detail:'The hero is introduced in their everyday world. We see what they have to lose — and why it\'s not enough. The ordinary world establishes what "normal" looks like before the adventure disrupts it.', example:'Harry Potter living under the stairs. Luke Skywalker on Tatooine. Katniss Everdeen in District 12.' },
+  { icon:'📯', num:'Stage 2', name:'The Call to Adventure', detail:'Something disrupts the ordinary world and presents the hero with a challenge, journey or problem. The universe is inviting — or forcing — change.', example:'The letter from Hogwarts. The distress message in R2-D2. Prim\'s name being drawn at the reaping.' },
+  { icon:'🚪', num:'Stage 3', name:'Crossing the Threshold', detail:'The hero commits to the journey and enters the special world — different rules, different dangers, different allies. There is usually no easy way back.', example:'Harry entering Diagon Alley. Luke leaving Tatooine. Katniss boarding the train to the Capitol.' },
+  { icon:'🛡️', num:'Stage 4', name:'Trials and Allies', detail:'The hero faces tests, meets allies and enemies, and learns the rules of the new world. Each trial teaches something necessary for the final ordeal.', example:'Hogwarts lessons and adventures. The Mos Eisley Cantina, Han Solo, the Death Star. The training centre, Haymitch, Cinna.' },
+  { icon:'⚔️', num:'Stage 5', name:'The Ordeal', detail:'The central crisis — the biggest challenge, the lowest point, the moment of apparent defeat. The hero must face their deepest fear or flaw. Death — literal or symbolic — is often present.', example:'Harry facing Voldemort in the forbidden forest. The Death Star trench run. Katniss in the arena\'s climactic battle.' },
+  { icon:'🏆', num:'Stage 6', name:'The Reward', detail:'Having survived the ordeal, the hero gains something — knowledge, an object, reconciliation, power. But the journey isn\'t over yet.', example:'Harry learning about his parents. Luke destroying the Death Star. Katniss surviving the Games.' },
+  { icon:'🌅', num:'Stage 7', name:'The Road Back', detail:'The hero must return to the ordinary world. But the return brings its own dangers — enemies pursue, the elixir threatens to be lost, the hero must choose to go back.', example:'The wizarding world\'s ongoing threat. The rebel alliance\'s continued fight. The political consequences of Katniss\'s survival.' },
+  { icon:'🌟', num:'Stage 8', name:'The Return — Transformed', detail:'The hero returns, but they are not the same person who left. The journey has changed them — and through them, the ordinary world is also changed.', example:'Harry understanding his destiny. Luke becoming a Jedi. Katniss becoming the Mockingjay.' },
+];
+
+function buildHeroJourney() {
+  const grid = document.getElementById('hero-journey-grid');
+  if (!grid) return;
+  HJ_STAGES.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'hj-stage'; div.id = 'hjs-'+i;
+    div.innerHTML = `
+      <div class="hj-icon">${s.icon}</div>
+      <div class="hj-num">${s.num}</div>
+      <div class="hj-name">${s.name}</div>
+      <div class="hj-detail" id="hjd-${i}">
+        ${s.detail}
+        <div class="hj-example">${s.example}</div>
+      </div>`;
+    div.addEventListener('click', () => {
+      document.getElementById('hjd-'+i).classList.toggle('show');
+      div.classList.toggle('hjs-open');
+    });
+    grid.appendChild(div);
+  });
+}
+
+// ── VOICE COMPARISON ──
+const VOICE_PAIRS = [
+  { dominant_label:'THE OFFICIAL ACCOUNT', marginalised_label:'THE SILENCED ACCOUNT',
+    dominant:'Columbus discovered the Americas in 1492, opening a new world to European civilisation and beginning the age of exploration that would transform global trade, science and culture.',
+    marginalised:'In 1492, Taíno people on the island they called Ayiti watched strange ships approach. Within 50 years of "contact," the Taíno population had fallen from an estimated 300,000 to near-zero through enslavement, massacre and disease. They had not been discovered. They had been erased.' },
+  { dominant_label:'THE FAIRY TALE', marginalised_label:'THE STEPMOTHERS VERSION',
+    dominant:'Cinderella was a gentle, patient girl mistreated by her jealous stepmother and ugly stepsisters. With the help of her fairy godmother, her true beauty was recognised and she married the prince, living happily ever after.',
+    marginalised:'I had three daughters of my own to clothe, feed and marry on a widow\'s income. The girl spent her time weeping by the fire when she could have been helping. When she vanished to some ball and came back with a royal offer, I thought: at least now she\'ll have a future. Nobody tells you how hungry a household can be.' },
+  { dominant_label:'THE NEWSPAPER REPORT', marginalised_label:'THE PROTESTER\'S ACCOUNT',
+    dominant:'Police were forced to make five arrests after protesters turned violent in the city centre yesterday, with officers pelted with missiles and three windows smashed. Businesses were forced to close early.',
+    marginalised:'We had been standing peacefully for four hours. When the police line advanced, I didn\'t understand why — we weren\'t blocking anything. The woman next to me fell. In the photographs, it looks like a riot. I was there. It was chaos for about ninety seconds. Then it was over, and we were the ones arrested.' },
+];
+
+function buildVoiceComparisons() {
+  const container = document.getElementById('voice-container');
+  if (!container) return;
+  VOICE_PAIRS.forEach((pair, pi) => {
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = `
+      <div class="voice-pair">
+        <div class="voice-box dominant">
+          <div class="vb-label">${pair.dominant_label}</div>
+          <div class="vb-text">${pair.dominant}</div>
+        </div>
+        <div class="voice-box marginalised">
+          <div class="vb-label">${pair.marginalised_label}</div>
+          <div class="vb-text">${pair.marginalised}</div>
+        </div>
+      </div>
+      <div style="background:white;border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:16px;">
+        <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;">What does the silenced account reveal that the dominant version hides?</div>
+        <textarea style="width:100%;padding:9px;background:var(--bg);border:1.5px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:13px;resize:none;min-height:52px;" placeholder="The silenced account reveals..."></textarea>
+      </div>`;
+    container.appendChild(wrapper);
+  });
+}
+
+// ── ETYMOLOGY EXPLORER ──
+const ETYM_WORDS = [
+  { word:'Disaster', modern:'A terrible event or catastrophe',
+    history:'The word carries the entire history of astrology in its roots.',
+    steps:[
+      { year:'c.1590s', text:'From Italian disastro — "ill-starred event"' },
+      { year:'From', text:'dis- (bad) + astro (star) — literally "bad star"' },
+      { year:'Origin', text:'Medieval Europeans believed human fate was written in the stars. A disaster was literally caused by a malevolent planetary alignment.' },
+      { year:'Today', text:'We use "disaster" for earthquakes, plane crashes, political failures — but we carry a 500-year-old belief in astral fate in the word without knowing it.' },
+    ]},
+  { word:'Salary', modern:'Regular payment for work',
+    history:'You are being paid in something Romans valued as much as money.',
+    steps:[
+      { year:'14th century', text:'From Latin salarium — payment made to Roman soldiers' },
+      { year:'From', text:'sal — Latin for salt' },
+      { year:'Why salt?', text:'Salt was essential for preserving food in the ancient world and was extraordinarily valuable. Roman soldiers were sometimes paid partly in salt, or given money specifically to buy it.' },
+      { year:'Legacy', text:'"Worth their salt" — being competent. Your monthly salary contains a 2,000-year-old reference to the Roman economy.' },
+    ]},
+  { word:'Gossip', modern:'Rumour, idle talk about others',
+    history:'This word used to describe your closest friends — and how they turned into rumourmongers is a story about social history.',
+    steps:[
+      { year:'Old English', text:'godsibb — "god-sibling," your child\'s godparent' },
+      { year:'Medieval', text:'Godparents were close family friends, invited to births and celebrations — people you talked with intimately' },
+      { year:'16th century', text:'The word shifted to mean "a person, mostly a woman, who delights in idle talk" — the godparents sitting around chatting at a christening' },
+      { year:'Today', text:'The people became their activity. Gossip — a word for a trusted intimate — became a word for trivial talk. Note how the pejorative shift tracked gender: women\'s social conversation was devalued.' },
+    ]},
+  { word:'Assassin', modern:'A hired killer of a political figure',
+    history:'This word travelled from medieval Persia to English via one of the strangest etymological journeys in the language.',
+    steps:[
+      { year:'11th–12th century', text:'From Arabic Hashishin — members of the Nizari Ismaili sect in Persia and Syria' },
+      { year:'The myth', text:'Medieval Crusaders brought back the story that these warriors used hashish (cannabis) before their missions — hence Hashishin. Modern historians are sceptical of this explanation.' },
+      { year:'Via', text:'The Crusaders encountered this group as political killers. The word entered Italian and French as assassino before reaching English in the 16th century.' },
+      { year:'Today', text:'Every time you use the word "assassin" you are using a word rooted in medieval Islamic history, Crusader propaganda, and possibly a drug — though exactly why is still debated.' },
+    ]},
+];
+
+function buildEtymExplorer() {
+  const container = document.getElementById('etym-container');
+  if (!container) return;
+  ETYM_WORDS.forEach((w, i) => {
+    const div = document.createElement('div');
+    div.className = 'etym-word'; div.id = 'ew-'+i;
+    div.innerHTML = `
+      <div class="ew-word">${w.word}</div>
+      <div class="ew-modern">${w.modern}</div>
+      <div style="font-size:12px;color:var(--muted);font-style:italic;font-family:var(--ff-display);">${w.history}</div>
+      <button style="background:var(--moss);color:white;border:none;border-radius:6px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--ff-body);margin-top:8px;" onclick="openEtym(${i})">Trace the history →</button>
+      <div class="ew-history" id="ewh-${i}">
+        <div class="ew-timeline">
+          ${w.steps.map(s=>`<div class="ew-step"><div class="ew-year">${s.year}</div><div>${s.text}</div></div>`).join('')}
+        </div>
+        <div style="margin-top:12px;">
+          <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">What does this word's history reveal?</div>
+          <textarea style="width:100%;padding:8px;background:var(--bg);border:1.5px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:12px;resize:none;min-height:44px;" placeholder="The history of this word reveals..."></textarea>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function openEtym(i) {
+  const el = document.getElementById('ewh-'+i);
+  el.classList.toggle('show');
+  document.getElementById('ew-'+i).classList.toggle('ew-open');
+}
+
+// ── GENRE CARDS ──
+const GENRES = [
+  { icon:'📰', name:'Personal Essay', desc:'Non-fiction piece exploring a personal experience or observation. First person, reflective, honest.',
+    craft:'What makes it work: vulnerability, specificity, a controlling idea. The best personal essays use the particular (your experience) to say something universal. Avoid: vague generalities, excessive self-pity, not arriving anywhere by the end.',
+    aim:'500–600 words' },
+  { icon:'🎤', name:'Speech', desc:'Persuasive address to a real or imagined audience. A cause you genuinely care about.',
+    craft:'What makes it work: a clear single argument, a powerful opening that establishes stakes, rhetorical devices used deliberately, a memorable closing. Every paragraph should earn its place. Avoid: too many points, passive language, generic appeals.',
+    aim:'300–400 words, spoken aloud' },
+  { icon:'📖', name:'Short Story', desc:'Narrative fiction — a character in a situation. One scene or one day, not an epic.',
+    craft:'What makes it work: one thing happening to one person, told with specificity and precision. Begin at the moment of change, not before it. End with the consequence of the change. Avoid: too much backstory, telling us what to feel, nothing actually happening.',
+    aim:'400–500 words' },
+  { icon:'📋', name:'Investigative Feature', desc:'Journalistic non-fiction exploring a real issue through a combination of reportage, research and analysis.',
+    craft:'What makes it work: opening with one person or one moment, widening to the larger issue, using quoted sources, returning to the opening at the end. The structure is a spiral, not a line. Avoid: listing facts without narrative shape, burying the angle.',
+    aim:'500–600 words' },
+  { icon:'📝', name:'Opinion Column', desc:'A short, punchy argument on a topic you have genuine views about.',
+    craft:'What makes it work: one clear, arguable claim stated within the first two sentences. Evidence. Engagement with the best counter-argument. A final line that lands. Avoid: hedging, changing your mind mid-piece, being polite instead of precise.',
+    aim:'250–300 words' },
+  { icon:'🎭', name:'Dramatic Monologue', desc:'A character speaks directly to us. Could be a historical figure, a fictional character, or an invented voice.',
+    craft:'What makes it work: a distinctive voice from the first word, something at stake for the speaker, things said between the lines. The reader should understand more than the speaker does. Avoid: the character explaining themselves too clearly, generic speech patterns.',
+    aim:'200–300 words' },
+];
+
+function buildGenreCards() {
+  const container = document.getElementById('genre-container');
+  if (!container) return;
+  const grid = document.createElement('div');
+  grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:14px;';
+  GENRES.forEach((g, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'background:var(--card);border:1.5px solid var(--border);border-radius:9px;padding:14px;cursor:pointer;transition:all 0.2s;user-select:none;';
+    div.innerHTML = `
+      <div style="font-size:24px;margin-bottom:8px;">${g.icon}</div>
+      <div style="font-family:var(--ff-display);font-size:15px;font-weight:700;margin-bottom:4px;">${g.name}</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.4;">${g.desc}</div>
+      <div style="font-family:var(--ff-mono);font-size:10px;color:var(--gold);letter-spacing:0.5px;">Aim: ${g.aim}</div>
+      <div id="gd-${i}" style="display:none;font-size:12px;color:#3a2810;line-height:1.6;padding-top:10px;border-top:1px solid var(--border);margin-top:8px;animation:fadeUp 0.3s ease;">${g.craft}</div>`;
+    div.addEventListener('click', () => {
+      const det = document.getElementById('gd-'+i);
+      det.style.display = det.style.display === 'none' ? 'block' : 'none';
+      div.style.borderColor = det.style.display !== 'none' ? 'var(--crimson)' : 'var(--border)';
+      // Update genre label in fp footer
+      const label = document.getElementById('fp-genre-label');
+      if (label && det.style.display !== 'none') label.textContent = g.name + ' · ' + g.aim;
+    });
+    grid.appendChild(div);
+  });
+  container.appendChild(grid);
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  buildFramingPairs();
+  buildSpeeches();
+  buildHeroJourney();
+  buildVoiceComparisons();
+  buildEtymExplorer();
+  buildGenreCards();
+  getTab('l1').classList.add('visited');
+});
+</script>
+</body>
+</html>

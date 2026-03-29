@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maths That Matters – Y9 Enrichment</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #f8f7f2;
+  --surface: #ffffff;
+  --card:    #ffffff;
+  --card2:   #f2f1ec;
+  --border:  #e0ddd4;
+  --ink:     #1a1a14;
+  --muted:   #7a7a6a;
+  --yellow:  #f5c800;
+  --yellow-d:#c9a200;
+  --yellow-l:#fef9d7;
+  --red:     #d93025;
+  --red-l:   #fce8e6;
+  --green:   #137333;
+  --green-l: #e6f4ea;
+  --blue:    #1967d2;
+  --blue-l:  #e8f0fe;
+  --purple:  #7b2d8b;
+  --purple-l:#f3e8fd;
+  --orange:  #e37400;
+  --orange-l:#fef0cd;
+
+  --l1c:#d93025; --l1l:#fce8e6;
+  --l2c:#1967d2; --l2l:#e8f0fe;
+  --l3c:#137333; --l3l:#e6f4ea;
+  --l4c:#e37400; --l4l:#fef0cd;
+  --l5c:#7b2d8b; --l5l:#f3e8fd;
+  --l6c:#1a1a14; --l6l:#f2f1ec;
+
+  --radius:10px;
+  --shadow:0 2px 16px rgba(26,26,20,0.08);
+  --ff-head:'Space Grotesk',sans-serif;
+  --ff-body:'Space Grotesk',sans-serif;
+  --ff-serif:'Spectral',serif;
+  --ff-mono:'Space Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--ff-body);
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  background-image:
+    linear-gradient(rgba(245,200,0,0.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(245,200,0,0.06) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+
+/* ── HERO ── */
+.hero{
+  background:var(--ink);
+  color:white;
+  padding:60px 24px 52px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(245,200,0,0.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(245,200,0,0.07) 1px,transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--yellow);color:var(--ink);
+  border-radius:999px;padding:6px 18px;
+  font-family:var(--ff-mono);font-size:11px;font-weight:700;
+  letter-spacing:1px;margin-bottom:22px;
+}
+.hero h1{
+  font-family:var(--ff-head);
+  font-size:clamp(32px,7vw,64px);
+  font-weight:700;line-height:1.0;
+  margin-bottom:14px;
+  letter-spacing:-1.5px;
+}
+.hero h1 em{color:var(--yellow);font-style:normal;}
+.hero-sub{
+  font-size:16px;color:rgba(255,255,255,0.6);
+  max-width:560px;margin:0 auto 36px;
+  line-height:1.8;font-weight:300;
+}
+.hero-pills{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:8px;
+  max-width:700px;margin:0 auto;
+}
+.hero-pill{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:999px;padding:7px 16px;
+  font-family:var(--ff-mono);font-size:11px;color:rgba(255,255,255,0.7);
+}
+
+/* ── NAV ── */
+nav{
+  background:var(--surface);
+  border-bottom:3px solid var(--yellow);
+  display:flex;overflow-x:auto;scrollbar-width:none;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(26,26,20,0.1);
+}
+nav::-webkit-scrollbar{display:none;}
+.nav-tab{
+  flex-shrink:0;padding:15px 18px;border:none;background:none;
+  font-family:var(--ff-body);font-size:12px;font-weight:600;
+  color:var(--muted);cursor:pointer;
+  border-bottom:3px solid transparent;margin-bottom:-3px;
+  transition:all 0.2s;white-space:nowrap;
+  display:flex;align-items:center;gap:7px;
+}
+.nav-tab:hover{color:var(--ink);}
+.nav-tab.active{color:var(--ink);border-bottom-color:var(--yellow);}
+.nt-check{display:none;color:var(--green);font-size:10px;}
+.nav-tab.visited .nt-check{display:inline;}
+
+/* ── MAIN ── */
+main{max-width:960px;margin:0 auto;padding:40px 16px 100px;}
+.panel{display:none;animation:fadeUp 0.35s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ── LESSON BANNER ── */
+.lesson-banner{
+  border-radius:var(--radius);padding:30px 34px;margin-bottom:26px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:flex-start;gap:20px;
+  border:2px solid;
+}
+.lesson-banner::after{
+  content:attr(data-num);position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  font-family:var(--ff-mono);font-size:120px;font-weight:700;
+  opacity:0.07;line-height:1;pointer-events:none;
+}
+.lb-icon{font-size:44px;flex-shrink:0;}
+.lb-meta .lb-tag{font-family:var(--ff-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:0.6;margin-bottom:5px;}
+.lb-meta h2{font-family:var(--ff-head);font-size:clamp(19px,4vw,26px);font-weight:700;line-height:1.1;margin-bottom:7px;}
+.lb-meta p{font-size:14px;line-height:1.6;max-width:520px;opacity:0.85;}
+.lb-out{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,0.08);border-radius:6px;padding:4px 12px;font-size:11px;font-weight:700;margin-top:10px;letter-spacing:0.3px;}
+
+/* ── CARD ── */
+.card{background:var(--card);border-radius:var(--radius);padding:24px;margin-bottom:18px;border:1px solid var(--border);box-shadow:var(--shadow);}
+.card h3{font-family:var(--ff-head);font-size:18px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.card p{font-size:14px;line-height:1.8;color:#3a3a2e;margin-bottom:12px;}
+.card p:last-child{margin-bottom:0;}
+.card p strong{color:var(--ink);font-weight:700;}
+
+/* ── CALLOUT BOXES ── */
+.fbox{border-radius:9px;padding:15px 19px;margin:13px 0;border-left:3px solid;}
+.fbox .fb-tag{font-family:var(--ff-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.fbox p{font-size:14px;line-height:1.7;margin:0;}
+.fbox p strong{font-weight:700;}
+.fbox.yellow{border-color:var(--yellow-d);background:var(--yellow-l);} .fbox.yellow .fb-tag{color:var(--yellow-d);}
+.fbox.red{border-color:var(--red);background:var(--red-l);}           .fbox.red   .fb-tag{color:var(--red);}
+.fbox.green{border-color:var(--green);background:var(--green-l);}     .fbox.green .fb-tag{color:var(--green);}
+.fbox.blue{border-color:var(--blue);background:var(--blue-l);}        .fbox.blue  .fb-tag{color:var(--blue);}
+.fbox.purple{border-color:var(--purple);background:var(--purple-l);} .fbox.purple .fb-tag{color:var(--purple);}
+.fbox.orange{border-color:var(--orange);background:var(--orange-l);} .fbox.orange .fb-tag{color:var(--orange);}
+.fbox.ink{border-color:var(--ink);background:var(--card2);}           .fbox.ink   .fb-tag{color:var(--ink);}
+
+/* ── OBJECTIVES ── */
+.objectives{background:var(--yellow-l);border:1px solid var(--yellow-d);border-radius:var(--radius);padding:18px 22px;margin-bottom:20px;}
+.objectives h4{font-family:var(--ff-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--yellow-d);margin-bottom:12px;}
+.obj-row{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#3a3a2e;margin-bottom:8px;line-height:1.5;}
+.obj-row:last-child{margin-bottom:0;}
+.obj-n{width:22px;height:22px;background:var(--ink);color:white;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+
+/* ── ACTIVITY ── */
+.activity{border-radius:var(--radius);padding:22px;margin-bottom:18px;border:2px dashed var(--yellow-d);background:var(--yellow-l);}
+.act-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.act-hdr h3{font-family:var(--ff-head);font-size:17px;font-weight:700;}
+.act-tag{background:var(--ink);color:white;border-radius:5px;padding:2px 10px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;}
+.activity p{font-size:14px;line-height:1.75;color:#3a3a2e;margin-bottom:10px;}
+.activity p:last-child{margin-bottom:0;}
+
+/* ── GRAPH SPOT ACTIVITY ── */
+.graph-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:560px){.graph-pair{grid-template-columns:1fr;}}
+.graph-box{background:white;border:2px solid var(--border);border-radius:9px;padding:16px;cursor:pointer;transition:all 0.2s;user-select:none;}
+.graph-box:hover:not(.gb-open){border-color:var(--ink);transform:translateY(-2px);}
+.gb-label{font-family:var(--ff-mono);font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px;letter-spacing:1px;}
+.gb-chart{height:100px;position:relative;margin-bottom:10px;}
+.gb-detail{display:none;font-size:13px;color:#3a3a2e;line-height:1.6;padding-top:10px;border-top:1px solid var(--border);margin-top:8px;}
+.gb-detail.show{display:block;animation:fadeUp 0.3s ease;}
+.gb-verdict{font-size:11px;font-weight:700;padding:4px 10px;border-radius:5px;margin-top:8px;display:inline-block;}
+.gbv-mislead{background:var(--red-l);color:var(--red);border:1px solid rgba(217,48,37,0.3);}
+.gbv-honest{background:var(--green-l);color:var(--green);border:1px solid rgba(19,115,51,0.3);}
+
+/* ── PARADOX EXPLORER ── */
+.paradox-card{background:white;border:2px solid var(--border);border-radius:9px;padding:18px;margin-bottom:12px;cursor:pointer;transition:all 0.2s;user-select:none;}
+.paradox-card:hover:not(.pc-open){border-color:var(--blue);transform:translateY(-2px);}
+.pc-name{font-family:var(--ff-head);font-size:16px;font-weight:700;margin-bottom:4px;}
+.pc-teaser{font-size:13px;color:var(--muted);margin-bottom:10px;}
+.pc-detail{display:none;font-size:14px;color:#3a3a2e;line-height:1.8;padding-top:12px;border-top:1px solid var(--border);margin-top:8px;}
+.pc-detail.show{display:block;animation:fadeUp 0.3s ease;}
+.pc-detail .pc-example{background:var(--blue-l);border-left:3px solid var(--blue);border-radius:0 7px 7px 0;padding:12px 16px;margin:10px 0;font-family:var(--ff-serif);font-style:italic;}
+.pc-ws{margin-top:12px;}
+.pc-ws label{font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px;}
+.pc-field{width:100%;padding:8px 12px;background:var(--card2);border:1px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:13px;resize:none;min-height:44px;transition:border-color 0.2s;}
+.pc-field:focus{outline:none;border-color:var(--blue);}
+.pc-field::placeholder{color:#a0a090;}
+
+/* ── PROBABILITY GAME ── */
+.prob-scenario{background:white;border:2px solid var(--border);border-radius:9px;padding:18px;margin-bottom:12px;}
+.prob-scenario h4{font-family:var(--ff-head);font-size:15px;font-weight:700;margin-bottom:8px;}
+.prob-q{font-size:14px;color:#3a3a2e;margin-bottom:12px;line-height:1.5;}
+.prob-opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.prob-opt{padding:9px 16px;border:2px solid var(--border);border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.18s;background:white;user-select:none;}
+.prob-opt:hover:not(.po-locked){border-color:var(--ink);}
+.prob-opt.po-correct{border-color:var(--green);background:var(--green-l);color:var(--green);}
+.prob-opt.po-wrong{border-color:var(--red);background:var(--red-l);color:var(--red);}
+.prob-fb{font-size:13px;font-weight:700;min-height:16px;}
+.prob-fb.pfgood{color:var(--green);}
+.prob-fb.pfbad{color:var(--red);}
+
+/* ── EV CALCULATOR ── */
+.ev-calc{background:white;border:2px solid var(--border);border-radius:9px;padding:20px;margin-bottom:14px;}
+.ev-calc h4{font-family:var(--ff-head);font-size:15px;font-weight:700;margin-bottom:14px;}
+.ev-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:center;margin-bottom:10px;}
+@media(max-width:560px){.ev-row{grid-template-columns:1fr 1fr;}}
+.ev-label{font-family:var(--ff-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.ev-input{padding:9px 12px;background:var(--card2);border:2px solid var(--border);border-radius:7px;font-family:var(--ff-mono);font-size:14px;font-weight:700;text-align:center;width:100%;transition:border-color 0.2s;}
+.ev-input:focus{outline:none;border-color:var(--yellow-d);}
+.ev-result{background:var(--ink);color:white;border-radius:7px;padding:10px 16px;text-align:center;margin-top:10px;}
+.ev-result .evr-num{font-family:var(--ff-mono);font-size:24px;font-weight:700;color:var(--yellow);}
+.ev-result .evr-label{font-size:11px;opacity:0.7;margin-top:4px;}
+
+/* ── GAME THEORY MATRIX ── */
+.matrix-wrap{overflow-x:auto;margin-bottom:14px;}
+.payoff-matrix{border-collapse:collapse;width:100%;font-size:13px;}
+.payoff-matrix th{background:var(--ink);color:white;padding:10px 14px;font-family:var(--ff-mono);font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;text-align:center;}
+.payoff-matrix td{border:2px solid var(--border);padding:12px 14px;text-align:center;vertical-align:middle;}
+.payoff-matrix .pm-row-header{background:var(--ink);color:white;font-family:var(--ff-mono);font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;}
+.pm-cell{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.pm-cell .pmc-you{font-family:var(--ff-mono);font-size:16px;font-weight:700;}
+.pm-cell .pmc-opp{font-family:var(--ff-mono);font-size:16px;font-weight:700;}
+.pm-cell .pmc-label{font-size:10px;color:var(--muted);}
+.pm-nash{background:var(--yellow-l);border:2px solid var(--yellow-d)!important;}
+.pm-worst{background:var(--red-l);}
+
+/* ── SCENARIO CARDS ── */
+.scenario-card{background:white;border:2px solid var(--border);border-radius:9px;padding:18px;margin-bottom:12px;cursor:pointer;transition:all 0.2s;user-select:none;}
+.scenario-card:hover:not(.scc-open){border-color:var(--purple);transform:translateY(-2px);}
+.sc-title{font-family:var(--ff-head);font-size:15px;font-weight:700;margin-bottom:4px;}
+.sc-hook{font-size:13px;color:var(--muted);margin-bottom:10px;}
+.sc-content{display:none;font-size:14px;color:#3a3a2e;line-height:1.8;padding-top:12px;border-top:1px solid var(--border);margin-top:8px;}
+.sc-content.show{display:block;animation:fadeUp 0.3s ease;}
+
+/* ── ALGORITHM CASE ── */
+.algo-case{background:white;border-radius:9px;overflow:hidden;margin-bottom:12px;border:2px solid var(--border);box-shadow:var(--shadow);}
+.ac-header{padding:14px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);}
+.ac-icon{font-size:26px;flex-shrink:0;}
+.ac-name{font-family:var(--ff-head);font-size:15px;font-weight:700;}
+.ac-body{padding:16px 18px;}
+.ac-body p{font-size:13px;color:#3a3a2e;line-height:1.7;margin-bottom:10px;}
+.ac-bias-bar{height:12px;background:var(--card2);border-radius:999px;overflow:hidden;margin-bottom:4px;}
+.ac-bias-fill{height:100%;border-radius:999px;}
+.ac-bar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--ff-mono);}
+.ac-verdict{font-size:12px;font-weight:700;padding:5px 12px;border-radius:5px;margin-top:10px;display:inline-block;}
+.acv-bias{background:var(--red-l);color:var(--red);border:1px solid rgba(217,48,37,0.3);}
+.acv-mixed{background:var(--orange-l);color:var(--orange);border:1px solid rgba(227,116,0,0.3);}
+
+/* ── WORKSHEET ── */
+.worksheet{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow);}
+.ws-header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.ws-icon{font-size:22px;}
+.ws-header h3{font-family:var(--ff-head);font-size:16px;font-weight:700;}
+.ws-header p{font-size:12px;color:var(--muted);margin-top:2px;}
+.ws-body{padding:20px;}
+.ws-field{margin-bottom:16px;}
+.ws-field:last-child{margin-bottom:0;}
+.ws-field label{display:block;font-family:var(--ff-mono);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.ws-hint{font-size:12px;color:#a0a090;font-style:italic;display:block;margin-bottom:6px;}
+.ws-field textarea,.ws-field input[type=text]{width:100%;padding:10px 13px;background:var(--card2);border:1.5px solid var(--border);border-radius:8px;font-family:var(--ff-body);font-size:14px;color:var(--ink);resize:vertical;transition:border-color 0.2s;}
+.ws-field textarea:focus,.ws-field input[type=text]:focus{outline:none;border-color:var(--yellow-d);background:white;}
+.ws-field textarea::placeholder,.ws-field input[type=text]::placeholder{color:#c0c0a8;}
+.ws-field textarea{min-height:76px;}
+.ws-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:540px){.ws-row{grid-template-columns:1fr;}}
+
+/* ── GLOSSARY ── */
+.gl-row{display:grid;grid-template-columns:160px 1fr;gap:0;border-bottom:1px solid var(--border);padding:10px 0;align-items:start;}
+.gl-row:last-child{border-bottom:none;}
+.gl-term{font-family:var(--ff-mono);font-size:12px;font-weight:700;color:var(--ink);padding-right:14px;line-height:1.4;padding-top:8px;}
+.gl-def{width:100%;padding:8px 12px;background:var(--card2);border:1.5px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:13px;color:var(--ink);resize:none;min-height:46px;transition:border-color 0.2s;}
+.gl-def:focus{outline:none;border-color:var(--yellow-d);}
+.gl-def::placeholder{color:#c0c0a8;}
+@media(max-width:520px){.gl-row{grid-template-columns:1fr;gap:6px;}}
+
+/* ── STARTER CHIPS ── */
+.s-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.s-chip{background:white;border:1.5px solid var(--border);color:#3a3a2e;border-radius:6px;padding:4px 11px;font-size:12px;cursor:pointer;transition:all 0.15s;font-family:var(--ff-body);}
+.s-chip:hover{border-color:var(--yellow-d);background:var(--yellow-l);}
+
+/* ── CHECKLIST ── */
+.cl-item{display:flex;align-items:center;gap:12px;padding:11px 15px;background:white;border:1.5px solid var(--border);border-radius:9px;cursor:pointer;transition:all 0.18s;font-size:14px;font-weight:500;user-select:none;color:#3a3a2e;margin-bottom:8px;}
+.cl-item:hover{border-color:var(--yellow-d);}
+.cl-item.checked{border-color:var(--green);background:var(--green-l);color:var(--green);}
+.cl-box{width:22px;height:22px;border:1.5px solid var(--border);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all 0.18s;}
+.cl-item.checked .cl-box{background:var(--green);border-color:var(--green);color:white;}
+
+/* ── SPECTRUM ── */
+.spec-wrap{margin:14px 0;}
+.spec-q{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.4;}
+.spec-row{display:flex;align-items:center;gap:12px;}
+.spec-row input[type=range]{flex:1;accent-color:var(--ink);}
+.spec-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px;}
+.spec-val{font-family:var(--ff-mono);font-size:18px;font-weight:700;color:var(--ink);min-width:44px;text-align:center;}
+
+/* ── QUIZ ── */
+.quiz-q{margin-bottom:18px;}
+.qq-text{font-size:15px;font-weight:600;margin-bottom:10px;color:var(--ink);line-height:1.4;}
+.quiz-opts{display:flex;flex-direction:column;gap:7px;}
+.quiz-opt{padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;transition:all 0.18s;background:white;display:flex;align-items:center;gap:10px;user-select:none;color:#3a3a2e;}
+.quiz-opt:hover:not(.qlocked){border-color:var(--ink);}
+.quiz-opt .qb{width:23px;height:23px;border-radius:5px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:var(--muted);}
+.quiz-opt.qok{border-color:var(--green);background:var(--green-l);color:var(--green);}
+.quiz-opt.qok .qb{background:var(--green);color:white;}
+.quiz-opt.qno{border-color:var(--red);background:var(--red-l);color:var(--red);}
+.quiz-opt.qno .qb{background:var(--red);color:white;}
+.quiz-fb{font-size:13px;font-weight:700;margin-top:7px;min-height:16px;}
+.quiz-fb.qgood{color:var(--green);}
+.quiz-fb.qbad{color:var(--red);}
+
+/* ── NOTEBOOK BOX ── */
+.notebook{background:white;border:2px solid var(--ink);border-radius:9px;padding:22px;margin-bottom:18px;position:relative;}
+.notebook::before{content:'';position:absolute;left:52px;top:0;bottom:0;width:2px;background:rgba(217,48,37,0.3);}
+.notebook-title{font-family:var(--ff-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.nb-line{display:flex;gap:14px;margin-bottom:12px;align-items:flex-start;}
+.nb-num{width:28px;height:28px;background:var(--yellow);border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:var(--ff-mono);font-size:12px;font-weight:700;color:var(--ink);flex-shrink:0;}
+.nb-field{flex:1;padding:8px 12px;background:var(--card2);border:1.5px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:13px;resize:none;min-height:46px;transition:border-color 0.2s;}
+.nb-field:focus{outline:none;border-color:var(--yellow-d);}
+.nb-field::placeholder{color:#c0c0a8;}
+
+/* ── SEARCH TASK ── */
+.search-task{background:var(--card2);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:18px;}
+.st-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.st-hdr h4{font-family:var(--ff-head);font-size:16px;font-weight:700;}
+.sn{width:30px;height:30px;background:var(--ink);color:white;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.s-steps{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
+.s-step{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#3a3a2e;line-height:1.5;}
+.ss-n{width:19px;height:19px;background:var(--ink);color:white;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;border:none;font-family:var(--ff-body);font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-dark{background:var(--ink);color:white;}
+.btn-dark:hover{background:#2a2a1e;transform:translateY(-1px);box-shadow:0 4px 14px rgba(26,26,20,0.25);}
+.btn-yellow{background:var(--yellow);color:var(--ink);}
+.btn-yellow:hover{background:var(--yellow-d);transform:translateY(-1px);box-shadow:0 4px 14px rgba(245,200,0,0.4);}
+.btn-outline{background:transparent;border:2px solid var(--ink);color:var(--ink);}
+.btn-outline:hover{background:var(--ink);color:white;}
+.btn-ghost{background:var(--card2);border:1.5px solid var(--border);color:var(--muted);}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink);}
+.btn-sm{padding:7px 14px;font-size:12px;}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+
+/* ── END CARD ── */
+.end-card{border-radius:var(--radius);padding:30px;text-align:center;margin-top:8px;background:var(--ink);color:white;}
+.end-card .ee{font-size:48px;margin-bottom:12px;}
+.end-card h3{font-family:var(--ff-head);font-size:22px;font-weight:700;margin-bottom:8px;}
+.end-card p{font-size:14px;color:rgba(255,255,255,0.65);max-width:420px;margin:0 auto 20px;line-height:1.7;}
+
+/* ── PRISONER INTERACTIVE ── */
+.prisoner-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+@media(max-width:500px){.prisoner-wrap{grid-template-columns:1fr;}}
+.prisoner-choice{border:2px solid var(--border);border-radius:9px;padding:16px;text-align:center;cursor:pointer;transition:all 0.2s;background:white;user-select:none;}
+.prisoner-choice:hover{border-color:var(--ink);transform:translateY(-2px);}
+.prisoner-choice.pc-selected{border-color:var(--yellow-d);background:var(--yellow-l);}
+.pc-icon{font-size:32px;margin-bottom:8px;}
+.pc-name{font-family:var(--ff-head);font-size:15px;font-weight:700;margin-bottom:4px;}
+.pc-desc{font-size:12px;color:var(--muted);line-height:1.4;}
+.prisoner-result{background:var(--ink);color:white;border-radius:9px;padding:16px;margin-bottom:14px;display:none;animation:fadeUp 0.3s ease;}
+.prisoner-result.show{display:block;}
+.pr-outcome{font-family:var(--ff-mono);font-size:18px;font-weight:700;color:var(--yellow);margin-bottom:8px;}
+.pr-explain{font-size:14px;line-height:1.6;color:rgba(255,255,255,0.8);}
+
+/* BAYES CALC */
+.bayes-wrap{background:white;border:2px solid var(--border);border-radius:9px;padding:20px;margin-bottom:14px;}
+.bayes-wrap h4{font-family:var(--ff-head);font-size:15px;font-weight:700;margin-bottom:14px;}
+.bayes-input-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;}
+@media(max-width:500px){.bayes-input-row{grid-template-columns:1fr;}}
+.bayes-field{text-align:center;}
+.bayes-field label{display:block;font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.bayes-field input[type=number]{width:100%;padding:9px;background:var(--card2);border:2px solid var(--border);border-radius:7px;font-family:var(--ff-mono);font-size:18px;font-weight:700;text-align:center;transition:border-color 0.2s;}
+.bayes-field input[type=number]:focus{outline:none;border-color:var(--yellow-d);}
+.bayes-result{background:var(--ink);color:white;border-radius:7px;padding:14px;text-align:center;}
+.br-num{font-family:var(--ff-mono);font-size:32px;font-weight:700;color:var(--yellow);}
+.br-label{font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px;}
+.br-explain{font-size:13px;color:rgba(255,255,255,0.75);margin-top:8px;line-height:1.6;}
+
+@media(max-width:600px){.lesson-banner{padding:20px;flex-direction:column;}.lb-icon{font-size:34px;}}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="hero-tag">Y9 Enrichment · 6 Lessons · Mathematics</div>
+  <h1>Maths That <em>Matters</em></h1>
+  <div class="hero-sub">Statistics, probability, game theory and algorithms — the four areas of mathematics that most shape the world you live in, and that school almost never teaches.</div>
+  <div class="hero-pills">
+    <div class="hero-pill">📊 How statistics lie</div>
+    <div class="hero-pill">🎲 Why your brain gets probability wrong</div>
+    <div class="hero-pill">♟️ The maths of decisions</div>
+    <div class="hero-pill">⚖️ Algorithms and justice</div>
+    <div class="hero-pill">📋 Portfolio each lesson</div>
+    <div class="hero-pill">🔍 Real investigations</div>
+  </div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <button class="nav-tab active" onclick="goTo('l1',this)" data-panel="l1"><span class="nt-check">✓</span>📊 L1: How Stats Lie</button>
+  <button class="nav-tab" onclick="goTo('l2',this)" data-panel="l2"><span class="nt-check">✓</span>📈 L2: Real Cases</button>
+  <button class="nav-tab" onclick="goTo('l3',this)" data-panel="l3"><span class="nt-check">✓</span>🎲 L3: Brain vs Probability</button>
+  <button class="nav-tab" onclick="goTo('l4',this)" data-panel="l4"><span class="nt-check">✓</span>💰 L4: Expected Value</button>
+  <button class="nav-tab" onclick="goTo('l5',this)" data-panel="l5"><span class="nt-check">✓</span>♟️ L5: Game Theory</button>
+  <button class="nav-tab" onclick="goTo('l6',this)" data-panel="l6"><span class="nt-check">✓</span>⚖️ L6: Algorithms &amp; Justice</button>
+</nav>
+
+<main>
+
+<!-- ════════════ L1: HOW STATISTICS LIE ════════════ -->
+<div class="panel active" id="panel-l1">
+  <div class="lesson-banner" style="background:var(--l1l);border-color:var(--l1c);color:var(--ink);" data-num="1">
+    <div class="lb-icon">📊</div>
+    <div class="lb-meta">
+      <div class="lb-tag" style="color:var(--l1c);">Lesson 1 of 6</div>
+      <h2>How Statistics Lie</h2>
+      <p>Mean, median, misleading graphs, and Simpson's paradox. Numbers don't lie — but the people who choose which numbers to show you often do.</p>
+      <div class="lb-out">📋 Output: Misleading Stat Exposed</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Know the difference between mean, median, and mode — and when each misleads</div>
+    <div class="obj-row"><div class="obj-n">2</div>Spot the seven most common ways graphs are manipulated</div>
+    <div class="obj-row"><div class="obj-n">3</div>Understand Simpson's Paradox and why it matters in medicine and policy</div>
+    <div class="obj-row"><div class="obj-n">4</div>Find and expose a real misleading statistic for your portfolio</div>
+  </div>
+
+  <div class="card">
+    <h3>📏 Mean vs Median — The Most Abused Distinction in Statistics</h3>
+    <p>Consider a company with 9 employees earning £25,000 each and one CEO earning £1,000,000. The <strong>mean salary is £107,500</strong>. The <strong>median salary is £25,000</strong>. Both are technically correct. Which one would you use if you were the CEO claiming the company pays well? Which would you use if you were a union representative?</p>
+    <div class="fbox yellow"><div class="fb-tag">The Rule</div><p>Use the <strong>mean</strong> when data is roughly symmetric with no extreme outliers. Use the <strong>median</strong> when there are outliers or skewed distributions — house prices, salaries, wealth. The median is almost always more representative of a "typical" person's experience. Politicians and companies overwhelmingly quote the mean when it flatters them.</p></div>
+    <div class="fbox red"><div class="fb-tag">Real Example</div><p>UK government statements about "average earnings" almost always use the <strong>mean</strong>. The Office for National Statistics publishes both. In 2023, mean full-time weekly earnings were £682. Median full-time weekly earnings were £612 — <strong>£70 lower</strong>. The gap exists because high earners pull the mean up. Most workers earn below the mean average.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>📉 Seven Ways Graphs Mislead</h3>
+    <p>You don't need to lie with numbers if you can choose how to display them. These are the most common techniques — used in newspapers, political campaigns, and advertising every day.</p>
+    <div class="fbox red"><div class="fb-tag">1. Truncated Y-axis</div><p>Starting the y-axis at something other than zero makes small changes look enormous. A 2% rise in crime looks like a 400% rise if the axis runs from 98 to 102.</p></div>
+    <div class="fbox orange"><div class="fb-tag">2. Cherry-picked time range</div><p>Choosing a start or end date that makes your trend look better. Stock prices always look impressive if you start from the right trough.</p></div>
+    <div class="fbox yellow"><div class="fb-tag">3. Dual axes</div><p>Using two different y-axes on the same graph can make completely unrelated trends look perfectly correlated. Nicolas Cage films released vs swimming pool drownings — genuinely correlated, causally meaningless.</p></div>
+    <div class="fbox green"><div class="fb-tag">4. Relative vs absolute risk</div><p>"This drug doubles your risk of a rare side effect!" Sounds terrifying. If the baseline risk is 1 in 100,000, doubling it gives 2 in 100,000. Absolute risk increase: 0.001%. Both statements are true.</p></div>
+    <div class="fbox blue"><div class="fb-tag">5. 3D charts</div><p>3D pie charts distort the apparent size of slices based on their position. The slice at the front appears larger than an identical slice at the back. There is no legitimate use for a 3D pie chart.</p></div>
+    <div class="fbox purple"><div class="fb-tag">6. Missing baseline</div><p>A graph showing "40% of people agreed" with no comparison to how many usually agree, or what the alternatives scored, is meaningless.</p></div>
+    <div class="fbox ink"><div class="fb-tag">7. Sample size hidden</div><p>"9 out of 10 dentists recommend..." How many dentists? How were they selected? Were they paid? Sample methodology is almost never shown in advertisements.</p></div>
+  </div>
+
+  <!-- GRAPH SPOT ACTIVITY -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🔍 Activity — Spot the Manipulation</h3><div class="act-tag">Interactive</div></div>
+    <p>Click each graph description to reveal what technique is being used and why it misleads. All based on real published graphs.</p>
+    <div id="graph-spot-container"></div>
+  </div>
+
+  <div class="card">
+    <h3>🔀 Simpson's Paradox — When the Whole Lies About the Parts</h3>
+    <p>Simpson's Paradox occurs when a trend appears in different groups of data but disappears — or reverses — when the groups are combined. It's not a mathematical trick. It's a genuine phenomenon that has led to wrong conclusions in medicine, sport and criminal justice.</p>
+    <div class="fbox blue"><div class="fb-tag">Classic Example — UC Berkeley Admissions (1973)</div><p>Data showed that <strong>44% of male applicants were admitted</strong> vs <strong>35% of female applicants</strong> — apparently discriminatory. But when broken down by department, women had a <strong>higher or equal acceptance rate in almost every individual department</strong>. The paradox: women disproportionately applied to more competitive departments. The aggregate data produced a false conclusion. The university was not discriminating — the data was.</p></div>
+    <div class="fbox green"><div class="fb-tag">Medical Example — Kidney Stones</div><p>A study found Treatment A had a <strong>78% success rate overall</strong>, Treatment B had <strong>83% overall</strong>. So B is better? No. For <em>small</em> kidney stones: A had 93%, B had 87%. For <em>large</em> stones: A had 73%, B had 69%. <strong>A is better for every size of stone</strong>. B's higher overall rate exists because it was used more on smaller (easier) stones. This is Simpson's Paradox — and it has led to wrong treatment recommendations in real medicine.</p></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card">
+    <h3>❓ Quick Check</h3>
+    <div class="quiz-q">
+      <div class="qq-text">1. A company reports "average salary of £80,000." Why might this be misleading?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>Because salaries change every year</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">B</div>Because the mean is pulled up by a few very high earners — most employees may earn far less</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">C</div>Because they should report the mode instead</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+    <div class="quiz-q">
+      <div class="qq-text">2. In the UC Berkeley admissions case, what actually caused the apparent gender bias in the data?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>Admissions officers were deliberately discriminating against women</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">B</div>Women applied disproportionately to more competitive departments, creating a misleading aggregate</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">C</div>The data was fabricated to hide discrimination</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Find and Expose a Misleading Statistic</h3><p>Find a real statistic from a newspaper, advert or politician. Expose how it misleads.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>The statistic (quote it exactly)</label>
+        <input type="text" placeholder="e.g. 'Crime has risen 200% under the current government'">
+      </div>
+      <div class="ws-field">
+        <label>Where you found it (URL or publication)</label>
+        <input type="text" placeholder="https://...">
+      </div>
+      <div class="ws-field">
+        <label>The technique being used</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'This statistic uses a truncated y-axis which ')">Truncated axis…</div>
+          <div class="s-chip" onclick="sApp(this,'This uses the mean instead of the median because ')">Mean vs median…</div>
+          <div class="s-chip" onclick="sApp(this,'This cherry-picks the time range by ')">Cherry-picked dates…</div>
+          <div class="s-chip" onclick="sApp(this,'This uses relative rather than absolute risk — ')">Relative vs absolute…</div>
+          <div class="s-chip" onclick="sApp(this,'The sample size is hidden because ')">Hidden sample…</div>
+        </div>
+        <textarea placeholder="The technique being used is..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>What the honest version of this statistic would look like</label>
+        <textarea placeholder="A more honest way to present this data would be..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Why do you think they chose to present it this way?</label>
+        <textarea placeholder="I think they presented it this way because..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 1</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Mean</div><textarea class="gl-def" placeholder="The mean is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Median</div><textarea class="gl-def" placeholder="The median is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Simpson's Paradox</div><textarea class="gl-def" placeholder="Simpson's Paradox is when..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Truncated axis</div><textarea class="gl-def" placeholder="A truncated axis is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row"><button class="btn btn-dark" onclick="goTo('l2',getTab('l2'))">Next: Real Cases →</button></div>
+</div>
+
+<!-- ════════════ L2: REAL CASES ════════════ -->
+<div class="panel" id="panel-l2">
+  <div class="lesson-banner" style="background:var(--l2l);border-color:var(--l2c);color:var(--ink);" data-num="2">
+    <div class="lb-icon">📈</div>
+    <div class="lb-meta">
+      <div class="lb-tag" style="color:var(--l2c);">Lesson 2 of 6</div>
+      <h2>Survivorship Bias, Base Rates &amp; Polling Failures</h2>
+      <p>Three more ways statistics mislead — each one with real consequences for how decisions get made about your world.</p>
+      <div class="lb-out">📋 Output: Simpson's Paradox Built from Scratch</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand survivorship bias and recognise it in real arguments</div>
+    <div class="obj-row"><div class="obj-n">2</div>Know what the base rate fallacy is — and how it kills people in medicine</div>
+    <div class="obj-row"><div class="obj-n">3</div>Understand why polls fail and what margin of error actually means</div>
+    <div class="obj-row"><div class="obj-n">4</div>Build your own Simpson's Paradox worked example</div>
+  </div>
+
+  <div class="card">
+    <h3>✈️ Survivorship Bias — We Only See the Survivors</h3>
+    <p>During World War II, the military analysed bullet holes on planes returning from missions to decide where to add armour. The bullet holes were concentrated on the wings and fuselage. Their initial plan: reinforce those areas. A statistician named Abraham Wald pointed out the fatal flaw.</p>
+    <div class="fbox yellow"><div class="fb-tag">Wald's Insight</div><p>The planes they were analysing were the ones that <strong>came back</strong>. The bullet holes showed where a plane <em>could</em> be hit and still survive. The areas with <em>no</em> bullet holes — the engines and cockpit — were precisely where they should add armour. Planes hit there didn't return to be counted. The sample was fundamentally biased toward survivors.</p></div>
+    <div class="fbox blue"><div class="fb-tag">Modern Examples</div><p><strong>"Most successful entrepreneurs dropped out of university"</strong> — true for those who succeeded; we don't count the thousands who dropped out and failed. <strong>"Music was better in the 1970s"</strong> — we remember the best songs from 1970; we don't remember the thousands of terrible ones. <strong>"Old buildings are better built"</strong> — we see the ones that survived; the poorly built ones collapsed. Every time you only see the winners, you're seeing survivorship bias.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🏥 The Base Rate Fallacy — Why Positive Tests Aren't What They Seem</h3>
+    <p>This is arguably the most dangerous statistical error in medicine — and understanding it could save your life.</p>
+    <div class="fbox red"><div class="fb-tag">The Scenario</div><p>A disease affects <strong>1 in 1,000 people</strong>. A test for this disease is <strong>99% accurate</strong> — it correctly identifies 99% of positive cases and correctly rejects 99% of negative cases. You test positive. What is the probability you actually have the disease?</p></div>
+    <div class="fbox green"><div class="fb-tag">The Answer (which is shocking)</div><p>About <strong>9%</strong>. Not 99%. Here's why: Test 100,000 people. About 100 have the disease — the test correctly finds 99 of them. The remaining 99,900 don't have the disease — but the test incorrectly flags 1% of them: <strong>999 false positives</strong>. So of the ~1,098 positive tests, only 99 are real. That's about 9%. A 99% accurate test gives you a 91% chance of a false alarm when the disease is rare. <strong>Base rate matters enormously.</strong></p></div>
+    <div class="fbox orange"><div class="fb-tag">Why This Matters</div><p>This calculation is called Bayes' Theorem and it is why mass screening programmes (testing everyone for rare diseases) can cause more harm than good through unnecessary treatment of false positives. It is also why breathalyser and drug test results should never be treated as definitive without understanding the base rate. Medical professionals routinely get this wrong — studies show doctors, not just patients, often don't account for base rates correctly.</p></div>
+  </div>
+
+  <!-- BAYES CALCULATOR -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🧮 Activity — Bayes' Theorem Calculator</h3><div class="act-tag">Interactive</div></div>
+    <p>Enter the three numbers for any test scenario. The calculator shows the actual probability of a true positive — which is almost always lower than people expect.</p>
+    <div class="bayes-wrap">
+      <h4>🔬 Test Scenario Calculator</h4>
+      <div class="bayes-input-row">
+        <div class="bayes-field">
+          <label>Disease prevalence (%)</label>
+          <input type="number" id="b-prev" value="0.1" step="0.01" min="0.001" max="100" oninput="calcBayes()">
+        </div>
+        <div class="bayes-field">
+          <label>Test sensitivity (%)</label>
+          <input type="number" id="b-sens" value="99" step="1" min="1" max="100" oninput="calcBayes()">
+        </div>
+        <div class="bayes-field">
+          <label>Test specificity (%)</label>
+          <input type="number" id="b-spec" value="99" step="1" min="1" max="100" oninput="calcBayes()">
+        </div>
+      </div>
+      <div class="bayes-result">
+        <div class="br-num" id="b-result">9.1%</div>
+        <div class="br-label">Probability of actually having the disease given a positive test</div>
+        <div class="br-explain" id="b-explain"></div>
+      </div>
+    </div>
+    <div class="ws-field" style="margin-top:10px;">
+      <label>Try the mammography scenario: prevalence 1%, sensitivity 90%, specificity 91%. What do you get?</label>
+      <textarea placeholder="When I enter these numbers, I get... This means that if a woman tests positive for breast cancer in a screening programme..."></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📊 Why Polls Fail — And What Margin of Error Really Means</h3>
+    <p>Polls are everywhere — but almost nobody reads them correctly. Here's what you actually need to know:</p>
+    <div class="fbox yellow"><div class="fb-tag">Margin of Error</div><p>A poll says Party A is on 42% ± 3%. This means the true figure could be anywhere between <strong>39% and 45%</strong>. If Party B is on 40% ± 3%, the overlap is enormous — you cannot conclude either is ahead. But headlines routinely say "Party A leads Party B" based on exactly this situation. The margin of error is almost never shown on news graphics.</p></div>
+    <div class="fbox red"><div class="fb-tag">The 2016 Problem — and Others</div><p>The <strong>Literary Digest</strong> poll in 1936 surveyed 2.4 million people and predicted Alf Landon would beat Roosevelt — one of the biggest polling failures in history. Why? Their sample came from car owners and telephone subscribers — disproportionately wealthy, disproportionately Republican. Sample size doesn't fix a biased sample. The 2016 Brexit referendum and US Presidential election were both called wrong by polls for similar reasons: non-representative samples and undercounting of certain demographics.</p></div>
+  </div>
+
+  <!-- PARADOX EXPLORER -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🔀 Activity — Statistical Paradox Explorer</h3><div class="act-tag">Interactive</div></div>
+    <p>Click each statistical paradox to understand it — then write your own explanation in plain English.</p>
+    <div id="paradox-container"></div>
+  </div>
+
+  <!-- PORTFOLIO: BUILD A SIMPSON'S PARADOX -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Build Your Own Simpson's Paradox</h3><p>Create a worked example using your own invented numbers. This is the hardest and most impressive portfolio piece so far.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>Your scenario (what are you measuring?)</label>
+        <input type="text" placeholder="e.g. Pass rates for two teachers across two different class types">
+      </div>
+      <div class="ws-field">
+        <label>Group A — overall figures (the misleading aggregate)</label>
+        <span class="ws-hint">e.g. Teacher X: 70% pass rate overall. Teacher Y: 75% pass rate overall.</span>
+        <textarea placeholder="Overall: ..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Group A — broken down (the true picture)</label>
+        <span class="ws-hint">Show how each subgroup actually reverses the conclusion.</span>
+        <textarea placeholder="For higher ability students: Teacher X = ___%, Teacher Y = ___%. For lower ability: Teacher X = ___%, Teacher Y = ___%. Therefore..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Explanation — why does the paradox occur in your example?</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The paradox occurs because Teacher X predominantly teaches ')">Paradox occurs because…</div>
+          <div class="s-chip" onclick="sApp(this,'The aggregate is misleading because it ignores ')">Aggregate ignores…</div>
+        </div>
+        <textarea placeholder="The paradox arises because..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 2</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Survivorship bias</div><textarea class="gl-def" placeholder="Survivorship bias is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Base rate</div><textarea class="gl-def" placeholder="A base rate is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Bayes' Theorem</div><textarea class="gl-def" placeholder="Bayes' Theorem is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Margin of error</div><textarea class="gl-def" placeholder="Margin of error means..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l1',getTab('l1'))">← Back</button>
+    <button class="btn btn-dark" onclick="goTo('l3',getTab('l3'))">Next: Brain vs Probability →</button>
+  </div>
+</div>
+
+<!-- ════════════ L3: BRAIN VS PROBABILITY ════════════ -->
+<div class="panel" id="panel-l3">
+  <div class="lesson-banner" style="background:var(--l3l);border-color:var(--l3c);color:var(--ink);" data-num="3">
+    <div class="lb-icon">🎲</div>
+    <div class="lb-meta">
+      <div class="lb-tag" style="color:var(--l3c);">Lesson 3 of 6</div>
+      <h2>Your Brain is Wrong About Probability</h2>
+      <p>The gambler's fallacy, the hot hand, the Monty Hall problem and the birthday problem. Your intuition about chance is reliably, predictably wrong.</p>
+      <div class="lb-out">📋 Output: Probability Myth-Buster Card</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand the gambler's fallacy and hot hand fallacy — and the difference between them</div>
+    <div class="obj-row"><div class="obj-n">2</div>Be able to solve and explain the Monty Hall problem</div>
+    <div class="obj-row"><div class="obj-n">3</div>Understand the birthday problem and calculate it correctly</div>
+    <div class="obj-row"><div class="obj-n">4</div>Write a probability myth-buster card</div>
+  </div>
+
+  <div class="card">
+    <h3>🎰 The Gambler's Fallacy</h3>
+    <p>A coin lands heads 10 times in a row. Most people feel strongly that tails is "due." This feeling is the <strong>gambler's fallacy</strong> — and it is completely wrong. The coin has no memory. Each flip is an independent event. The probability of tails on flip 11 is exactly 50%, regardless of what came before.</p>
+    <div class="fbox red"><div class="fb-tag">Why our brain gets this wrong</div><p>Our brains are pattern-recognition machines. We evolved to notice streaks and sequences because they often do signal something meaningful — clouds before rain, animal tracks before prey. Randomness genuinely feels unnatural to us. But in truly random systems, the past has <em>no</em> causal connection to the future.</p></div>
+    <div class="fbox yellow"><div class="fb-tag">Real Consequence</div><p>A 2016 study found that asylum decisions made by immigration judges were affected by the gambler's fallacy. Judges were significantly less likely to grant asylum to an applicant if the previous two or three applicants had been granted it — as if they felt approval was "due" to go the other way. <strong>People's lives were affected by a mathematical error in a judge's intuition.</strong></p></div>
+  </div>
+
+  <div class="card">
+    <h3>🏀 The Hot Hand — When It's NOT a Fallacy</h3>
+    <p>For years, psychologists said the "hot hand" in basketball — the feeling that a player who has just scored several times is more likely to score again — was an illusion, another form of the gambler's fallacy. Then in 2015, new analysis overturned this conclusion.</p>
+    <div class="fbox green"><div class="fb-tag">The Complication</div><p>Gilovich, Vallone and Tversky (1985) studied NBA data and concluded the hot hand was a cognitive illusion. But Miller and Sanjurjo (2015) found a statistical flaw in the original study. When corrected, the data actually showed the hot hand <strong>is real</strong> in basketball — players genuinely do shoot better during streaks. The difference: basketball involves skill (where recent performance can predict future performance), while a coin involves pure randomness. Context matters.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🚪 The Monty Hall Problem</h3>
+    <p>You are on a game show. Three doors: behind one is a car, behind two are goats. You pick Door 1. The host opens Door 3 — a goat. He offers you the chance to switch to Door 2. Should you?</p>
+    <div class="fbox blue"><div class="fb-tag">The Answer: Always Switch</div><p>Switching gives you a <strong>2/3 chance</strong> of winning. Staying gives you <strong>1/3</strong>. When you first chose, you had a 1/3 chance of being right. The other two doors together had a 2/3 chance of containing the car. The host's action — who always opens a goat door — doesn't change your original odds. It concentrates the 2/3 probability onto the single remaining door. This was published in 1990 and provoked thousands of angry letters from mathematicians insisting it was wrong. It isn't.</p></div>
+  </div>
+
+  <!-- PROBABILITY GAME -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🎲 Activity — Test Your Probability Intuition</h3><div class="act-tag">Interactive</div></div>
+    <p>Answer each question with your gut instinct first — then check. The point is to feel how wrong our intuition can be, not to get the answer right.</p>
+    <div id="prob-game-container"></div>
+  </div>
+
+  <!-- PORTFOLIO: MYTH BUSTER CARD -->
+  <div class="notebook">
+    <div class="notebook-title">📋 Portfolio — Probability Myth-Buster Card</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Choose ONE probability misconception from this lesson. Explain it clearly enough that a friend who hasn't studied it would understand — and be convinced. Use a concrete example with real numbers.</p>
+    <div class="nb-line"><div class="nb-num">1</div><textarea class="nb-field" placeholder="The misconception: most people believe..."></textarea></div>
+    <div class="nb-line"><div class="nb-num">2</div><textarea class="nb-field" placeholder="Why this seems intuitive: our brains think... because..."></textarea></div>
+    <div class="nb-line"><div class="nb-num">3</div><textarea class="nb-field" placeholder="Why it's wrong: the actual mathematics shows... (use numbers)"></textarea></div>
+    <div class="nb-line"><div class="nb-num">4</div><textarea class="nb-field" placeholder="Real-world consequence: this error matters because..."></textarea></div>
+    <div class="nb-line"><div class="nb-num">5</div><textarea class="nb-field" placeholder="The simplest way to explain the correct answer: imagine..."></textarea></div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 3</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Gambler's fallacy</div><textarea class="gl-def" placeholder="The gambler's fallacy is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Independent events</div><textarea class="gl-def" placeholder="Independent events are..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Conditional probability</div><textarea class="gl-def" placeholder="Conditional probability is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Hot hand fallacy</div><textarea class="gl-def" placeholder="The hot hand fallacy refers to..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l2',getTab('l2'))">← Back</button>
+    <button class="btn btn-dark" onclick="goTo('l4',getTab('l4'))">Next: Expected Value →</button>
+  </div>
+</div>
+
+<!-- ════════════ L4: EXPECTED VALUE ════════════ -->
+<div class="panel" id="panel-l4">
+  <div class="lesson-banner" style="background:var(--l4l);border-color:var(--l4c);color:var(--ink);" data-num="4">
+    <div class="lb-icon">💰</div>
+    <div class="lb-meta">
+      <div class="lb-tag" style="color:var(--l4c);">Lesson 4 of 6</div>
+      <h2>Expected Value — The Mathematics of Decisions</h2>
+      <p>Why do people buy lottery tickets? Why do casinos always win? Why is insurance rational even when you never claim? Expected value explains all of it.</p>
+      <div class="lb-out">📋 Output: Real Decision Analysis</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand and calculate expected value</div>
+    <div class="obj-row"><div class="obj-n">2</div>Know why lotteries, casinos and insurance all make mathematical sense from different perspectives</div>
+    <div class="obj-row"><div class="obj-n">3</div>Apply expected value to a real decision</div>
+    <div class="obj-row"><div class="obj-n">4</div>Write a complete expected value analysis for your portfolio</div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 What is Expected Value?</h3>
+    <p>Expected value (EV) is the average outcome you would get if you repeated a decision many times. It is calculated by multiplying each possible outcome by its probability, then summing them:</p>
+    <div class="fbox yellow"><div class="fb-tag">The Formula</div><p><strong>EV = (Outcome 1 × Probability 1) + (Outcome 2 × Probability 2) + …</strong></p><p style="margin-top:8px;">Simple example: You flip a coin. Heads: win £3. Tails: lose £1. EV = (£3 × 0.5) + (−£1 × 0.5) = £1.50 − £0.50 = <strong>+£1.00</strong>. This is a positive EV game — you should play it as many times as possible.</p></div>
+    <div class="fbox red"><div class="fb-tag">The Lottery — A Mathematical Disaster</div><p>The UK National Lottery jackpot is typically around £5 million. The probability of winning is 1 in 45,057,474. A ticket costs £2. EV = (£5,000,000 × 1/45,057,474) + (£0 × 45,057,473/45,057,474) − £2 ≈ <strong>−£1.89 per ticket</strong>. For every £2 you spend, you get approximately 11p back on average. The lottery is a deeply negative EV activity. This is not a secret — it's how the lottery funds public projects.</p></div>
+    <div class="fbox green"><div class="fb-tag">Insurance — Why Losing Money Can Be Rational</div><p>Car insurance has negative expected value — on average, you pay more in premiums than you receive in claims. So why buy it? Because the <strong>utility</strong> of avoiding a catastrophic loss (writing off your car, a £50,000 medical bill) is worth more than its expected value. Expected value assumes money has equal utility at all amounts — but losing £1,000 when you only have £1,000 is catastrophically worse than losing £1,000 when you have £1,000,000. Insurance is rational because it protects against ruin, not because it has positive EV.</p></div>
+  </div>
+
+  <!-- EV CALCULATOR -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🧮 Activity — Expected Value Calculator</h3><div class="act-tag">Interactive</div></div>
+    <p>Enter outcomes and probabilities for any scenario. The calculator gives you the expected value and tells you whether to take the bet.</p>
+    <div id="ev-calculator-container"></div>
+  </div>
+
+  <div class="card">
+    <h3>🎰 Why Casinos Always Win — The House Edge</h3>
+    <p>European roulette has 37 numbers (0–36). You bet £1 on a single number. If it wins, you get £36 back (35:1 odds). The probability of winning is 1/37.</p>
+    <div class="fbox orange"><div class="fb-tag">The Calculation</div><p>EV = (£35 × 1/37) + (−£1 × 36/37) = £0.946 − £0.973 = <strong>−£0.027</strong>. For every £1 you bet, you lose 2.7p on average. This seems small — but applied across millions of bets, it guarantees the casino profits. <strong>The house edge is simply negative expected value built into the game design</strong>. All casino games have it. The longer you play, the more certain your loss becomes.</p></div>
+    <div class="fbox blue"><div class="fb-tag">The Kelly Criterion — Optimal Betting</div><p>If you have found a positive EV bet, how much should you stake? The Kelly Criterion gives the mathematically optimal answer: stake the fraction of your bankroll equal to your edge divided by the odds. It maximises long-term growth while preventing ruin. Professional gamblers and hedge funds use it. The formula is: <strong>f = (bp − q) / b</strong>, where b = odds, p = probability of winning, q = probability of losing.</p></div>
+  </div>
+
+  <!-- PORTFOLIO: REAL DECISION ANALYSIS -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Real Decision Analysis</h3><p>Apply expected value to a real decision. Choose one of the suggestions or your own.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>The decision you're analysing</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'Whether to buy travel insurance for a holiday')">Travel insurance</div>
+          <div class="s-chip" onclick="sApp(this,'Whether to enter a raffle at a school fair')">School fair raffle</div>
+          <div class="s-chip" onclick="sApp(this,'Whether to revise more or go to sleep earlier before an exam')">Revision vs sleep</div>
+          <div class="s-chip" onclick="sApp(this,'Whether to take a part-time job with uncertain hours')">Part-time job</div>
+        </div>
+        <input type="text" placeholder="I am analysing the decision of...">
+      </div>
+      <div class="ws-row">
+        <div class="ws-field">
+          <label>Possible outcomes and their values</label>
+          <textarea placeholder="Outcome 1: [what happens] = [financial/personal value]&#10;Outcome 2: ..."></textarea>
+        </div>
+        <div class="ws-field">
+          <label>Probabilities (must add to 1)</label>
+          <textarea placeholder="P(Outcome 1) = ___&#10;P(Outcome 2) = ___&#10;Total = 1.0"></textarea>
+        </div>
+      </div>
+      <div class="ws-field">
+        <label>Your expected value calculation (show working)</label>
+        <textarea placeholder="EV = (value₁ × p₁) + (value₂ × p₂) = ..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Your decision — and whether EV fully captures it</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The EV calculation suggests I should ')">EV says…</div>
+          <div class="s-chip" onclick="sApp(this,'However, EV doesn\'t fully capture this because ')">EV doesn\'t capture…</div>
+          <div class="s-chip" onclick="sApp(this,'The emotional or non-financial factors are ')">Non-financial factors…</div>
+        </div>
+        <textarea placeholder="Based on expected value, I should... However..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 4</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Expected value</div><textarea class="gl-def" placeholder="Expected value is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">House edge</div><textarea class="gl-def" placeholder="The house edge is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Risk aversion</div><textarea class="gl-def" placeholder="Risk aversion means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Kelly Criterion</div><textarea class="gl-def" placeholder="The Kelly Criterion is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l3',getTab('l3'))">← Back</button>
+    <button class="btn btn-dark" onclick="goTo('l5',getTab('l5'))">Next: Game Theory →</button>
+  </div>
+</div>
+
+<!-- ════════════ L5: GAME THEORY ════════════ -->
+<div class="panel" id="panel-l5">
+  <div class="lesson-banner" style="background:var(--l5l);border-color:var(--l5c);color:var(--ink);" data-num="5">
+    <div class="lb-icon">♟️</div>
+    <div class="lb-meta">
+      <div class="lb-tag" style="color:var(--l5c);">Lesson 5 of 6</div>
+      <h2>Game Theory — The Maths of Decisions</h2>
+      <p>The Prisoner's Dilemma. Nash equilibria. Why rational individuals produce irrational outcomes — and how this explains arms races, price wars, and why you can't get a taxi in the rain.</p>
+      <div class="lb-out">📋 Output: Game Theory Analysis of a Real Situation</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand the Prisoner's Dilemma and what it reveals about cooperation</div>
+    <div class="obj-row"><div class="obj-n">2</div>Know what a Nash equilibrium is and how to find one</div>
+    <div class="obj-row"><div class="obj-n">3</div>Apply game theory to real situations you recognise</div>
+    <div class="obj-row"><div class="obj-n">4</div>Write a game theory analysis of a real-world situation</div>
+  </div>
+
+  <div class="card">
+    <h3>🔒 The Prisoner's Dilemma</h3>
+    <p>Two suspects are arrested. They cannot communicate. Each is offered the same deal. The payoffs depend on what both choose:</p>
+    <div class="matrix-wrap">
+      <table class="payoff-matrix">
+        <tr>
+          <th></th>
+          <th>Prisoner B: Stay Silent</th>
+          <th>Prisoner B: Betray</th>
+        </tr>
+        <tr>
+          <td class="pm-row-header">Prisoner A: Stay Silent</td>
+          <td class="pm-nash">
+            <div class="pm-cell">
+              <div class="pmc-you" style="color:var(--green);">1 year</div>
+              <div class="pmc-label">A gets</div>
+              <div class="pmc-opp" style="color:var(--blue);">1 year</div>
+              <div class="pmc-label">B gets</div>
+            </div>
+          </td>
+          <td class="pm-worst">
+            <div class="pm-cell">
+              <div class="pmc-you" style="color:var(--red);">10 years</div>
+              <div class="pmc-label">A gets</div>
+              <div class="pmc-opp" style="color:var(--green);">0 years</div>
+              <div class="pmc-label">B gets</div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="pm-row-header">Prisoner A: Betray</td>
+          <td>
+            <div class="pm-cell">
+              <div class="pmc-you" style="color:var(--green);">0 years</div>
+              <div class="pmc-label">A gets</div>
+              <div class="pmc-opp" style="color:var(--red);">10 years</div>
+              <div class="pmc-label">B gets</div>
+            </div>
+          </td>
+          <td style="background:var(--red-l);">
+            <div class="pm-cell">
+              <div class="pmc-you" style="color:var(--red);">5 years</div>
+              <div class="pmc-label">A gets</div>
+              <div class="pmc-opp" style="color:var(--red);">5 years</div>
+              <div class="pmc-label">B gets</div>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <div class="fbox purple"><div class="fb-tag">The Nash Equilibrium — and Why It's Tragic</div><p>The <strong>Nash equilibrium</strong> is Betray/Betray — both get 5 years. Why? From A's perspective: if B stays silent, betraying gets A 0 years (better than 1). If B betrays, betraying gets A 5 years (better than 10). <strong>Betraying is always better regardless of what B does</strong>. B's logic is identical. So both betray — and both get 5 years — even though both staying silent would give 1 year each. Individually rational decisions produce a collectively terrible outcome.</p></div>
+  </div>
+
+  <!-- PRISONER INTERACTIVE -->
+  <div class="activity">
+    <div class="act-hdr"><h3>♟️ Activity — Play the Prisoner's Dilemma</h3><div class="act-tag">Interactive</div></div>
+    <p>You are Prisoner A. The computer plays Prisoner B using a random strategy. Make your choice — then see what happened. Play multiple times and notice: does the Nash equilibrium always occur?</p>
+    <div class="prisoner-wrap">
+      <div class="prisoner-choice" onclick="prisonerPlay('silent')" id="pc-silent">
+        <div class="pc-icon">🤐</div>
+        <div class="pc-name">Stay Silent</div>
+        <div class="pc-desc">Cooperate with your partner. Best collective outcome — but risky.</div>
+      </div>
+      <div class="prisoner-choice" onclick="prisonerPlay('betray')" id="pc-betray">
+        <div class="pc-icon">😈</div>
+        <div class="pc-name">Betray</div>
+        <div class="pc-desc">Dominant strategy. Individually rational — collectively irrational.</div>
+      </div>
+    </div>
+    <div class="prisoner-result" id="prisoner-result">
+      <div class="pr-outcome" id="pr-outcome"></div>
+      <div class="pr-explain" id="pr-explain"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:10px;">
+      <button class="btn btn-ghost btn-sm" onclick="resetPrisoner()">↺ Play again</button>
+    </div>
+    <div class="ws-field" style="margin-top:12px;">
+      <label>After playing several times — what strategy did you tend to adopt, and why?</label>
+      <textarea placeholder="I tended to choose... because... This relates to the Nash equilibrium because..."></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🌍 Real-World Game Theory</h3>
+    <p>The Prisoner's Dilemma structure appears everywhere in human affairs:</p>
+    <div class="fbox red"><div class="fb-tag">Arms Races</div><p>If both countries disarm, both are safer and save enormous resources. But if one disarms and the other doesn't, the disarmed country is vulnerable. So both arm — the Nash equilibrium. Both spend billions on weapons neither wants to use, in a situation both would prefer to escape.</p></div>
+    <div class="fbox yellow"><div class="fb-tag">Price Wars</div><p>Two supermarkets could both charge higher prices and earn good profits. But if one cuts prices, it gains customers — so the other must cut too. Both end up with lower margins than they'd prefer, locked in a race to the bottom. ASDA and Tesco have been in exactly this equilibrium for decades.</p></div>
+    <div class="fbox green"><div class="fb-tag">Climate Change</div><p>Each country benefits from others reducing emissions while free-riding on their effort. Reducing emissions is costly; the benefits are shared globally. The Nash equilibrium — without binding agreements — is for everyone to emit more than the global optimum. This is precisely why international climate agreements are so difficult to maintain: the game theory pushes every nation toward defection.</p></div>
+  </div>
+
+  <!-- SCENARIO CARDS -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🔍 Activity — Spot the Game</h3><div class="act-tag">Interactive</div></div>
+    <p>Click each scenario to discover the underlying game theory structure. Then identify the Nash equilibrium and whether it's collectively good or bad.</p>
+    <div id="scenario-container"></div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Game Theory Analysis</h3><p>Choose a real-world situation and analyse it using game theory. Be specific.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>The situation</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'Students deciding whether to cheat on an exam')">Exam cheating</div>
+          <div class="s-chip" onclick="sApp(this,'Countries negotiating fishing limits in shared waters')">Fishing limits</div>
+          <div class="s-chip" onclick="sApp(this,'Tech companies racing to release AI products')">AI race</div>
+          <div class="s-chip" onclick="sApp(this,'Two shops deciding whether to open on Sundays')">Sunday opening</div>
+        </div>
+        <input type="text" placeholder="I am analysing...">
+      </div>
+      <div class="ws-field">
+        <label>The players and their possible choices</label>
+        <textarea placeholder="Player 1: [who] can choose: [option A] or [option B]&#10;Player 2: [who] can choose: [option A] or [option B]"></textarea>
+      </div>
+      <div class="ws-field">
+        <label>The payoff matrix — what happens in each combination?</label>
+        <textarea placeholder="If both choose A: Player 1 gets [outcome], Player 2 gets [outcome]&#10;If P1=A, P2=B: ...&#10;If P1=B, P2=A: ...&#10;If both choose B: ..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>The Nash equilibrium — and whether it's collectively good</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The Nash equilibrium is for both players to choose ')">Nash equilibrium is…</div>
+          <div class="s-chip" onclick="sApp(this,'This is collectively bad because ')">Collectively bad because…</div>
+          <div class="s-chip" onclick="sApp(this,'The way to escape this equilibrium would be ')">Escape route…</div>
+        </div>
+        <textarea placeholder="The Nash equilibrium here is... This is / isn't collectively good because... A way to escape this trap would be..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 5</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Game theory</div><textarea class="gl-def" placeholder="Game theory is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Nash equilibrium</div><textarea class="gl-def" placeholder="A Nash equilibrium is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Dominant strategy</div><textarea class="gl-def" placeholder="A dominant strategy is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Collective action problem</div><textarea class="gl-def" placeholder="A collective action problem is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l4',getTab('l4'))">← Back</button>
+    <button class="btn btn-dark" onclick="goTo('l6',getTab('l6'))">Final Lesson: Algorithms &amp; Justice →</button>
+  </div>
+</div>
+
+<!-- ════════════ L6: ALGORITHMS AND JUSTICE ════════════ -->
+<div class="panel" id="panel-l6">
+  <div class="lesson-banner" style="background:var(--l6l);border-color:var(--l6c);color:var(--ink);" data-num="6">
+    <div class="lb-icon">⚖️</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 6 of 6</div>
+      <h2>Algorithms &amp; Justice — Can Maths Be Unfair?</h2>
+      <p>COMPAS in US courts. Facial recognition accuracy by race. Credit scoring. University admissions. When maths makes decisions about people, who is responsible?</p>
+      <div class="lb-out">📋 Output: Algorithmic Bias Investigation</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand how and why algorithms can encode and amplify bias</div>
+    <div class="obj-row"><div class="obj-n">2</div>Know real cases where algorithmic bias has caused documented harm</div>
+    <div class="obj-row"><div class="obj-n">3</div>Understand why "the algorithm is neutral" is rarely true</div>
+    <div class="obj-row"><div class="obj-n">4</div>Investigate a real algorithmic bias case for your portfolio</div>
+  </div>
+
+  <div class="card">
+    <h3>⚖️ How Algorithms Can Be Biased</h3>
+    <p>An algorithm is a set of mathematical rules for making a decision. It sounds neutral — no human prejudice, just numbers. But algorithms are built by humans, trained on human-generated data, and optimise for goals chosen by humans. Bias enters at every stage.</p>
+    <div class="fbox red"><div class="fb-tag">Training Data Bias</div><p>If you train a hiring algorithm on 10 years of past hiring decisions — and those decisions were biased against women — the algorithm learns to replicate that bias. Amazon built exactly this system and had to scrap it in 2018 when they discovered it was systematically downgrading CVs that contained the word "women's" (as in "women's chess club"). The algorithm was not programmed to discriminate — it learned discrimination from the data.</p></div>
+    <div class="fbox orange"><div class="fb-tag">Proxy Variables</div><p>Even if you remove race from a predictive algorithm, it can still discriminate through <strong>proxy variables</strong> — other variables that correlate with race. Postcode is a classic example. Postcode correlates with race in many areas. An algorithm that uses postcode as a variable — even for a legitimate reason like predicting commute reliability — may systematically disadvantage people from certain racial backgrounds. Removing the explicitly protected variable doesn't remove the discrimination.</p></div>
+    <div class="fbox yellow"><div class="fb-tag">The Optimisation Goal Problem</div><p>Algorithms optimise for whatever they are told to optimise for. YouTube's algorithm was optimised for watch time — so it learned that outrage and extremism kept people watching longer and began recommending increasingly extreme content. Facebook's engagement algorithm was optimised for engagement — it learned that anger drove more engagement than contentment. The algorithm did exactly what it was designed to do. The goal was wrong.</p></div>
+  </div>
+
+  <!-- ALGO CASES -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🔬 Activity — Algorithmic Bias Cases</h3><div class="act-tag">Case Studies</div></div>
+    <p>Read each real algorithmic bias case. The accuracy bars show the documented performance gap by demographic group.</p>
+    <div id="algo-cases-container"></div>
+  </div>
+
+  <div class="card">
+    <h3>🤔 The Impossible Problem: Three Definitions of Fairness</h3>
+    <p>Here is the most difficult insight in this lesson: there is no single definition of "fairness" — and <strong>three reasonable definitions are mathematically impossible to satisfy simultaneously</strong>.</p>
+    <div class="fbox blue"><div class="fb-tag">Definition 1: Calibration</div><p>Among people the algorithm scores as "high risk," the same proportion should actually reoffend regardless of race. If 60% of high-risk Black defendants reoffend, 60% of high-risk white defendants should too.</p></div>
+    <div class="fbox purple"><div class="fb-tag">Definition 2: Equal False Positives</div><p>The algorithm should be equally likely to wrongly label an innocent person as "high risk" regardless of race.</p></div>
+    <div class="fbox green"><div class="fb-tag">Definition 3: Equal False Negatives</div><p>The algorithm should be equally likely to miss someone who will actually reoffend, regardless of race.</p></div>
+    <div class="fbox red"><div class="fb-tag">The Impossibility Result (Chouldechova 2017)</div><p>Mathematician Alexandra Chouldechova proved that <strong>when two groups have different base rates of reoffending</strong> (which they do, due to historical inequality in policing and prosecution), it is <strong>mathematically impossible</strong> to satisfy all three definitions simultaneously. Any fair algorithm must choose which type of unfairness to accept. This is not a technical problem — it is a values problem wearing a mathematical costume. The question of which definition of fairness to use is a political and ethical question, not a mathematical one.</p></div>
+  </div>
+
+  <!-- DISCUSSION SPECTRUM -->
+  <div class="activity">
+    <div class="act-hdr"><h3>💬 Discussion — Who is Responsible?</h3><div class="act-tag">Discussion</div></div>
+    <div class="spec-wrap">
+      <div class="spec-q">"Companies should be legally liable for harm caused by biased algorithms, even if the bias was unintentional."</div>
+      <div class="spec-row"><span style="font-size:12px;color:var(--muted);">Strongly disagree</span><input type="range" min="0" max="100" value="50" oninput="this.nextElementSibling.textContent=this.value+'%'"><div class="spec-val">50%</div><span style="font-size:12px;color:var(--muted);">Strongly agree</span></div>
+    </div>
+    <div class="ws-field">
+      <label>Justify your position — engage with the strongest counter-argument</label>
+      <textarea placeholder="I think... The strongest argument against this is... However..."></textarea>
+    </div>
+    <div class="spec-wrap" style="margin-top:16px;">
+      <div class="spec-q">"Using any algorithm to make criminal justice decisions is inherently wrong, regardless of its accuracy."</div>
+      <div class="spec-row"><span style="font-size:12px;color:var(--muted);">Strongly disagree</span><input type="range" min="0" max="100" value="50" oninput="this.nextElementSibling.textContent=this.value+'%'"><div class="spec-val">50%</div><span style="font-size:12px;color:var(--muted);">Strongly agree</span></div>
+    </div>
+    <div class="ws-field">
+      <label>Justify your position</label>
+      <textarea placeholder="I think... because..."></textarea>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO: INVESTIGATION -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Algorithmic Bias Investigation</h3><p>Research one real algorithmic bias case (not covered in this lesson) and report on it.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>The algorithm you investigated</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The UK A-Level grading algorithm (2020)')">UK A-level grades 2020</div>
+          <div class="s-chip" onclick="sApp(this,'Dutch child benefits algorithm that wrongly accused 26,000 families of fraud')">Dutch benefits scandal</div>
+          <div class="s-chip" onclick="sApp(this,'Twitter/X image cropping algorithm')">Twitter image crop</div>
+          <div class="s-chip" onclick="sApp(this,'Apple credit card algorithm investigated for gender bias')">Apple Card gender bias</div>
+        </div>
+        <input type="text" placeholder="I investigated...">
+      </div>
+      <div class="ws-field">
+        <label>What the algorithm was designed to do</label>
+        <textarea placeholder="This algorithm was designed to..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>How the bias occurred — specifically</label>
+        <textarea placeholder="The bias occurred because..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Who was harmed — and how</label>
+        <textarea placeholder="The people harmed were... They were harmed by..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>What should have been done differently — and who should be responsible</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The company should have ')">Company should have…</div>
+          <div class="s-chip" onclick="sApp(this,'The government should require ')">Government should require…</div>
+          <div class="s-chip" onclick="sApp(this,'Legal responsibility lies with ')">Responsible party…</div>
+        </div>
+        <textarea placeholder="To prevent this, they should have... Responsibility lies with..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Source URL</label>
+        <input type="text" placeholder="https://...">
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 6 + Unit Review</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Algorithmic bias</div><textarea class="gl-def" placeholder="Algorithmic bias is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Proxy variable</div><textarea class="gl-def" placeholder="A proxy variable is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">False positive</div><textarea class="gl-def" placeholder="A false positive is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Optimisation</div><textarea class="gl-def" placeholder="Optimisation in algorithms means..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- PEER REVIEW -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">👥</div><div><h3>Peer Review — Unit Portfolio</h3><p>Swap portfolios. Check all 6 pieces against this rubric.</p></div></div>
+    <div class="ws-body">
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>L1: Misleading statistic identified, technique named correctly, honest version proposed</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>L2: Simpson's Paradox example uses real numbers that actually demonstrate the paradox</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>L3: Myth-buster card uses specific numbers — not just "it seems wrong"</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>L4: Expected value calculated correctly with working shown</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>L5: Game theory matrix correctly identifies the Nash equilibrium</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>L6: Investigation identifies a real case, explains mechanism, names who was harmed</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>All 6 glossaries completed in own words — not copied definitions</div>
+    </div>
+    <div class="ws-field" style="padding:0 20px 20px;margin-top:14px;">
+      <label>The strongest portfolio piece — and why</label>
+      <input type="text" placeholder="The strongest piece is L___ because...">
+    </div>
+    <div class="ws-field" style="padding:0 20px 20px;">
+      <label>The piece that needs most improvement</label>
+      <input type="text" placeholder="L___ could be improved by...">
+    </div>
+  </div>
+
+  <div class="end-card">
+    <div class="ee">🧮</div>
+    <h3>Unit Complete</h3>
+    <p>You can now read statistics critically, calculate expected value, understand why rational actors produce irrational outcomes, and investigate algorithmic injustice. These are tools most adults don't have.</p>
+    <div class="btn-row" style="justify-content:center;margin-top:0;">
+      <button class="btn btn-yellow" onclick="goTo('l1',getTab('l1'))">← Back to Start</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── NAV ──
+const panels = ['l1','l2','l3','l4','l5','l6'];
+function goTo(id, btn) {
+  panels.forEach(p => document.getElementById('panel-'+p).classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  if (btn) { btn.classList.add('active','visited'); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function getTab(id) { return document.querySelector(`[data-panel="${id}"]`); }
+
+// ── QUIZ ──
+function qAns(el, correct) {
+  const block = el.closest('.quiz-q');
+  if (block.querySelector('.qok,.qno')) return;
+  const fb = block.querySelector('.quiz-fb');
+  if (correct) { el.classList.add('qok'); fb.textContent='✓ Correct!'; fb.className='quiz-fb qgood'; }
+  else {
+    el.classList.add('qno'); fb.textContent='✗ Not quite — re-read the section above!'; fb.className='quiz-fb qbad';
+    block.querySelectorAll('.quiz-opt').forEach(o=>o.classList.add('qlocked'));
+    setTimeout(()=>{ el.classList.remove('qno'); block.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('qlocked')); fb.textContent=''; },1500);
+  }
+}
+
+// ── STARTER CHIPS ──
+function sApp(el, text) {
+  if (typeof el === 'string') el = document.getElementById(el);
+  if (!el) return;
+  let target = el;
+  if (!el.matches('textarea,input')) {
+    let sib = el.nextElementSibling;
+    while (sib && !sib.matches('textarea,input[type=text]')) sib = sib.nextElementSibling;
+    if (!sib) { const p = el.parentElement; sib = p.querySelector('textarea') || p.querySelector('input[type=text]'); }
+    if (sib) target = sib;
+  }
+  target.value += (target.value && !target.value.endsWith(' ') ? ' ' : '') + text;
+  target.focus();
+}
+
+// ── CHECKLIST ──
+function toggleCL(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.cl-box').textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+// ── GRAPH SPOT ──
+const GRAPHS = [
+  { label:'Graph A — UK Crime Statistics (tabloid newspaper)', verdict:'mislead', vtext:'Misleading — truncated axis',
+    detail:'The y-axis starts at 4,900,000 rather than 0. A rise from 5,000,000 to 5,200,000 crimes (a 4% increase) appears as a near-doubling on the graph. The chart was published during an election campaign. Starting the axis at zero would make the change barely visible.',
+    manipulation:'Truncated Y-axis: the axis starts at 4,900,000, not 0. A 4% increase looks like 100%.' },
+  { label:'Graph B — Company Share Price (annual report)', verdict:'mislead', vtext:'Misleading — cherry-picked dates',
+    detail:'The graph shows share price from March 2020 (the pandemic crash low) to present — spectacular growth. A graph starting from January 2020 would show a smaller net gain. A 5-year chart would show significant volatility. The start date was chosen precisely because it was the lowest point.',
+    manipulation:'Cherry-picked start date: begins at a historic low. Any other start date tells a different story.' },
+  { label:'Graph C — ONS Unemployment Data', verdict:'honest', vtext:'Honest — full axis, cited source',
+    detail:'This graph starts the y-axis at 0, covers a 10-year period, cites its source (ONS), uses absolute numbers not percentages without context, and shows both the trend and confidence intervals. It allows the reader to make their own assessment.',
+    manipulation:'No significant manipulation detected. This is what good data visualisation looks like.' },
+  { label:'Graph D — Drug Trial Results (pharmaceutical ad)', verdict:'mislead', vtext:'Misleading — relative vs absolute risk',
+    detail:'"This drug reduces your risk of a heart attack by 33%!" The fine print: baseline risk was 3 per 1,000 patients per year. The drug reduces it to 2 per 1,000 — an absolute reduction of 0.1%. Both statements are technically correct. The relative figure is used because 33% sounds more impressive than 0.1%.',
+    manipulation:'Relative vs absolute risk: 33% relative reduction = 0.1% absolute reduction. The absolute figure is hidden.' },
+];
+
+function buildGraphSpot() {
+  const container = document.getElementById('graph-spot-container');
+  if (!container) return;
+  GRAPHS.forEach((g, i) => {
+    const div = document.createElement('div');
+    div.className = 'graph-box'; div.id = 'gb-'+i;
+    const isHonest = g.verdict === 'honest';
+    div.innerHTML = `
+      <div class="gb-label">${g.label}</div>
+      <div class="gb-chart" style="background:${isHonest?'#e6f4ea':'#fce8e6'};border-radius:6px;display:flex;align-items:center;justify-content:center;">
+        <div style="font-size:11px;color:${isHonest?'#137333':'#d93025'};font-family:var(--ff-mono);text-align:center;padding:8px;">
+          ${isHonest ? '📊 Authentic graph' : '⚠️ Manipulated graph'}<br>
+          <span style="font-size:10px;opacity:0.7;">Click to investigate →</span>
+        </div>
+      </div>
+      <button style="background:var(--ink);color:white;border:none;border-radius:6px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--ff-body);" onclick="openGraph(${i})">Investigate →</button>
+      <div class="gb-detail" id="gbd-${i}">
+        <strong>What's happening:</strong> ${g.detail}<br><br>
+        <strong>Manipulation technique:</strong> ${g.manipulation}
+        <div class="gb-verdict ${isHonest?'gbv-honest':'gbv-mislead'}">${g.vtext}</div>
+        <div style="margin-top:10px;">
+          <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">How would you correct this graph?</div>
+          <textarea style="width:100%;padding:8px;background:var(--card2);border:1.5px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:12px;resize:none;min-height:44px;" placeholder="To make this graph honest, I would..."></textarea>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function openGraph(i) {
+  const el = document.getElementById('gbd-'+i);
+  el.classList.toggle('show');
+  document.getElementById('gb-'+i).classList.toggle('gb-open');
+}
+
+// ── PARADOX EXPLORER ──
+const PARADOXES = [
+  { name:"Berkson's Paradox", teaser:'Why hospital patients seem sicker than they are.',
+    truth:'In a hospital, you only see people sick enough to be admitted. If two diseases are each severe enough to require hospitalisation, patients admitted for disease A will appear less likely to also have disease B — because having either disease alone is enough to be hospitalised. This creates a spurious negative correlation between the diseases that doesn\'t exist in the general population.',
+    example:'Studies of hospitalised patients consistently find that COVID patients who smoke appear to have better outcomes. This seems to suggest smoking is protective — but it isn\'t. It\'s Berkson\'s Paradox: people who smoke and get COVID are more likely to be hospitalised even if they\'re less sick, distorting the comparison.' },
+  { name:"The Inspection Paradox", teaser:"Why buses always seem late and classes always seem full.",
+    truth:'If buses arrive on average every 10 minutes but irregularly, you are more likely to arrive during a long gap than a short gap. So your average wait is longer than 5 minutes — more like 6-7 minutes. Similarly, if class sizes average 25 but vary, you are more likely to be in a larger class. When you survey students about class size, the average they report is higher than the actual average class size, because large classes contain more students to survey.',
+    example:'This is why swimming pools always seem crowded, why you always seem to be in the slow supermarket queue, and why your friends always seem to have more friends than you (they are drawn from a sample biased toward popular people).' },
+  { name:"The Friendship Paradox", teaser:"Why your friends have more friends than you do — on average.",
+    truth:'For almost everyone in any social network, the average number of friends their friends have is greater than their own friend count. This is a mathematical certainty in any network where friendship counts vary. Popular people appear in more people\'s friend lists, so they are overrepresented in any "friends of friends" sample.',
+    example:'Facebook\'s data team confirmed this empirically: 93% of Facebook users have fewer friends than their friends\' average. This is not a sad fact about you — it is a mathematical property of networks with unequal degree distribution. It also means social media algorithms that amplify popular content make this effect more pronounced.' },
+];
+
+function buildParadoxExplorer() {
+  const container = document.getElementById('paradox-container');
+  if (!container) return;
+  PARADOXES.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'paradox-card'; div.id = 'pc-'+i;
+    div.innerHTML = `
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-teaser">${p.teaser}</div>
+      <button style="background:var(--blue);color:white;border:none;border-radius:6px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--ff-body);" onclick="openParadox(${i})">Explore →</button>
+      <div class="pc-detail" id="pcd-${i}">
+        ${p.truth}
+        <div class="pc-example">"${p.example}"</div>
+        <div class="pc-ws">
+          <label>Explain this paradox in one sentence your friend would understand</label>
+          <textarea class="pc-field" rows="2" placeholder="In simple terms, this paradox means..."></textarea>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function openParadox(i) {
+  const el = document.getElementById('pcd-'+i);
+  el.classList.toggle('show');
+  document.getElementById('pc-'+i).classList.toggle('pc-open');
+}
+
+// ── PROBABILITY GAME ──
+const PROB_QUESTIONS = [
+  { title:'The Coin Streak', q:'A fair coin lands heads 8 times in a row. What is the probability it lands heads on the next flip?', opts:['Less than 50% — tails is overdue','Exactly 50%','More than 50% — the streak will continue'],correct:1,
+    fb:'Exactly 50%. The coin has no memory. Each flip is independent. This is the gambler\'s fallacy — past results have zero effect on future independent events.' },
+  { title:'The Birthday Question', q:'How many people do you need in a room for there to be a better-than-even chance that two share a birthday?', opts:['183 people (half of 365)','75 people','23 people'],correct:2,
+    fb:'Just 23! With 23 people there are 253 possible pairs. The cumulative probability of at least one match reaches 50.7%. With 70 people it reaches 99.9%. Our brains wildly overestimate how many people are needed.' },
+  { title:'The Test Result', q:'A disease affects 1 in 1,000 people. A test is 99% accurate. You test positive. Rough probability you have the disease?', opts:['About 99%','About 50%','About 9%'],correct:2,
+    fb:'About 9%. Of 100,000 people tested: ~100 have the disease (99 correctly identified). ~99,900 don\'t — but 1% get false positives: ~999 false alarms. So 1,098 total positives, only 99 real. That\'s 9%. This is the base rate fallacy.' },
+  { title:'The Monty Hall Switch', q:'You pick Door 1. Host opens Door 3 (goat). Should you switch to Door 2?', opts:['No — it\'s 50/50 either way','Yes — switching gives 2/3 chance','Doesn\'t matter — the odds are equal'],correct:1,
+    fb:'Yes — switch. Your door still has a 1/3 chance. The remaining door has 2/3. When the host reveals a goat (always from the other two doors), he concentrates the 2/3 probability. Switching wins 2/3 of the time.' },
+];
+
+function buildProbGame() {
+  const container = document.getElementById('prob-game-container');
+  if (!container) return;
+  PROB_QUESTIONS.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'prob-scenario';
+    div.innerHTML = `
+      <h4>${q.title}</h4>
+      <div class="prob-q">${q.q}</div>
+      <div class="prob-opts">
+        ${q.opts.map((opt,oi) => `<div class="prob-opt" onclick="probAnswer(${qi},${oi},${oi===q.correct},this)">${opt}</div>`).join('')}
+      </div>
+      <div class="prob-fb" id="pfb-${qi}"></div>`;
+    container.appendChild(div);
+  });
+}
+
+function probAnswer(qi, oi, correct, el) {
+  const opts = el.closest('.prob-scenario').querySelectorAll('.prob-opt');
+  if ([...opts].some(o => o.classList.contains('po-correct') || o.classList.contains('po-wrong'))) return;
+  const fb = document.getElementById('pfb-'+qi);
+  el.classList.add(correct ? 'po-correct' : 'po-wrong');
+  opts.forEach(o => o.classList.add('po-locked'));
+  const q = PROB_QUESTIONS[qi];
+  opts[q.correct].classList.add('po-correct');
+  fb.textContent = (correct ? '✓ Correct! ' : '✗ Wrong — ') + q.fb;
+  fb.className = 'prob-fb ' + (correct ? 'pfgood' : 'pfbad');
+}
+
+// ── EV CALCULATOR ──
+function buildEVCalc() {
+  const container = document.getElementById('ev-calculator-container');
+  if (!container) return;
+  container.innerHTML = `
+    <div class="ev-calc">
+      <h4>💡 Expected Value Calculator — up to 4 outcomes</h4>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;font-family:var(--ff-mono);">Enter outcome values (£) and probabilities (0 to 1). Probabilities should sum to 1.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px;">
+        <div class="ev-label">Outcome Value (£)</div>
+        <div class="ev-label">Probability (0–1)</div>
+      </div>
+      ${[1,2,3,4].map(i => `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;">
+          <input class="ev-input" type="number" id="ev-val-${i}" placeholder="e.g. 100" oninput="calcEV()">
+          <input class="ev-input" type="number" id="ev-prob-${i}" placeholder="e.g. 0.25" step="0.01" min="0" max="1" oninput="calcEV()">
+        </div>`).join('')}
+      <div class="ev-result">
+        <div class="evr-num" id="ev-output">£0.00</div>
+        <div class="evr-label" id="ev-verdict">Enter values above to calculate expected value</div>
+      </div>
+    </div>`;
+}
+
+function calcEV() {
+  let ev = 0; let probSum = 0; let valid = true;
+  for (let i = 1; i <= 4; i++) {
+    const val = parseFloat(document.getElementById('ev-val-'+i).value);
+    const prob = parseFloat(document.getElementById('ev-prob-'+i).value);
+    if (!isNaN(val) && !isNaN(prob)) { ev += val * prob; probSum += prob; }
+    else if (document.getElementById('ev-val-'+i).value || document.getElementById('ev-prob-'+i).value) valid = false;
+  }
+  const output = document.getElementById('ev-output');
+  const verdict = document.getElementById('ev-verdict');
+  if (!valid || probSum === 0) { output.textContent = '—'; verdict.textContent = 'Complete both value and probability for each row'; return; }
+  output.textContent = (ev >= 0 ? '+' : '') + '£' + ev.toFixed(2);
+  output.style.color = ev >= 0 ? 'var(--yellow)' : '#f87171';
+  const pctDiff = Math.abs(probSum - 1);
+  verdict.textContent = pctDiff > 0.01
+    ? `⚠️ Probabilities sum to ${probSum.toFixed(2)} — they should sum to 1.0`
+    : ev > 0 ? '✅ Positive EV — take this bet if you can repeat it many times'
+    : ev < 0 ? '❌ Negative EV — the house wins over time. Walk away.'
+    : '⚖️ Break-even — neither good nor bad';
+}
+
+// ── BAYES CALCULATOR ──
+function calcBayes() {
+  const prev = parseFloat(document.getElementById('b-prev').value) / 100;
+  const sens = parseFloat(document.getElementById('b-sens').value) / 100;
+  const spec = parseFloat(document.getElementById('b-spec').value) / 100;
+  if (isNaN(prev) || isNaN(sens) || isNaN(spec)) return;
+  const tp = prev * sens;
+  const fp = (1 - prev) * (1 - spec);
+  const ppv = tp / (tp + fp);
+  const result = document.getElementById('b-result');
+  const explain = document.getElementById('b-explain');
+  result.textContent = (ppv * 100).toFixed(1) + '%';
+  result.style.color = ppv < 0.5 ? '#f87171' : ppv < 0.8 ? 'var(--yellow)' : '#4ade80';
+  const pop = 100000;
+  const truePos = Math.round(pop * prev * sens);
+  const falsePos = Math.round(pop * (1-prev) * (1-spec));
+  explain.textContent = `In 100,000 tests: ${truePos} true positives, ${falsePos} false positives. Only ${(ppv*100).toFixed(1)}% of positive tests are real.`;
+}
+
+// ── PRISONER DILEMMA ──
+function prisonerPlay(myChoice) {
+  const bChoice = Math.random() > 0.5 ? 'silent' : 'betray';
+  const result = document.getElementById('prisoner-result');
+  const outcome = document.getElementById('pr-outcome');
+  const explain = document.getElementById('pr-explain');
+  let years, bYears, msg;
+  if (myChoice === 'silent' && bChoice === 'silent') { years=1; bYears=1; msg='You both cooperated. Both get 1 year. This is the best collective outcome — but required mutual trust. In a one-shot game with a stranger, it\'s a risk.'; }
+  else if (myChoice === 'silent' && bChoice === 'betray') { years=10; bYears=0; msg='You cooperated, they betrayed. You get the worst outcome. This is the risk of cooperation without binding agreements — you can be exploited.'; }
+  else if (myChoice === 'betray' && bChoice === 'silent') { years=0; bYears=10; msg='You betrayed, they cooperated. You get the best individual outcome. This is why the Nash equilibrium is betrayal — it\'s the best response to any choice the other player makes.'; }
+  else { years=5; bYears=5; msg='You both betrayed. Both get 5 years. This is the Nash equilibrium — the inevitable outcome when two rational actors can\'t communicate or make binding agreements.'; }
+  outcome.textContent = `You: ${years} years  |  B: ${bYears} years`;
+  explain.textContent = msg;
+  result.classList.add('show');
+  document.getElementById('pc-'+myChoice).classList.add('pc-selected');
+}
+function resetPrisoner() {
+  document.getElementById('prisoner-result').classList.remove('show');
+  document.querySelectorAll('.prisoner-choice').forEach(c => c.classList.remove('pc-selected'));
+}
+
+// ── SCENARIO CARDS ──
+const SCENARIOS = [
+  { title:'Why airlines overbook flights', hook:'Overbooking causes chaos — so why do all airlines do it?',
+    content:'Airlines know some passengers won\'t show up. If they sell only 200 seats on a 200-seat plane and 10 people don\'t show, they lose revenue. If they sell 210 seats and all 210 show up, they must pay compensation. The game: each airline calculates the expected cost of overbooking vs the expected revenue lost from underselling. The Nash equilibrium is to overbook — because if all airlines did it and you didn\'t, you\'d lose revenue. Since all airlines overbook, you must too to remain competitive. You would prefer a world where no airline overbooks, but you can\'t get there unilaterally.' },
+  { title:'Why supermarkets play music', hook:'The store is designed to slow you down.',
+    content:'Slow tempo music in supermarkets increases average spend. Fast music increases transaction speed. Supermarkets use slow music during quiet periods and faster music when queues build. This isn\'t game theory between players — it\'s applied decision science. But consider: if one supermarket stopped playing music and communicated this as respecting customer autonomy, would it gain customers? The game theory question: could "no manipulation" be a competitive advantage, or does the Nash equilibrium require all retailers to manipulate customers because any who don\'t lose to those who do?' },
+  { title:'The tragedy of the commons', hook:'Why shared resources get destroyed even when everyone knows it\'s happening.',
+    content:'Medieval English villages had shared common grazing land. Each farmer\'s individually rational decision was to add one more animal — the benefit went to them, the cost (overgrazing) was shared by everyone. The Nash equilibrium: every farmer adds animals until the commons is destroyed. This structure — where individual rational decisions produce collective disaster — appears in fishing stocks, carbon emissions, antibiotic resistance, and traffic congestion. The solutions: privatise the commons (assign ownership), regulate (externally imposed rules), or create binding collective agreements. Each has costs and benefits.' },
+  { title:'Why nobody calls the police', hook:'Bystander effect — explained by game theory.',
+    content:'In 1964, Kitty Genovese was attacked in New York. Early reports claimed 38 neighbours watched without calling police — later found to be exaggerated, but the phenomenon is real. If you\'re one of 38 potential reporters, your expected cost of reporting is high (time, involvement) while the expected benefit is low (someone else will probably call). This is the Nash equilibrium: assume someone else will act. The more bystanders, the less likely any individual calls for help. This is why 999 operators are trained to ask "is there anyone with you?" — being the only person present removes the Nash equilibrium logic and produces action.' },
+];
+
+function buildScenarios() {
+  const container = document.getElementById('scenario-container');
+  if (!container) return;
+  SCENARIOS.forEach((s, i) => {
+    const div = document.createElement('div');
+    div.className = 'scenario-card'; div.id = 'scc-'+i;
+    div.innerHTML = `
+      <div class="sc-title">${s.title}</div>
+      <div class="sc-hook">${s.hook}</div>
+      <button style="background:var(--purple);color:white;border:none;border-radius:6px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--ff-body);" onclick="openScenario(${i})">Reveal the game →</button>
+      <div class="sc-content" id="scc-body-${i}">
+        ${s.content}
+        <div style="margin-top:12px;">
+          <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">What is the Nash equilibrium here?</div>
+          <textarea style="width:100%;padding:8px;background:var(--card2);border:1.5px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:12px;resize:none;min-height:44px;" placeholder="The Nash equilibrium is... This is collectively bad/good because..."></textarea>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function openScenario(i) {
+  const el = document.getElementById('scc-body-'+i);
+  el.classList.toggle('show');
+  document.getElementById('scc-'+i).classList.toggle('scc-open');
+}
+
+// ── ALGORITHM CASES ──
+const ALGO_CASES = [
+  { icon:'⚖️', name:'COMPAS — Recidivism Prediction (USA)',
+    color:'#d93025',
+    body:'COMPAS (Correctional Offender Management Profiling for Alternative Sanctions) is used in US courts to predict likelihood of reoffending. A 2016 ProPublica investigation found: Black defendants rated high-risk were twice as likely to be falsely flagged compared to white defendants. White defendants rated high-risk were more likely to actually reoffend than predicted.',
+    group1:'Black defendants (false positive rate)', val1:45,
+    group2:'White defendants (false positive rate)', val2:23,
+    verdict:'bias', vtext:'Documented racial bias — ProPublica 2016' },
+  { icon:'📷', name:'Facial Recognition Accuracy by Race',
+    color:'#e37400',
+    body:'MIT Media Lab researcher Joy Buolamwini found that commercial facial recognition systems from IBM, Microsoft and Amazon had dramatically different accuracy rates by race and gender. The systems were tested on a dataset of faces from politicians across multiple countries.',
+    group1:'Lighter-skinned males (error rate)', val1:1,
+    group2:'Darker-skinned females (error rate)', val2:35,
+    verdict:'bias', vtext:'Up to 35% error rate for darker-skinned women vs 1% for lighter-skinned men' },
+  { icon:'🏠', name:'Mortgage Algorithm Bias (USA)',
+    color:'#1967d2',
+    body:'A 2021 investigation by The Markup found that mortgage algorithms in the US systematically approved lower rates for white applicants compared to equally qualified Black, Latino and Asian applicants. The algorithms used factors like neighbourhood property values — which correlate with historical redlining — as proxies, effectively encoding historical segregation into lending decisions.',
+    group1:'White applicants (denial rate)', val1:19,
+    group2:'Black applicants (denial rate)', val2:34,
+    verdict:'bias', vtext:'Black applicants 80% more likely to be denied than equally qualified white applicants' },
+  { icon:'📚', name:'UK A-Level Algorithm (2020)',
+    color:'#137333',
+    body:'In 2020, with exams cancelled due to COVID, an algorithm predicted grades based on school historical performance. Students at private schools and small schools were largely unaffected. Students at state schools with historically lower results had their predicted grades systematically downgraded — even if their individual performance suggested higher grades. The algorithm was abandoned after public outcry and teacher-assessed grades were used instead.',
+    group1:'Private school students affected (%)', val1:3,
+    group2:'State school students downgraded (%)', val2:39,
+    verdict:'bias', vtext:'Algorithm abandoned after mass downgrading of state school students' },
+];
+
+function buildAlgoCases() {
+  const container = document.getElementById('algo-cases-container');
+  if (!container) return;
+  ALGO_CASES.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'algo-case';
+    div.innerHTML = `
+      <div class="ac-header" style="border-bottom:2px solid ${c.color}20;">
+        <div class="ac-icon">${c.icon}</div>
+        <div class="ac-name">${c.name}</div>
+      </div>
+      <div class="ac-body">
+        <p>${c.body}</p>
+        <div style="margin:12px 0;">
+          <div class="ac-bar-label"><span>${c.group1}</span><span>${c.val1}%</span></div>
+          <div class="ac-bias-bar"><div class="ac-bias-fill" style="width:${c.val1}%;background:${c.color};"></div></div>
+          <div class="ac-bar-label" style="margin-top:8px;"><span>${c.group2}</span><span>${c.val2}%</span></div>
+          <div class="ac-bias-bar"><div class="ac-bias-fill" style="width:${c.val2}%;background:${c.color};"></div></div>
+        </div>
+        <div class="ac-verdict acv-bias">${c.vtext}</div>
+        <div style="margin-top:12px;">
+          <div style="font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">Who is responsible here — company, data, or society?</div>
+          <textarea style="width:100%;padding:8px;background:var(--card2);border:1.5px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:12px;resize:none;min-height:44px;" placeholder="I think responsibility lies with..."></textarea>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  buildGraphSpot();
+  buildParadoxExplorer();
+  buildProbGame();
+  buildEVCalc();
+  buildScenarios();
+  buildAlgoCases();
+  calcBayes();
+  getTab('l1').classList.add('visited');
+});
+</script>
+</body>
+</html>

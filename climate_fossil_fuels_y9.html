@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hardest Problem – Climate & Fossil Fuels Y9</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #050d07;
+  --surface: #081009;
+  --card:    #0d1a0f;
+  --card2:   #112214;
+  --border:  #1a3a1f;
+  --text:    #e2f0e4;
+  --muted:   #5a8a62;
+  --green:   #22c55e;
+  --green-d: #15803d;
+  --lime:    #84cc16;
+  --amber:   #f59e0b;
+  --red:     #ef4444;
+  --blue:    #38bdf8;
+  --teal:    #14b8a6;
+  --purple:  #a78bfa;
+  --cream:   #fef9e7;
+
+  --l1c:#22c55e; --l1d:#052e0e;
+  --l2c:#f59e0b; --l2d:#1c0f00;
+  --l3c:#38bdf8; --l3d:#0c1a27;
+  --l4c:#a78bfa; --l4d:#1a0d35;
+  --l5c:#14b8a6; --l5d:#031a18;
+  --l6c:#84cc16; --l6d:#0d1a02;
+
+  --radius:12px;
+  --shadow:0 4px 28px rgba(0,0,0,0.7);
+  --ff-head: 'Chakra Petch', sans-serif;
+  --ff-body: 'IBM Plex Sans', sans-serif;
+  --ff-serif:'Lora', serif;
+  --ff-mono: 'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--ff-body);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 0% 0%,rgba(34,197,94,0.05) 0%,transparent 55%),
+    radial-gradient(ellipse at 100% 100%,rgba(245,158,11,0.04) 0%,transparent 55%);
+}
+
+/* ── HERO ── */
+.hero{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:64px 24px 52px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(120deg,rgba(34,197,94,0.018) 0px,rgba(34,197,94,0.018) 1px,transparent 1px,transparent 70px),
+    repeating-linear-gradient(-60deg,rgba(34,197,94,0.012) 0px,rgba(34,197,94,0.012) 1px,transparent 1px,transparent 70px);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  font-family:var(--ff-mono);font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--green);margin-bottom:20px;
+  display:inline-block;border:1px solid rgba(34,197,94,0.3);
+  background:rgba(34,197,94,0.07);border-radius:999px;padding:6px 18px;
+}
+.hero h1{
+  font-family:var(--ff-head);font-size:clamp(32px,7vw,68px);
+  font-weight:700;line-height:1.0;margin-bottom:14px;color:var(--text);
+  letter-spacing:-1px;
+}
+.hero h1 em{font-style:italic;color:var(--green);font-family:var(--ff-serif);}
+.hero-sub{
+  font-size:16px;color:var(--muted);max-width:560px;
+  margin:0 auto 32px;line-height:1.8;font-weight:300;
+}
+.hero-data{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:0;max-width:780px;margin:0 auto;
+}
+.hd-block{
+  flex:1;min-width:140px;padding:18px 16px;
+  border:1px solid var(--border);background:rgba(255,255,255,0.02);
+}
+.hd-block:first-child{border-radius:10px 0 0 10px;}
+.hd-block:last-child{border-radius:0 10px 10px 0;}
+.hd-num{font-family:var(--ff-mono);font-size:24px;font-weight:700;color:var(--green);line-height:1;}
+.hd-label{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4;}
+
+/* ── NAV ── */
+nav{
+  background:var(--surface);border-bottom:2px solid var(--green-d);
+  display:flex;overflow-x:auto;scrollbar-width:none;
+  position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,0.6);
+}
+nav::-webkit-scrollbar{display:none;}
+.nav-tab{
+  flex-shrink:0;padding:15px 18px;border:none;background:none;
+  font-family:var(--ff-body);font-size:12px;font-weight:600;
+  color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;
+  margin-bottom:-2px;transition:all 0.2s;white-space:nowrap;
+  display:flex;align-items:center;gap:7px;
+}
+.nav-tab:hover{color:var(--text);}
+.nav-tab.active{color:var(--green);border-bottom-color:var(--green);}
+.nt-check{display:none;color:var(--green);font-size:10px;}
+.nav-tab.visited .nt-check{display:inline;}
+
+/* ── MAIN ── */
+main{max-width:960px;margin:0 auto;padding:40px 16px 100px;}
+.panel{display:none;animation:fadeUp 0.35s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ── LESSON BANNER ── */
+.lesson-banner{
+  border-radius:var(--radius);padding:32px 36px;margin-bottom:28px;
+  position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:20px;
+}
+.lesson-banner::after{
+  content:attr(data-num);position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  font-family:var(--ff-head);font-size:140px;font-weight:700;
+  opacity:0.06;line-height:1;pointer-events:none;color:white;
+}
+.lb-icon{font-size:50px;flex-shrink:0;}
+.lb-meta .lb-tag{font-family:var(--ff-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:0.6;margin-bottom:6px;}
+.lb-meta h2{font-family:var(--ff-head);font-size:clamp(20px,4vw,28px);font-weight:700;line-height:1.1;margin-bottom:7px;color:white;}
+.lb-meta p{font-size:14px;opacity:0.82;line-height:1.6;max-width:520px;}
+.lb-out{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:4px 12px;font-size:11px;font-weight:600;margin-top:10px;letter-spacing:0.3px;}
+
+/* ── CARD ── */
+.card{background:var(--card);border-radius:var(--radius);padding:24px;margin-bottom:20px;border:1px solid var(--border);box-shadow:var(--shadow);}
+.card h3{font-family:var(--ff-head);font-size:18px;font-weight:700;margin-bottom:12px;color:var(--text);display:flex;align-items:center;gap:10px;letter-spacing:0.3px;}
+.card p{font-size:14px;line-height:1.8;color:#9abf9d;margin-bottom:12px;}
+.card p:last-child{margin-bottom:0;}
+.card p strong{color:var(--text);font-weight:600;}
+
+/* ── FACT BOXES ── */
+.fbox{border-radius:10px;padding:16px 20px;margin:14px 0;border-left:3px solid;background:rgba(255,255,255,0.02);}
+.fbox .fb-tag{font-family:var(--ff-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.fbox p{font-size:14px;line-height:1.7;color:#9abf9d;margin:0;}
+.fbox p strong{color:var(--text);}
+.fbox.green{border-color:var(--green);} .fbox.green .fb-tag{color:var(--green);}
+.fbox.amber{border-color:var(--amber);} .fbox.amber .fb-tag{color:var(--amber);}
+.fbox.red{border-color:var(--red);}     .fbox.red   .fb-tag{color:var(--red);}
+.fbox.blue{border-color:var(--blue);}   .fbox.blue  .fb-tag{color:var(--blue);}
+.fbox.teal{border-color:var(--teal);}   .fbox.teal  .fb-tag{color:var(--teal);}
+.fbox.purple{border-color:var(--purple);}.fbox.purple .fb-tag{color:var(--purple);}
+.fbox.lime{border-color:var(--lime);}   .fbox.lime  .fb-tag{color:var(--lime);}
+
+/* ── OBJECTIVES ── */
+.objectives{background:rgba(34,197,94,0.05);border:1px solid rgba(34,197,94,0.2);border-radius:var(--radius);padding:18px 22px;margin-bottom:22px;}
+.objectives h4{font-family:var(--ff-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:12px;}
+.obj-row{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#9abf9d;margin-bottom:8px;line-height:1.5;}
+.obj-row:last-child{margin-bottom:0;}
+.obj-n{width:22px;height:22px;background:var(--green);color:var(--bg);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+
+/* ── ACTIVITY ── */
+.activity{border-radius:var(--radius);padding:24px;margin-bottom:20px;border:1.5px dashed rgba(34,197,94,0.3);background:rgba(34,197,94,0.02);}
+.act-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.act-hdr h3{font-family:var(--ff-head);font-size:17px;font-weight:700;color:var(--text);letter-spacing:0.3px;}
+.act-tag{background:var(--green);color:var(--bg);border-radius:5px;padding:2px 10px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;}
+.activity p{font-size:14px;line-height:1.75;color:#9abf9d;margin-bottom:10px;}
+
+/* ── MYTH BUSTER ── */
+.myth-card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:12px;cursor:pointer;transition:all 0.2s;user-select:none;}
+.myth-card:hover:not(.mc-open){border-color:var(--green);transform:translateY(-2px);}
+.mc-myth{font-family:var(--ff-serif);font-style:italic;font-size:15px;color:var(--text);margin-bottom:8px;line-height:1.4;}
+.mc-tag{font-size:10px;font-family:var(--ff-mono);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.mc-tag.myth-tag{color:var(--red);}
+.mc-truth{display:none;font-size:13px;color:#9abf9d;line-height:1.7;padding-top:12px;border-top:1px solid var(--border);margin-top:8px;}
+.mc-truth.show{display:block;animation:fadeUp 0.3s ease;}
+.mc-truth strong{color:var(--text);}
+.mc-truth .mc-source{font-family:var(--ff-mono);font-size:10px;color:var(--muted);margin-top:8px;display:block;}
+.mc-ws{margin-top:10px;}
+.mc-ws label{font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px;}
+.mc-field{width:100%;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:12px;color:var(--text);resize:none;min-height:44px;}
+.mc-field:focus{outline:none;border-color:var(--green);}
+.mc-field::placeholder{color:#2a4a2e;}
+
+/* ── DEPENDENCY MAP ── */
+.dep-day{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:14px;}
+.dep-card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all 0.2s;user-select:none;}
+.dep-card:hover:not(.dc-open){border-color:var(--amber);transform:translateY(-2px);}
+.dep-card .dc-time{font-family:var(--ff-mono);font-size:10px;color:var(--amber);margin-bottom:6px;letter-spacing:1px;}
+.dep-card .dc-act{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.dep-card .dc-preview{font-size:11px;color:var(--muted);line-height:1.4;}
+.dep-detail{display:none;font-size:12px;color:#9abf9d;line-height:1.6;padding-top:10px;border-top:1px solid var(--border);margin-top:8px;}
+.dep-detail.show{display:block;animation:fadeUp 0.3s ease;}
+.dep-detail strong{color:var(--amber);}
+.dep-score{display:inline-block;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);border-radius:5px;padding:2px 8px;font-family:var(--ff-mono);font-size:10px;color:var(--amber);margin-top:6px;}
+
+/* ── TECH EVALUATOR ── */
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:16px;}
+.tech-card{background:var(--card2);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:all 0.2s;}
+.tech-card:hover:not(.tc-open){border-color:var(--blue);transform:translateY(-2px);}
+.tc-header{padding:14px 16px;display:flex;align-items:center;gap:10px;}
+.tc-icon{font-size:26px;flex-shrink:0;}
+.tc-name{font-family:var(--ff-head);font-size:14px;font-weight:700;color:var(--text);}
+.tc-body{display:none;padding:0 16px 14px;}
+.tc-body.show{display:block;animation:fadeUp 0.3s ease;}
+.tc-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font-size:12px;color:#9abf9d;line-height:1.5;}
+.tc-row .tc-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.tc-pro .tc-dot{background:var(--green);}
+.tc-con .tc-dot{background:var(--red);}
+.tc-verdict{font-family:var(--ff-mono);font-size:10px;font-weight:700;padding:4px 10px;border-radius:5px;margin-top:8px;display:inline-block;}
+.tv-ready{background:rgba(34,197,94,0.12);color:var(--green);border:1px solid rgba(34,197,94,0.3);}
+.tv-close{background:rgba(245,158,11,0.12);color:var(--amber);border:1px solid rgba(245,158,11,0.3);}
+.tv-complex{background:rgba(56,189,248,0.12);color:var(--blue);border:1px solid rgba(56,189,248,0.3);}
+
+/* ── JUSTICE LETTER ── */
+.justice-letter{background:#08050f;border:1px solid var(--purple);border-radius:var(--radius);overflow:hidden;margin-bottom:20px;}
+.jl-header{background:linear-gradient(90deg,#120822,#1a0d33);padding:14px 22px;border-bottom:1px solid rgba(167,139,250,0.3);display:flex;align-items:center;gap:10px;}
+.jl-header span{font-family:var(--ff-mono);font-size:13px;font-weight:700;color:var(--purple);letter-spacing:1px;}
+.jl-body{padding:22px;display:flex;flex-direction:column;gap:14px;}
+.jl-label{font-family:var(--ff-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:5px;}
+.jl-textarea{width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(167,139,250,0.2);border-radius:7px;padding:10px 14px;font-family:var(--ff-body);font-size:14px;color:var(--text);resize:vertical;min-height:80px;line-height:1.7;}
+.jl-textarea:focus{outline:none;border-color:var(--purple);}
+.jl-textarea::placeholder{color:#2a1a40;}
+
+/* ── ACTION RANKER ── */
+.action-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.action-item{padding:13px 16px;background:var(--card2);border:1px solid var(--border);border-radius:9px;font-size:14px;font-weight:500;cursor:grab;display:flex;align-items:center;gap:12px;transition:all 0.18s;user-select:none;color:#9abf9d;}
+.action-item:hover{border-color:var(--teal);color:var(--text);}
+.action-item.ai-dragging{opacity:0.4;cursor:grabbing;}
+.action-item.ai-over{border-color:var(--teal);background:rgba(20,184,166,0.08);}
+.ai-handle{color:var(--border);font-size:18px;}
+.ai-pos{width:26px;height:26px;border-radius:7px;background:var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;transition:all 0.2s;}
+.ai-icon{font-size:18px;flex-shrink:0;}
+.ai-evidence{font-size:11px;color:var(--muted);margin-left:auto;font-family:var(--ff-mono);letter-spacing:0.5px;flex-shrink:0;}
+
+/* ── POSITION PAPER ── */
+.position-paper{background:#050d04;border:1px solid var(--lime);border-radius:var(--radius);overflow:hidden;margin-bottom:20px;}
+.pp-header{background:linear-gradient(90deg,#0a1402,#111f03);padding:16px 22px;border-bottom:1px solid rgba(132,204,22,0.3);display:flex;align-items:center;gap:10px;}
+.pp-header span{font-family:var(--ff-mono);font-size:13px;font-weight:700;color:var(--lime);letter-spacing:1px;}
+.pp-body{padding:22px;display:flex;flex-direction:column;gap:14px;}
+.pp-label{font-family:var(--ff-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:5px;}
+.pp-textarea{width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(132,204,22,0.2);border-radius:7px;padding:10px 14px;font-family:var(--ff-body);font-size:14px;color:var(--text);resize:vertical;min-height:80px;line-height:1.7;}
+.pp-textarea:focus{outline:none;border-color:var(--lime);}
+.pp-textarea::placeholder{color:#1a2a05;}
+
+/* ── WORKSHEET ── */
+.worksheet{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;margin-bottom:20px;box-shadow:var(--shadow);}
+.ws-header{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.ws-icon{font-size:24px;}
+.ws-header h3{font-family:var(--ff-head);font-size:16px;font-weight:700;color:var(--text);}
+.ws-header p{font-size:12px;color:var(--muted);margin-top:2px;}
+.ws-body{padding:22px;}
+.ws-field{margin-bottom:18px;}
+.ws-field:last-child{margin-bottom:0;}
+.ws-field label{display:block;font-family:var(--ff-mono);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.ws-hint{font-size:12px;color:#2a4a2e;font-style:italic;display:block;margin-bottom:7px;}
+.ws-field textarea,.ws-field input[type=text]{width:100%;padding:11px 14px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:9px;font-family:var(--ff-body);font-size:14px;color:var(--text);resize:vertical;transition:border-color 0.2s;}
+.ws-field textarea:focus,.ws-field input[type=text]:focus{outline:none;border-color:var(--green);background:rgba(255,255,255,0.05);}
+.ws-field textarea::placeholder,.ws-field input[type=text]::placeholder{color:#1a3a1e;}
+.ws-field textarea{min-height:80px;}
+.ws-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:560px){.ws-row{grid-template-columns:1fr;}}
+
+/* ── GLOSSARY ── */
+.gl-row{display:grid;grid-template-columns:150px 1fr;gap:0;border-bottom:1px solid var(--border);padding:10px 0;align-items:start;}
+.gl-row:last-child{border-bottom:none;}
+.gl-term{font-family:var(--ff-mono);font-size:12px;font-weight:700;color:var(--green);padding-right:14px;line-height:1.4;padding-top:8px;}
+.gl-def{width:100%;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:7px;font-family:var(--ff-body);font-size:13px;color:var(--text);resize:none;min-height:48px;transition:border-color 0.2s;}
+.gl-def:focus{outline:none;border-color:var(--green);}
+.gl-def::placeholder{color:#1a3a1e;}
+@media(max-width:520px){.gl-row{grid-template-columns:1fr;gap:6px;}}
+
+/* ── STARTER CHIPS ── */
+.s-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.s-chip{background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.25);color:#86efac;border-radius:6px;padding:4px 11px;font-size:12px;cursor:pointer;transition:all 0.15s;font-family:var(--ff-body);}
+.s-chip:hover{background:rgba(34,197,94,0.16);border-color:var(--green);}
+
+/* ── CHECKLIST ── */
+.cl-item{display:flex;align-items:center;gap:12px;padding:11px 15px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:9px;cursor:pointer;transition:all 0.18s;font-size:14px;font-weight:500;user-select:none;color:#9abf9d;margin-bottom:8px;}
+.cl-item:hover{border-color:var(--green);}
+.cl-item.checked{border-color:var(--green);background:rgba(34,197,94,0.06);color:#86efac;}
+.cl-box{width:22px;height:22px;border:1px solid var(--border);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all 0.18s;}
+.cl-item.checked .cl-box{background:#14532d;border-color:var(--green);color:var(--green);}
+
+/* ── QUIZ ── */
+.quiz-q{margin-bottom:20px;}
+.qq-text{font-size:15px;font-weight:600;margin-bottom:10px;color:var(--text);line-height:1.4;}
+.quiz-opts{display:flex;flex-direction:column;gap:7px;}
+.quiz-opt{padding:11px 15px;border:1px solid var(--border);border-radius:9px;cursor:pointer;font-size:14px;font-weight:500;transition:all 0.18s;background:rgba(255,255,255,0.02);display:flex;align-items:center;gap:10px;user-select:none;color:#9abf9d;}
+.quiz-opt:hover:not(.qlocked){border-color:var(--green);color:var(--text);}
+.quiz-opt .qb{width:24px;height:24px;border-radius:6px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:var(--muted);}
+.quiz-opt.qok{border-color:var(--green);background:rgba(34,197,94,0.08);color:#86efac;}
+.quiz-opt.qok .qb{background:#14532d;color:var(--green);}
+.quiz-opt.qno{border-color:var(--red);background:rgba(239,68,68,0.08);color:#fca5a5;}
+.quiz-opt.qno .qb{background:#7f1d1d;color:var(--red);}
+.quiz-fb{font-size:13px;font-weight:700;margin-top:7px;min-height:16px;}
+.quiz-fb.qgood{color:var(--green);}
+.quiz-fb.qbad{color:var(--red);}
+
+/* ── SPECTRUM ── */
+.spec-wrap{margin:14px 0;}
+.spec-q{font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px;line-height:1.4;}
+.spec-row{display:flex;align-items:center;gap:12px;}
+.spec-row input[type=range]{flex:1;accent-color:var(--green);}
+.spec-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px;}
+.spec-val{font-family:var(--ff-mono);font-size:18px;font-weight:700;color:var(--green);min-width:44px;text-align:center;}
+
+/* ── SEARCH TASK ── */
+.search-task{background:rgba(20,184,166,0.05);border:1px solid rgba(20,184,166,0.25);border-radius:var(--radius);padding:22px;margin-bottom:20px;}
+.st-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(20,184,166,0.2);}
+.st-hdr h4{font-family:var(--ff-head);font-size:16px;font-weight:700;color:var(--text);}
+.sn{width:32px;height:32px;background:var(--teal);color:var(--bg);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.s-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.s-step{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#9abf9d;line-height:1.5;}
+.ss-n{width:20px;height:20px;background:rgba(20,184,166,0.2);color:var(--teal);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px;}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding-left:26px;}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--border);}
+.tl-item{position:relative;margin-bottom:22px;}
+.tl-dot{width:16px;height:16px;border-radius:50%;background:var(--green);border:2px solid var(--bg);position:absolute;left:-22px;top:2px;}
+.tl-year{font-family:var(--ff-mono);font-size:11px;font-weight:700;color:var(--green);margin-bottom:4px;}
+.tl-text{font-size:14px;color:#9abf9d;line-height:1.6;}
+.tl-text strong{color:var(--text);}
+
+/* ── DEBATE ── */
+.debate-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+@media(max-width:560px){.debate-grid{grid-template-columns:1fr;}}
+.deb-col{border-radius:10px;padding:16px;border:1px solid;}
+.deb-col.for{border-color:rgba(34,197,94,0.35);background:rgba(34,197,94,0.04);}
+.deb-col.against{border-color:rgba(239,68,68,0.35);background:rgba(239,68,68,0.04);}
+.deb-col h4{font-size:13px;font-weight:700;margin-bottom:10px;}
+.deb-col.for h4{color:var(--green);}
+.deb-col.against h4{color:var(--red);}
+
+/* ── BOTH SIDES ── */
+.bs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+@media(max-width:560px){.bs-grid{grid-template-columns:1fr;}}
+.bs-col{border-radius:10px;padding:16px;border:1px solid;}
+.bs-col.for{border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.04);}
+.bs-col.against{border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.04);}
+.bs-col h4{font-size:13px;font-weight:700;margin-bottom:10px;}
+.bs-col.for h4{color:var(--green);}
+.bs-col.against h4{color:var(--amber);}
+.bs-point{display:flex;gap:8px;margin-bottom:8px;font-size:13px;color:#9abf9d;line-height:1.5;}
+.bsp-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.bs-col.for .bsp-dot{background:var(--green);}
+.bs-col.against .bsp-dot{background:var(--amber);}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:9px;border:none;font-family:var(--ff-body);font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-green{background:var(--green);color:var(--bg);}
+.btn-green:hover{background:#16a34a;transform:translateY(-1px);box-shadow:0 4px 16px rgba(34,197,94,0.35);}
+.btn-outline{background:transparent;border:1px solid var(--green);color:var(--green);}
+.btn-outline:hover{background:rgba(34,197,94,0.1);}
+.btn-ghost{background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--muted);}
+.btn-ghost:hover{border-color:var(--green);color:var(--green);}
+.btn-amber{background:var(--amber);color:#1a0d00;}
+.btn-amber:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(245,158,11,0.35);}
+.btn-lime{background:var(--lime);color:#0a1402;}
+.btn-lime:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(132,204,22,0.35);}
+.btn-sm{padding:8px 16px;font-size:12px;}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+
+/* ── END CARD ── */
+.end-card{border-radius:var(--radius);padding:32px;text-align:center;margin-top:8px;border:1px solid rgba(34,197,94,0.3);background:rgba(34,197,94,0.04);}
+.end-card .ee{font-size:52px;margin-bottom:12px;}
+.end-card h3{font-family:var(--ff-head);font-size:22px;font-weight:700;color:var(--text);margin-bottom:8px;letter-spacing:0.3px;}
+.end-card p{font-size:14px;color:var(--muted);max-width:420px;margin:0 auto 20px;line-height:1.7;}
+
+@media(max-width:600px){.lesson-banner{padding:22px;flex-direction:column;}.lb-icon{font-size:36px;}}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="hero-eyebrow">Y9 Enrichment · 6 Lessons · Climate &amp; Energy</div>
+  <h1>The <em>Hardest</em><br>Problem</h1>
+  <div class="hero-sub">Not a simple lecture about climate change — an honest investigation into why it's so difficult, who's responsible, what actually works, and what you think should happen.</div>
+  <div class="hero-data">
+    <div class="hd-block"><div class="hd-num">1.5°C</div><div class="hd-label">Paris Agreement warming limit — already effectively breached in 2024</div></div>
+    <div class="hd-block"><div class="hd-num">80%</div><div class="hd-label">of global energy still comes from fossil fuels (IEA 2024)</div></div>
+    <div class="hd-block"><div class="hd-num">$7trn</div><div class="hd-label">Annual fossil fuel subsidies globally (IMF 2023 estimate)</div></div>
+    <div class="hd-block"><div class="hd-num">2050</div><div class="hd-label">Target year for net zero in the UK — 26 years from now</div></div>
+    <div class="hd-block"><div class="hd-num">3.6B</div><div class="hd-label">People highly vulnerable to climate impacts (IPCC 2022)</div></div>
+  </div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <button class="nav-tab active" onclick="goTo('l1',this)" data-panel="l1"><span class="nt-check">✓</span>🌡️ L1: The Science &amp; Denial</button>
+  <button class="nav-tab" onclick="goTo('l2',this)" data-panel="l2"><span class="nt-check">✓</span>⛽ L2: Deeper Than You Think</button>
+  <button class="nav-tab" onclick="goTo('l3',this)" data-panel="l3"><span class="nt-check">✓</span>⚡ L3: The Solutions &amp; Why They're Hard</button>
+  <button class="nav-tab" onclick="goTo('l4',this)" data-panel="l4"><span class="nt-check">✓</span>⚖️ L4: Who Pays?</button>
+  <button class="nav-tab" onclick="goTo('l5',this)" data-panel="l5"><span class="nt-check">✓</span>📊 L5: What Actually Works</button>
+  <button class="nav-tab" onclick="goTo('l6',this)" data-panel="l6"><span class="nt-check">✓</span>📝 L6: Your Position</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════
+  L1: THE SCIENCE AND DENIAL
+═══════════════════════════════ -->
+<div class="panel active" id="panel-l1">
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#052e0e,#010d03);" data-num="1">
+    <div class="lb-icon">🌡️</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 1 of 6</div>
+      <h2>The Science — and Why People Don't Believe It</h2>
+      <p>The science of climate change has a stronger consensus than almost any other field. So why do so many people doubt it — and what does psychology tell us about that?</p>
+      <div class="lb-out">📋 Output: Misconception Correction Card</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand the core climate science and what the evidence actually shows</div>
+    <div class="obj-row"><div class="obj-n">2</div>Know the difference between scientific consensus and public opinion</div>
+    <div class="obj-row"><div class="obj-n">3</div>Understand the psychology of climate denial</div>
+    <div class="obj-row"><div class="obj-n">4</div>Correct a climate misconception using evidence</div>
+  </div>
+
+  <div class="card">
+    <h3>🔬 What the Science Says — No Ambiguity</h3>
+    <p>Let's be precise. The scientific consensus on climate change is not an opinion. It is one of the most thoroughly examined conclusions in the history of science:</p>
+    <div class="fbox green"><div class="fb-tag">The Core Facts</div><p><strong>The Earth has warmed by approximately 1.1°C</strong> since pre-industrial times. <strong>97% of actively publishing climate scientists</strong> agree this warming is primarily caused by human greenhouse gas emissions (Cook et al., 2013 — the most cited study on the topic, confirmed by multiple subsequent analyses). The remaining 3% is not a coherent alternative theory — it is a collection of different, contradictory objections.</p></div>
+    <div class="fbox amber"><div class="fb-tag">The Greenhouse Effect — How It Works</div><p>Carbon dioxide and other greenhouse gases trap heat in the atmosphere. This is not a modern discovery — <strong>Eunice Newton Foote demonstrated it in 1856</strong>, and Swedish scientist Svante Arrhenius calculated in 1896 that doubling CO₂ would raise global temperatures by 5–6°C. The mechanism has been understood for over 150 years. The physics is the same physics used in your fridge and your microwave.</p></div>
+    <div class="fbox red"><div class="fb-tag">What 1.1°C Actually Means</div><p>Small numbers mask large consequences. <strong>During the last Ice Age, the Earth was only 4–5°C colder than today</strong> — enough to bury Britain under a kilometre of ice. The difference between a stable, habitable Earth and a catastrophically different one is measured in single digits. We have already moved 1.1°C and are on track for 2.5–3°C by 2100 under current policies.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🧠 The Psychology of Denial</h3>
+    <p>If the science is so clear, why do so many people doubt or dismiss it? This is a genuine and important question — and the answer is psychology, not stupidity.</p>
+    <div class="fbox blue"><div class="fb-tag">Motivated Reasoning</div><p>People are more likely to reject evidence that threatens their existing lifestyle, identity or economic interests. A person whose livelihood depends on fossil fuels, or whose identity is tied to a political group that dismisses climate change, faces a much higher psychological cost to accepting the evidence. <strong>This is not dishonesty — it is how human cognition works</strong>, and it affects everyone.</p></div>
+    <div class="fbox purple"><div class="fb-tag">The Manufactured Doubt Campaign</div><p>This is not just psychology — it is also deliberate strategy. Internal documents from major oil companies including ExxonMobil show they had accurate climate science internally from the <strong>late 1970s</strong>. They then spent decades funding organisations designed to manufacture public doubt about that same science. A 2017 Harvard study confirmed Exxon's internal and external communications were systematically different on climate science.</p></div>
+    <div class="fbox teal"><div class="fb-tag">The "It's Natural" Arguments — Addressed</div><p>Common objections include: "climate has always changed naturally" (true — but the current rate of change is 10× faster than any natural shift in the geological record), "it's the Sun" (solar output has been flat or declining since the 1980s while temperatures rose), "CO₂ is plant food" (true at low levels — at high levels it disrupts the entire ecosystem balance). Each objection has been tested and refuted.</p></div>
+  </div>
+
+  <!-- MYTH BUSTERS -->
+  <div class="activity">
+    <div class="act-hdr"><h3>💥 Activity — Myth Busters</h3><div class="act-tag">Interactive</div></div>
+    <p>Click each myth to reveal the scientific reality. Then write in your own words why the myth is wrong — use the vocabulary from this lesson.</p>
+    <div id="myth-container-l1"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card">
+    <h3>❓ Quick Check</h3>
+    <div class="quiz-q">
+      <div class="qq-text">1. What percentage of actively publishing climate scientists agree that current warming is primarily human-caused?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>Around 60% — a majority but not overwhelming</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">B</div>Around 80% — strong but with significant dissent</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">C</div>Around 97% — one of the strongest consensuses in science</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+    <div class="quiz-q">
+      <div class="qq-text">2. ExxonMobil's internal documents showed they knew about climate risks from the late 1970s. What did they then do?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>Immediately began transitioning to renewable energy</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">B</div>Funded organisations designed to create public doubt about the same science</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">C</div>Published their findings in scientific journals</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Misconception Correction Card</h3><p>A myth you used to believe — now corrected with evidence.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>The misconception (something you or someone you know used to believe)</label>
+        <input type="text" placeholder="e.g. 'Climate has always changed — this is just natural'">
+      </div>
+      <div class="ws-field">
+        <label>Why people believe this — what makes it seem plausible?</label>
+        <textarea placeholder="This seems believable because..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>The scientific reality — explained in your own words</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The reality is that while climate does change naturally, the current rate of change is ')">The reality is…</div>
+          <div class="s-chip" onclick="sApp(this,'Scientists know this is human-caused because ')">Scientists know because…</div>
+        </div>
+        <textarea placeholder="In reality..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>The evidence that settles it</label>
+        <textarea placeholder="The clearest evidence is..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 1</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Greenhouse effect</div><textarea class="gl-def" placeholder="The greenhouse effect is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Scientific consensus</div><textarea class="gl-def" placeholder="Scientific consensus means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Motivated reasoning</div><textarea class="gl-def" placeholder="Motivated reasoning is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Manufactured doubt</div><textarea class="gl-def" placeholder="Manufactured doubt is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row"><button class="btn btn-green" onclick="goTo('l2',getTab('l2'))">Next: Deeper Than You Think →</button></div>
+</div>
+
+<!-- ═══════════════════════════════
+  L2: DEEPER THAN YOU THINK
+═══════════════════════════════ -->
+<div class="panel" id="panel-l2">
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#1c0f00,#090500);" data-num="2">
+    <div class="lb-icon">⛽</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 2 of 6</div>
+      <h2>We Are More Dependent Than You Think</h2>
+      <p>Fossil fuels don't just power your car. They are embedded in your food, your medicine, your phone, and your hospital. Decarbonisation is harder than switching energy sources.</p>
+      <div class="lb-out">📋 Output: Your Fossil Fuel Day Map</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand the full scope of fossil fuel dependency beyond energy generation</div>
+    <div class="obj-row"><div class="obj-n">2</div>Trace fossil fuel use through a typical day in your own life</div>
+    <div class="obj-row"><div class="obj-n">3</div>Explain why decarbonisation is technically harder than it appears</div>
+    <div class="obj-row"><div class="obj-n">4</div>Map your own fossil fuel footprint for your portfolio</div>
+  </div>
+
+  <div class="card">
+    <h3>⛽ Beyond the Petrol Station</h3>
+    <p>When people talk about ending fossil fuels, they often picture cars and power stations. The reality is far more embedded in daily life:</p>
+    <div class="fbox amber"><div class="fb-tag">Fertiliser and Food</div><p>The <strong>Haber-Bosch process</strong> synthesises ammonia from nitrogen and hydrogen using natural gas. This ammonia becomes fertiliser. Without it, roughly <strong>half the world's population could not be fed</strong>. The nitrogen in the proteins your body is built from almost certainly passed through a natural gas plant. Food production accounts for about 10% of UK greenhouse gas emissions, and fossil fuels are embedded throughout it.</p></div>
+    <div class="fbox blue"><div class="fb-tag">Plastics and Medicine</div><p>Virtually every plastic product — including medical equipment, syringes, IV bags, surgical gloves and drug capsules — is derived from petroleum. There is no viable large-scale alternative for many of these applications. The plastics in your smartphone, your school bag, your water bottle, and your NHS hospital are all fossil fuel products.</p></div>
+    <div class="fbox teal"><div class="fb-tag">Steel, Cement and Aviation</div><p><strong>Hard-to-abate sectors</strong> are industries where decarbonisation is genuinely technically difficult. Steel production requires coking coal to reduce iron ore — electric alternatives exist but are expensive and early-stage. Cement production releases CO₂ as a chemical byproduct of the reaction, not just from the energy used — you cannot decarbonise it simply by switching to renewable electricity. Aviation fuel has no viable replacement at scale.</p></div>
+    <div class="fbox red"><div class="fb-tag">The Scale Problem</div><p>Global energy consumption is approximately <strong>580 exajoules per year</strong> — an almost incomprehensible number. 80% of this comes from fossil fuels. Replacing this with renewables would require building the equivalent of the world's entire current energy infrastructure in under 30 years, while also growing total energy supply to meet rising demand from developing nations. This is not impossible — but it is genuinely, technically enormous.</p></div>
+  </div>
+
+  <!-- DEPENDENCY MAP ACTIVITY -->
+  <div class="activity">
+    <div class="act-hdr"><h3>📍 Activity — Your Fossil Fuel Day</h3><div class="act-tag">Interactive</div></div>
+    <p>Click each moment in a typical school day to discover the hidden fossil fuel dependency. How surprised are you by what you find?</p>
+    <div class="dep-day" id="dep-day-container"></div>
+    <div class="ws-field" style="margin-top:4px;">
+      <label>Which dependency surprised you most, and why?</label>
+      <textarea placeholder="I was most surprised by... because I had assumed..."></textarea>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card">
+    <h3>❓ Quick Check</h3>
+    <div class="quiz-q">
+      <div class="qq-text">1. The Haber-Bosch process uses natural gas to create what essential product?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>Plastics for packaging</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">B</div>Fertiliser that feeds approximately half the world's population</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">C</div>Fuel for aviation</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+    <div class="quiz-q">
+      <div class="qq-text">2. Why is cement considered a "hard-to-abate" sector?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>Because cement factories are too old to update</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">B</div>Because cement requires very high temperatures to produce</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">C</div>Because the chemical reaction itself releases CO₂ regardless of the energy source used</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO: FOSSIL FUEL DAY MAP -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Your Fossil Fuel Day Map</h3><p>Trace fossil fuel use through your actual day. Be honest and specific.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>Morning (waking up → arriving at school)</label>
+        <span class="ws-hint">Think: heating, hot water, breakfast food, transport, clothing</span>
+        <textarea placeholder="When I woke up, the heating in my house... The food I ate for breakfast involved fossil fuels because..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>School day</label>
+        <span class="ws-hint">Think: the building, devices, canteen food, books/paper, sports equipment</span>
+        <textarea placeholder="At school, fossil fuels were used in..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Evening (homework to bed)</label>
+        <span class="ws-hint">Think: devices, streaming services, food, products you use</span>
+        <textarea placeholder="In the evening..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Your honest reflection — what's hardest to give up? Is that a problem?</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The dependency that would be hardest to give up is ')">Hardest to give up…</div>
+          <div class="s-chip" onclick="sApp(this,'I think individuals can reduce their impact by ')">What individuals can do…</div>
+          <div class="s-chip" onclick="sApp(this,'The problem with individual action is that ')">Problem with individual action…</div>
+        </div>
+        <textarea placeholder="Honestly, the thing I'd find hardest to give up is..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 2</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Haber-Bosch process</div><textarea class="gl-def" placeholder="The Haber-Bosch process is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Hard-to-abate sector</div><textarea class="gl-def" placeholder="A hard-to-abate sector is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Carbon footprint</div><textarea class="gl-def" placeholder="A carbon footprint is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Decarbonisation</div><textarea class="gl-def" placeholder="Decarbonisation means..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l1',getTab('l1'))">← Back</button>
+    <button class="btn btn-amber" onclick="goTo('l3',getTab('l3'))">Next: The Solutions →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+  L3: THE SOLUTIONS AND WHY THEYRE HARD
+═══════════════════════════════ -->
+<div class="panel" id="panel-l3">
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#0c1a27,#030810);" data-num="3">
+    <div class="lb-icon">⚡</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 3 of 6</div>
+      <h2>The Solutions — and Why They're Hard</h2>
+      <p>Solar, wind, nuclear, hydrogen, carbon capture — each has genuine promise and genuine problems. This lesson takes all of them seriously.</p>
+      <div class="lb-out">📋 Output: Technology Evaluation Brief</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand the key energy transition technologies and their status</div>
+    <div class="obj-row"><div class="obj-n">2</div>Evaluate the honest pros and cons of each approach</div>
+    <div class="obj-row"><div class="obj-n">3</div>Understand the grid-scale storage problem</div>
+    <div class="obj-row"><div class="obj-n">4</div>Write a technology evaluation brief for your portfolio</div>
+  </div>
+
+  <div class="card">
+    <h3>📉 The Good News First — Costs Have Collapsed</h3>
+    <p>The case for pessimism about clean energy is weaker than it was a decade ago. Solar power costs have fallen by <strong>90% since 2010</strong>. Wind power costs have halved. In 2023, for the first time, more new electricity generation capacity was added from renewables than all fossil fuels combined globally. This is genuinely historic.</p>
+    <div class="fbox green"><div class="fb-tag">The Pace of Change</div><p>In 2000, renewable energy was less than 1% of global electricity. By 2023 it was over 30%. Solar alone could produce more electricity than the entire world currently uses within 12 years at current growth rates, according to some analysts. The trajectory is real — the question is whether it is fast enough.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>⚡ The Storage Problem — The Critical Bottleneck</h3>
+    <p>Renewable energy has one fundamental problem: <strong>the sun doesn't always shine and the wind doesn't always blow</strong>. A grid powered entirely by renewables needs storage — vast quantities of it — to cover nights, calm days, and seasonal variation.</p>
+    <div class="fbox amber"><div class="fb-tag">The Scale of Storage Needed</div><p>The UK currently uses about 300 terawatt-hours of electricity per year. The entire world's installed battery storage capacity in 2023 was approximately 50 gigawatt-hours — roughly <strong>0.017%</strong> of UK annual electricity demand. Batteries would need to scale by a factor of thousands to back up a fully renewable grid. This is physically and economically achievable — but it is the central engineering challenge of the energy transition.</p></div>
+    <div class="fbox blue"><div class="fb-tag">Alternative Storage Solutions</div><p>Pumped hydro (pumping water uphill when energy is cheap, releasing it through turbines when needed) already provides 90% of global grid storage. Hydrogen (using surplus electricity to split water, storing the hydrogen, burning it later) is promising but inefficient. Flow batteries, compressed air, gravity-based systems — all are under development. The solution will likely be a mix.</p></div>
+  </div>
+
+  <!-- TECH EVALUATOR ACTIVITY -->
+  <div class="activity">
+    <div class="act-hdr"><h3>⚡ Activity — Technology Evaluator</h3><div class="act-tag">Interactive</div></div>
+    <p>Click each technology to see an honest assessment of its pros, cons, and current status. Then decide: which combination would you invest in?</p>
+    <div class="tech-grid" id="tech-grid"></div>
+    <div class="ws-field" style="margin-top:12px;">
+      <label>If you were advising the UK government — which 3 technologies would you prioritise and why?</label>
+      <div class="s-chips">
+        <div class="s-chip" onclick="sApp(this,'I would prioritise solar because ')">I would prioritise solar…</div>
+        <div class="s-chip" onclick="sApp(this,'Nuclear should be included because ')">Nuclear should be included…</div>
+        <div class="s-chip" onclick="sApp(this,'The key bottleneck to solve first is ')">Key bottleneck first…</div>
+      </div>
+      <textarea placeholder="My three priorities would be... because..."></textarea>
+    </div>
+  </div>
+
+  <!-- NUCLEAR DISCUSSION -->
+  <div class="activity">
+    <div class="act-hdr"><h3>⚛️ Discussion — The Nuclear Debate</h3><div class="act-tag">Debate</div></div>
+    <p>Nuclear power is one of the most divisive issues in energy policy. Both sides have serious arguments. Read the evidence and decide where you stand.</p>
+    <div class="bs-grid">
+      <div class="bs-col for">
+        <h4>✅ Case FOR nuclear</h4>
+        <div class="bs-point"><div class="bsp-dot"></div>Lowest carbon emissions per kWh of any energy source, including solar and wind when lifecycle is counted</div>
+        <div class="bs-point"><div class="bsp-dot"></div>Produces reliable 24/7 baseload power regardless of weather — addresses the storage problem directly</div>
+        <div class="bs-point"><div class="bsp-dot"></div>Deaths per unit of energy produced: nuclear is statistically the safest energy source, including fossil fuels</div>
+        <div class="bs-point"><div class="bsp-dot"></div>France generates ~70% of electricity from nuclear with some of Europe's lowest energy prices and carbon intensity</div>
+      </div>
+      <div class="bs-col against">
+        <h4>⚠️ Case AGAINST nuclear</h4>
+        <div class="bs-point"><div class="bsp-dot"></div>Construction takes 10–20 years and is massively over budget — Hinkley Point C in Somerset will cost £33bn</div>
+        <div class="bs-point"><div class="bsp-dot"></div>Radioactive waste remains dangerous for thousands of years — no permanent storage solution exists at scale</div>
+        <div class="bs-point"><div class="bsp-dot"></div>New solar and wind are now cheaper per unit of electricity generated than new nuclear</div>
+        <div class="bs-point"><div class="bsp-dot"></div>Risk of catastrophic accidents, however small, has outsized psychological and political effects</div>
+      </div>
+    </div>
+    <div class="ws-field">
+      <label>Your verdict on nuclear — and your strongest counter-argument to yourself</label>
+      <textarea placeholder="I think nuclear energy should / shouldn't be part of the UK's energy future because... The strongest argument against my view is..."></textarea>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO: TECH BRIEF -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Technology Evaluation Brief</h3><p>Choose ONE technology. Research it and make an honest case.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>Technology chosen</label>
+        <input type="text" placeholder="e.g. Offshore wind / Nuclear / Green hydrogen / Solar / Carbon capture">
+      </div>
+      <div class="ws-row">
+        <div class="ws-field">
+          <label>Strongest argument for it</label>
+          <textarea placeholder="The most compelling case for this technology is..."></textarea>
+        </div>
+        <div class="ws-field">
+          <label>Biggest problem with it</label>
+          <textarea placeholder="The most serious challenge is..."></textarea>
+        </div>
+      </div>
+      <div class="ws-field">
+        <label>Current status — how close is it to large-scale deployment?</label>
+        <textarea placeholder="Currently this technology is..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Your verdict — should governments invest heavily in this?</label>
+        <textarea placeholder="My conclusion is that governments should/shouldn't because..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Source used (URL)</label>
+        <input type="text" placeholder="https://...">
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 3</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Grid-scale storage</div><textarea class="gl-def" placeholder="Grid-scale storage is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Baseload power</div><textarea class="gl-def" placeholder="Baseload power is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Green hydrogen</div><textarea class="gl-def" placeholder="Green hydrogen is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Carbon capture</div><textarea class="gl-def" placeholder="Carbon capture is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l2',getTab('l2'))">← Back</button>
+    <button class="btn btn-green" onclick="goTo('l4',getTab('l4'))">Next: Who Pays? →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+  L4: WHO PAYS — GLOBAL JUSTICE
+═══════════════════════════════ -->
+<div class="panel" id="panel-l4">
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#1a0d35,#08051a);" data-num="4">
+    <div class="lb-icon">⚖️</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 4 of 6</div>
+      <h2>Who Pays? The Global Justice Question</h2>
+      <p>Rich nations built their wealth on fossil fuels. Now they're telling developing nations they can't do the same. Is that fair? And who should pay for the damage?</p>
+      <div class="lb-out">📋 Output: Justice Letter</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand the concept of historical responsibility for emissions</div>
+    <div class="obj-row"><div class="obj-n">2</div>Know what Loss and Damage is and why it matters</div>
+    <div class="obj-row"><div class="obj-n">3</div>Engage seriously with the developing world's perspective</div>
+    <div class="obj-row"><div class="obj-n">4</div>Write a justice letter arguing a specific position</div>
+  </div>
+
+  <div class="card">
+    <h3>📜 The Historical Responsibility Problem</h3>
+    <p>CO₂ accumulates in the atmosphere over decades and centuries. <strong>Who is responsible for the CO₂ already up there?</strong></p>
+    <div class="fbox red"><div class="fb-tag">The Numbers</div><p>The United States has emitted approximately <strong>25%</strong> of all cumulative CO₂ since industrialisation. The EU collectively around <strong>22%</strong>. China — now the world's largest annual emitter — has contributed around <strong>13%</strong> cumulatively because its industrialisation came later. The entire African continent, home to 1.4 billion people, has contributed less than <strong>4%</strong>. The people least responsible for creating the problem are often those most vulnerable to its consequences.</p></div>
+    <div class="fbox amber"><div class="fb-tag">The Development Dilemma</div><p>India, Nigeria, Bangladesh and dozens of other countries are in the middle of the same development process that made Europe and America wealthy — a process that has historically required cheap fossil fuel energy. When wealthy nations say "you must use expensive renewables instead," they are, in effect, saying "you must develop more slowly and expensively than we did." This is a genuine tension, not a simple propaganda point.</p></div>
+    <div class="fbox purple"><div class="fb-tag">The $100 Billion Promise — Broken</div><p>At the Copenhagen climate conference in 2009, wealthy nations promised to deliver <strong>$100 billion per year</strong> by 2020 to help developing countries address climate change. That target was not met until 2022 — two years late — and even then the accounting was disputed, with loans counted as grants. At COP28 in 2023, a Loss and Damage fund was finally established — but initial pledges totalled only around $700 million against estimated needs of hundreds of billions annually.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🌊 Loss and Damage — The New Frontier</h3>
+    <p><strong>Loss and Damage</strong> refers to the harms from climate change that cannot be adapted to — homes already lost to sea level rise, species already extinct, cultures already displaced. It is distinct from mitigation (preventing emissions) and adaptation (adjusting to changes).</p>
+    <div class="fbox teal"><div class="fb-tag">Real Examples</div><p><strong>Pakistan (2022)</strong>: Unprecedented flooding — worsened significantly by climate change according to attribution science — submerged one-third of the country, killed 1,700 people, and caused $30 billion in damage. Pakistan contributes less than 1% of global emissions. <strong>Tuvalu</strong>: A Pacific island nation that may cease to exist as a physical landmass due to sea level rise. Its 11,000 citizens have signed agreements with Australia for citizenship rights — the world's first climate-driven national evacuation plan.</p></div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="card">
+    <h3>📅 Key Moments in the Global Climate Justice Debate</h3>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1992</div><div class="tl-text"><strong>Rio Earth Summit</strong> — the principle of "Common but Differentiated Responsibilities" established: all countries share responsibility, but wealthy nations bear more.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--amber)"></div><div class="tl-year">1997</div><div class="tl-text"><strong>Kyoto Protocol</strong> — only developed nations bound by emission targets. The US signed but never ratified. First major test of differentiated responsibility.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2009</div><div class="tl-text"><strong>Copenhagen — the $100bn promise</strong> made. Developing nations accept it. The promise is not kept.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2015</div><div class="tl-text"><strong>Paris Agreement</strong> — all countries commit to voluntary targets. First universal agreement. No binding enforcement mechanism.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--red)"></div><div class="tl-year">2022</div><div class="tl-text"><strong>Pakistan floods</strong> — $30bn damage, &lt;1% of global emissions. Attribution science links floods directly to climate change. Loss and Damage enters mainstream debate.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--lime)"></div><div class="tl-year">2023</div><div class="tl-text"><strong>COP28 (Dubai)</strong> — Loss and Damage fund agreed. Initial pledges: ~$700m. Estimated annual need: $400bn+. Gap: enormous.</div></div>
+    </div>
+  </div>
+
+  <!-- SPECTRUM -->
+  <div class="activity">
+    <div class="act-hdr"><h3>💬 Where Do You Stand?</h3><div class="act-tag">Discussion</div></div>
+    <div class="spec-wrap">
+      <div class="spec-q">"Wealthy nations have a moral obligation to pay for climate damages suffered by developing countries, even decades after the emissions were made."</div>
+      <div class="spec-row"><span style="font-size:12px;color:var(--muted);">Strongly disagree</span><input type="range" min="0" max="100" value="50" oninput="this.nextElementSibling.textContent=this.value+'%'"><div class="spec-val">50%</div><span style="font-size:12px;color:var(--muted);">Strongly agree</span></div>
+    </div>
+    <div class="ws-field">
+      <label>Justify your position — engage with the strongest counter-argument</label>
+      <textarea placeholder="I think... The strongest argument against this is... However..."></textarea>
+    </div>
+    <div class="spec-wrap" style="margin-top:16px;">
+      <div class="spec-q">"India and Nigeria should be allowed to continue expanding fossil fuel use until they reach the same GDP per capita as the UK."</div>
+      <div class="spec-row"><span style="font-size:12px;color:var(--muted);">Strongly disagree</span><input type="range" min="0" max="100" value="50" oninput="this.nextElementSibling.textContent=this.value+'%'"><div class="spec-val">50%</div><span style="font-size:12px;color:var(--muted);">Strongly agree</span></div>
+    </div>
+    <div class="ws-field">
+      <label>Justify your position</label>
+      <textarea placeholder="I think... because..."></textarea>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO: JUSTICE LETTER -->
+  <div class="justice-letter">
+    <div class="jl-header"><span>✉️ PORTFOLIO — JUSTICE LETTER</span></div>
+    <div class="jl-body">
+      <div>
+        <div class="jl-label">Who is your letter from? (choose a perspective)</div>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'A government minister from Pakistan, writing to the UN Climate Conference')">Pakistani minister</div>
+          <div class="s-chip" onclick="sApp(this,'A young person from Tuvalu, whose island nation faces submersion')">Tuvaluan citizen</div>
+          <div class="s-chip" onclick="sApp(this,'A UK taxpayer, arguing against Loss and Damage payments')">UK taxpayer opposed</div>
+          <div class="s-chip" onclick="sApp(this,'A UK climate activist, arguing the UK must pay more')">UK activist</div>
+        </div>
+        <textarea class="jl-textarea" rows="1" placeholder="Writing from the perspective of..."></textarea>
+      </div>
+      <div>
+        <div class="jl-label">Your opening — state your position clearly</div>
+        <textarea class="jl-textarea" rows="3" placeholder="We are writing to demand / to argue that..."></textarea>
+      </div>
+      <div>
+        <div class="jl-label">Your strongest evidence or argument</div>
+        <textarea class="jl-textarea" rows="3" placeholder="The evidence is clear: [country] has contributed X% of emissions while suffering Y in damages..."></textarea>
+      </div>
+      <div>
+        <div class="jl-label">Address the opposing view — then rebut it</div>
+        <textarea class="jl-textarea" rows="3" placeholder="Some argue that... However, this ignores the fact that..."></textarea>
+      </div>
+      <div>
+        <div class="jl-label">Your specific demand or call to action</div>
+        <textarea class="jl-textarea" rows="2" placeholder="We therefore call for... by [date], funded by..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 4</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Loss and Damage</div><textarea class="gl-def" placeholder="Loss and Damage refers to..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Historical emissions</div><textarea class="gl-def" placeholder="Historical emissions matter because..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Climate justice</div><textarea class="gl-def" placeholder="Climate justice means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Attribution science</div><textarea class="gl-def" placeholder="Attribution science is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l3',getTab('l3'))">← Back</button>
+    <button class="btn btn-green" onclick="goTo('l5',getTab('l5'))">Next: What Actually Works →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+  L5: WHAT ACTUALLY WORKS
+═══════════════════════════════ -->
+<div class="panel" id="panel-l5">
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#031a18,#010a09);" data-num="5">
+    <div class="lb-icon">📊</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 5 of 6</div>
+      <h2>What Actually Works — The Evidence</h2>
+      <p>Carbon taxes, protests, divestment, individual action, litigation — which interventions have genuinely moved the needle? The evidence is more surprising than the headlines.</p>
+      <div class="lb-out">📋 Output: Evidence-Ranked Action Plan</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Know what the evidence says about which climate interventions are most effective</div>
+    <div class="obj-row"><div class="obj-n">2</div>Understand why individual action alone is insufficient — and why it still matters</div>
+    <div class="obj-row"><div class="obj-n">3</div>Rank interventions by evidence of impact for your portfolio</div>
+    <div class="obj-row"><div class="obj-n">4</div>Produce a personal, evidence-based action plan</div>
+  </div>
+
+  <div class="card">
+    <h3>💰 What the Research Says Actually Works</h3>
+    <div class="fbox green"><div class="fb-tag">Carbon pricing — strong evidence</div><p>The British Columbia carbon tax, introduced in 2008, reduced fuel consumption by <strong>15–17%</strong> relative to the rest of Canada, with no significant economic harm. Sweden's carbon tax — introduced in 1991 at about £25/tonne, now approximately £120/tonne — coincided with a 26% reduction in transport emissions. The economic consensus is that carbon pricing is the most cost-effective lever available. Its political unpopularity is the main obstacle.</p></div>
+    <div class="fbox blue"><div class="fb-tag">Regulation — consistently underrated</div><p>The EU's ban on incandescent light bulbs saved approximately 39 million tonnes of CO₂ annually. Vehicle fuel efficiency standards in the US, EU and China have prevented billions of tonnes of emissions. Regulations succeed where voluntary action fails because they remove the competitive disadvantage of acting alone — every producer is subject to the same rule.</p></div>
+    <div class="fbox teal"><div class="fb-tag">Legal action — increasingly effective</div><p>Climate litigation is exploding. In 2021, a Dutch court ordered Shell to cut emissions by 45% by 2030. In 2023, a Montana court ruled the state violated its constitution by promoting fossil fuels without considering climate impacts. There are now over <strong>2,000 climate-related lawsuits</strong> globally, with a growing success rate. Litigation is changing corporate behaviour where lobbying has failed.</p></div>
+    <div class="fbox amber"><div class="fb-tag">Individual action — complicated</div><p>Research by Kimberly Nicholas (2018) found the highest-impact individual actions are: <strong>having one fewer child</strong> (saves 58 tonnes CO₂/year), <strong>living car-free</strong> (2.4 tonnes), taking <strong>one fewer transatlantic flight</strong> (1.6 tonnes), eating <strong>plant-based diet</strong> (0.8 tonnes). In contrast, recycling saves about 0.2 tonnes. The gap between what people think helps and what actually helps is large. But individual action also has political and social multiplier effects.</p></div>
+    <div class="fbox red"><div class="fb-tag">The 'personal carbon footprint' was invented by BP</div><p>The concept of an individual "carbon footprint" was popularised by a BP advertising campaign in 2004. This is not a conspiracy theory — it is documented history. Shifting moral responsibility from producers to consumers is a deliberate strategy. <strong>100 companies are responsible for 71% of global emissions</strong> (CDP 2017). This does not mean individuals have no responsibility — it means the framing matters.</p></div>
+  </div>
+
+  <!-- ACTION RANKER -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🔀 Activity — Rank the Interventions</h3><div class="act-tag">Drag &amp; Drop</div></div>
+    <p>Drag these climate interventions from <strong>1 = least impactful</strong> to <strong>8 = most impactful</strong> based on what you think the evidence shows. Then compare with a partner.</p>
+    <div class="action-list" id="action-ranker"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost btn-sm" onclick="checkActionRank()">✓ Show research consensus</button>
+      <button class="btn btn-ghost btn-sm" onclick="buildActionRanker()">↺ Shuffle</button>
+    </div>
+    <div id="action-rank-fb" style="font-size:13px;line-height:1.7;margin-top:12px;color:#9abf9d;"></div>
+  </div>
+
+  <!-- PORTFOLIO: ACTION PLAN -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Evidence-Ranked Action Plan</h3><p>What would YOU actually do — as an individual, as a voter, as a future citizen?</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>The single highest-impact thing you personally could do — and whether you will</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The highest-impact thing I could do is ')">Highest impact thing…</div>
+          <div class="s-chip" onclick="sApp(this,'I will / won't do this because ')">Will I do it?</div>
+        </div>
+        <textarea placeholder="According to the research, the highest-impact thing I could personally do is... I will / won't do this because..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>One systemic change you would vote for — and why it matters more than individual action</label>
+        <textarea placeholder="If I could vote, I would support... because systemic change matters more because..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>The intervention you find most surprising — did the evidence change your view?</label>
+        <textarea placeholder="I was most surprised by... because I had assumed... The evidence changed / didn't change my view because..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Honest reflection: do you feel empowered or overwhelmed by this topic? Why?</label>
+        <textarea placeholder="Honestly, after this unit, I feel... because..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 5</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Carbon tax</div><textarea class="gl-def" placeholder="A carbon tax is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Divestment</div><textarea class="gl-def" placeholder="Divestment means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Climate litigation</div><textarea class="gl-def" placeholder="Climate litigation is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Carbon footprint (origin)</div><textarea class="gl-def" placeholder="The term 'carbon footprint' was originally..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l4',getTab('l4'))">← Back</button>
+    <button class="btn btn-lime" onclick="goTo('l6',getTab('l6'))">Final Lesson: Your Position →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+  L6: YOUR POSITION
+═══════════════════════════════ -->
+<div class="panel" id="panel-l6">
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#0d1a02,#040800);" data-num="6">
+    <div class="lb-icon">📝</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 6 of 6</div>
+      <h2>Your Position Paper</h2>
+      <p>Five lessons. Now synthesise everything into your own evidence-based argument about the world's hardest problem.</p>
+      <div class="lb-out">📋 Output: Final Position Paper</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Synthesise evidence from all five previous lessons</div>
+    <div class="obj-row"><div class="obj-n">2</div>Write a structured, evidenced position paper</div>
+    <div class="obj-row"><div class="obj-n">3</div>Engage honestly with the most difficult counter-argument to your view</div>
+    <div class="obj-row"><div class="obj-n">4</div>Reflect honestly on your own changed or unchanged views</div>
+  </div>
+
+  <div class="card">
+    <h3>💬 Choose Your Central Claim</h3>
+    <p>A good position paper argues a specific, falsifiable claim — not just "climate change is bad." Here are some strong position options. You don't have to choose one of these, but your claim should be this specific:</p>
+    <div class="fbox green"><div class="fb-tag">Option A — The urgency argument</div><p>"The pace of the clean energy transition is dangerously slow, and governments must implement carbon pricing now, even at short-term economic cost, because the cost of inaction will be vastly higher."</p></div>
+    <div class="fbox amber"><div class="fb-tag">Option B — The justice argument</div><p>"The global climate response is fundamentally unjust, and no meaningful progress is possible without wealthy nations first fulfilling their financial obligations to the countries they have harmed."</p></div>
+    <div class="fbox blue"><div class="fb-tag">Option C — The technology argument</div><p>"Climate change will be solved primarily through technological innovation, not political agreements, and the best investment governments can make is in clean technology research and development."</p></div>
+    <div class="fbox purple"><div class="fb-tag">Option D — Your own</div><p>Write your own specific claim, drawing on the evidence from this unit. It must be more specific than "we need to do more."</p></div>
+  </div>
+
+  <!-- SEARCH TASK -->
+  <div class="search-task">
+    <div class="st-hdr"><div class="sn">🔍</div><h4>Final Research Task — One New Piece of Evidence</h4></div>
+    <p style="font-size:14px;color:#9abf9d;line-height:1.7;margin-bottom:14px;">Before writing your position paper, find one piece of evidence we haven't covered in this unit. Use a reliable source: Carbon Brief, Climate Home News, IPCC reports, Nature, The Guardian Science, BBC Science.</p>
+    <div class="s-steps">
+      <div class="s-step"><div class="ss-n">1</div><span>Decide your central claim and what evidence would most strengthen it</span></div>
+      <div class="s-step"><div class="ss-n">2</div><span>Search for that evidence using <strong>carbonbrief.org</strong>, <strong>ipcc.ch</strong>, or <strong>scholar.google.com</strong></span></div>
+      <div class="s-step"><div class="ss-n">3</div><span>Evaluate the source: who published it, when, was it peer-reviewed?</span></div>
+    </div>
+    <div class="ws-field" style="margin-top:10px;"><label>Your new piece of evidence</label><textarea placeholder="I found that..."></textarea></div>
+    <div class="ws-field"><label>Source + reliability assessment</label><input type="text" placeholder="Source: https://... This is reliable because..."></div>
+  </div>
+
+  <!-- POSITION PAPER -->
+  <div class="position-paper">
+    <div class="pp-header"><span>📄 YOUR POSITION PAPER — THE HARDEST PROBLEM</span></div>
+    <div class="pp-body">
+      <div>
+        <div class="pp-label">Your central claim (one specific, arguable sentence)</div>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'Governments must implement a substantial carbon price immediately because ')">Carbon price argument…</div>
+          <div class="s-chip" onclick="sApp(this,'The climate crisis cannot be resolved without addressing global justice first, because ')">Justice argument…</div>
+          <div class="s-chip" onclick="sApp(this,'Technological innovation, not political agreements, offers the most credible path because ')">Technology argument…</div>
+        </div>
+        <textarea class="pp-textarea" rows="2" placeholder="My position is that..."></textarea>
+      </div>
+      <div>
+        <div class="pp-label">Evidence 1 — from this unit (cite specifically)</div>
+        <textarea class="pp-textarea" rows="3" placeholder="The evidence for this comes from... (name the study/source, give the specific finding)..."></textarea>
+      </div>
+      <div>
+        <div class="pp-label">Evidence 2 — from your own research</div>
+        <textarea class="pp-textarea" rows="3" placeholder="Additionally, [source] found that..."></textarea>
+      </div>
+      <div>
+        <div class="pp-label">The strongest counter-argument — engage with it honestly</div>
+        <textarea class="pp-textarea" rows="3" placeholder="The most powerful argument against my position is... I would respond to this by..."></textarea>
+      </div>
+      <div>
+        <div class="pp-label">One specific, realistic policy recommendation</div>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The UK government should implement ')">UK government should…</div>
+          <div class="s-chip" onclick="sApp(this,'The UN should require wealthy nations to ')">UN should require…</div>
+          <div class="s-chip" onclick="sApp(this,'Schools should teach ')">Schools should teach…</div>
+        </div>
+        <textarea class="pp-textarea" rows="2" placeholder="Specifically, I recommend that..."></textarea>
+      </div>
+      <div>
+        <div class="pp-label">Honest reflection — what has changed in your thinking?</div>
+        <textarea class="pp-textarea" rows="3" placeholder="Before this unit, I thought... The evidence that most changed my view was... I'm still uncertain about..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- PEER REVIEW -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">👥</div><div><h3>Peer Review Checklist</h3><p>Swap with a partner. Tick what you can see in their position paper.</p></div></div>
+    <div class="ws-body">
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Has a specific, arguable central claim — not just a vague concern</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Cites at least two named, specific sources</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Engages seriously with the strongest counter-argument (not a weak one)</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>The policy recommendation is specific — not "do more" but a named action</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Acknowledges genuine uncertainty where it exists</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>The reflection is honest — shows actual thinking, not just agreement with the lesson</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Uses precise language — avoids "loads of", "really bad", "everyone knows"</div>
+    </div>
+    <div class="ws-field" style="padding:0 22px 22px;margin-top:14px;">
+      <label>The strongest part of their argument</label>
+      <input type="text" placeholder="The most compelling part is...">
+    </div>
+    <div class="ws-field" style="padding:0 22px 22px;">
+      <label>One specific improvement</label>
+      <input type="text" placeholder="The argument would be stronger if...">
+    </div>
+  </div>
+
+  <!-- FINAL GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 6</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Net zero</div><textarea class="gl-def" placeholder="Net zero means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">IPCC</div><textarea class="gl-def" placeholder="The IPCC is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Paris Agreement</div><textarea class="gl-def" placeholder="The Paris Agreement is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Just transition</div><textarea class="gl-def" placeholder="A just transition means..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="end-card">
+    <div class="ee">🌍</div>
+    <h3>Unit Complete</h3>
+    <p>You've engaged with the hardest problem in the world as it deserves — seriously, honestly, with the complexity intact. Whatever you conclude, the rigour of your thinking is what matters.</p>
+    <button class="btn btn-outline" onclick="goTo('l1',getTab('l1'))">← Back to Start</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── NAV ──
+const panels = ['l1','l2','l3','l4','l5','l6'];
+function goTo(id, btn) {
+  panels.forEach(p => document.getElementById('panel-'+p).classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  if (btn) { btn.classList.add('active','visited'); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function getTab(id) { return document.querySelector(`[data-panel="${id}"]`); }
+
+// ── QUIZ ──
+function qAns(el, correct) {
+  const block = el.closest('.quiz-q');
+  if (block.querySelector('.qok,.qno')) return;
+  const fb = block.querySelector('.quiz-fb');
+  if (correct) { el.classList.add('qok'); fb.textContent='✓ Correct!'; fb.className='quiz-fb qgood'; }
+  else {
+    el.classList.add('qno'); fb.textContent='✗ Not quite — re-read the section above!'; fb.className='quiz-fb qbad';
+    block.querySelectorAll('.quiz-opt').forEach(o=>o.classList.add('qlocked'));
+    setTimeout(()=>{ el.classList.remove('qno'); block.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('qlocked')); fb.textContent=''; },1500);
+  }
+}
+
+// ── STARTER CHIPS ──
+function sApp(el, text) {
+  if (typeof el === 'string') el = document.getElementById(el);
+  if (!el) return;
+  let target = el;
+  if (!el.matches('textarea,input')) {
+    let sib = el.nextElementSibling;
+    while (sib && !sib.matches('textarea,input[type=text]')) sib = sib.nextElementSibling;
+    if (!sib) { const p = el.parentElement; sib = p.querySelector('textarea') || p.querySelector('input[type=text]'); }
+    if (sib) target = sib;
+  }
+  target.value += (target.value && !target.value.endsWith(' ') ? ' ' : '') + text;
+  target.focus();
+}
+
+// ── CHECKLIST ──
+function toggleCL(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.cl-box').textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+// ── MYTH BUSTERS ──
+const MYTHS_L1 = [
+  { myth:'Climate has always changed naturally — what's happening now is just part of a natural cycle.', verdict:'FALSE', truth:'Natural climate cycles operate over tens of thousands of years, driven by orbital changes (Milankovitch cycles). The current warming has occurred over 150 years — at least 10 times faster than any natural warming in the geological record. The isotopic signature of atmospheric CO₂ confirms it is from fossil fuels, not volcanic or natural sources.', source:'IPCC AR6 (2021), Cook et al. (2013)' },
+  { myth:'It's the Sun — solar output has been increasing and causing warming.', verdict:'FALSE', truth:'Solar output has been flat or slightly declining since the 1980s, as measured directly by satellites. Meanwhile, global temperatures have continued rising. If the Sun were causing the warming, we would expect the stratosphere to warm — but it has cooled, which is consistent with greenhouse gas trapping (not solar increase).', source:'NASA GISS, IPCC AR6' },
+  { myth:'Scientists disagree — 97% consensus is a made-up statistic.', verdict:'FALSE', truth:'Multiple independent analyses of the scientific literature reach similar conclusions: Cook et al. (2013) analysed 11,944 abstracts and found 97% endorsing human-caused warming. Doran & Zimmerman (2009) surveyed climate scientists and found 97.4% agreement. The 3% is not a unified alternative theory — it is multiple contradictory objections.', source:'Cook et al. 2013, Doran & Zimmerman 2009' },
+  { myth:'CO₂ is only 0.04% of the atmosphere — it can't possibly drive global temperature.', verdict:'FALSE', truth:'Concentration is not the relevant metric. Arsenic kills at parts per billion. The question is whether CO₂ absorbs infrared radiation — and it does. This was demonstrated experimentally in 1856 by Eunice Newton Foote. A small percentage of a greenhouse gas is more than enough to shift planetary energy balance, as the geological record — when CO₂ was both higher and lower — clearly shows.', source:'Foote (1856), Tyndall (1859), NOAA' },
+];
+
+function buildMythContainer() {
+  const container = document.getElementById('myth-container-l1');
+  if (!container) return;
+  MYTHS_L1.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'myth-card'; div.id = 'mc-'+i;
+    div.innerHTML = `
+      <div class="mc-tag myth-tag">⚠️ Common Myth</div>
+      <div class="mc-myth">"${item.myth}"</div>
+      <button style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:var(--red);border-radius:6px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--ff-body);" onclick="openMyth(${i})">See the science →</button>
+      <div class="mc-truth" id="mct-${i}">
+        <strong style="color:var(--green);">Verdict: ${item.verdict}</strong><br><br>
+        ${item.truth}
+        <span class="mc-source">Source: ${item.source}</span>
+        <div class="mc-ws">
+          <label>In your own words — why is this myth wrong?</label>
+          <textarea class="mc-field" rows="2" placeholder="This myth is wrong because..."></textarea>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function openMyth(i) {
+  const el = document.getElementById('mct-'+i);
+  el.classList.toggle('show');
+}
+
+// ── DEPENDENCY DAY ──
+const DEP_ITEMS = [
+  { time:'07:00', act:'Morning shower', preview:'Hot water + towel + soap', detail:'<strong>Gas boiler</strong> heats your water using natural gas. Your towel and soap are both petroleum-derived (synthetic fibres, petrochemical surfactants). The pump moving water through your home uses electricity — likely partly fossil-fuel generated.', score:'High dependency' },
+  { time:'07:30', act:'Breakfast (cereal + milk)', preview:'Fertiliser, packaging, transport', detail:'The cereal grain was grown using <strong>nitrogen fertiliser from the Haber-Bosch process</strong> (natural gas). The milk came from cows fed on feed also grown with fertiliser. The cardboard box uses energy-intensive paper mills. Transport to the supermarket: diesel lorries. Your fridge running overnight: electricity.', score:'Very high dependency' },
+  { time:'08:00', act:'Getting dressed', preview:'Synthetic fibres, production energy', detail:'If your clothes contain <strong>polyester, nylon, acrylic or lycra</strong> — and most do — those fibres are derived directly from petroleum. The cotton in your clothing required fertiliser, pesticides (also petroleum-derived), and diesel-powered farm machinery. The dye is usually synthetic and petrochemical.', score:'Moderate-high dependency' },
+  { time:'08:30', act:'Journey to school', preview:'Bus, car, or walking', detail:'If you travel by bus or car: <strong>direct fossil fuel combustion</strong>. If you walk: your shoes have synthetic rubber soles (petroleum). The road surface is asphalt — a petroleum product. The traffic lights and street lighting run on electricity.', score:'Variable dependency' },
+  { time:'09:00', act:'School building', preview:'Heating, concrete, plastics', detail:'School buildings use <strong>gas central heating</strong> in most UK schools. The building was constructed using cement (CO₂-emitting chemical process) and steel (coking coal). Every plastic surface, chair, keyboard, and window frame is a petroleum product. The electricity grid still uses roughly 30–40% fossil fuels on average.', score:'High dependency' },
+  { time:'13:00', act:'School lunch', preview:'Food supply chain', detail:'The <strong>entire food supply chain</strong> relies on fossil fuels: diesel farm machinery, nitrogen fertiliser (natural gas), refrigerated transport (diesel), packaging (petroleum plastics), and the kitchen appliances (gas or electric). Even a vegetarian meal has significant embedded fossil fuel use through fertiliser alone.', score:'High dependency' },
+  { time:'15:30', act:'Phone/laptop (homework)', preview:'Device manufacture + electricity', detail:'Your smartphone required <strong>mining rare earth minerals</strong> using diesel excavators, shipped in container vessels burning bunker fuel, assembled in factories powered by coal (China's electricity grid is 60% coal), packaged in petroleum-derived plastics. The electricity charging it: partly fossil-fuel. The data centres running your apps: significant energy consumers.', score:'Very high dependency' },
+  { time:'21:00', act:'Streaming TV / sleep', preview:'Data centres, gas heating', detail:'Netflix's global data centres consume approximately <strong>451,000 tonnes of CO₂ per year</strong>. Your home heating overnight (gas boiler) continues running. The mattress you sleep on is polyurethane foam — a petroleum product. The house itself is likely insulated (or not) with materials that required fossil fuels to produce.', score:'Moderate-high dependency' },
+];
+
+function buildDepDay() {
+  const container = document.getElementById('dep-day-container');
+  if (!container) return;
+  DEP_ITEMS.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'dep-card'; div.id = 'dc-'+i;
+    div.innerHTML = `
+      <div class="dc-time">${item.time}</div>
+      <div class="dc-act">${item.act}</div>
+      <div class="dc-preview">${item.preview}</div>
+      <div class="dep-detail" id="dd-${i}">${item.detail}<div class="dep-score">${item.score}</div></div>`;
+    div.addEventListener('click', () => {
+      const detail = document.getElementById('dd-'+i);
+      detail.classList.toggle('show');
+      div.classList.toggle('dc-open');
+    });
+    container.appendChild(div);
+  });
+}
+
+// ── TECH EVALUATOR ──
+const TECHS = [
+  { icon:'☀️', name:'Solar PV', color:'var(--amber)', pros:['Cheapest electricity source ever built — costs fallen 90% since 2010','No fuel costs, minimal maintenance, 25+ year lifespan','Can be deployed at any scale from rooftop to utility'], cons:['Only generates when the sun shines — zero at night','Land use: large utility solar farms require significant area','Manufacturing requires energy-intensive silicon processing and some rare materials'], verdict:'ready', vtext:'Deployment-ready — scale-up underway' },
+  { icon:'💨', name:'Offshore Wind', color:'var(--blue)', pros:['UK has best offshore wind resource in Europe','Costs have fallen dramatically — now competitive with gas','Can operate in poor weather; more consistent than solar'], cons:['Intermittent — calm weather periods produce little electricity','Visual impact and bird strike concerns','Complex marine construction; requires specialist supply chain'], verdict:'ready', vtext:'Deployment-ready — UK world leader' },
+  { icon:'⚛️', name:'Nuclear Fission', color:'var(--purple)', pros:['Zero-carbon electricity 24/7 regardless of weather','Highest energy density of any power source','France generates 70% of electricity from nuclear with very low carbon intensity'], cons:['New plant costs have spiralled: Hinkley C now £33bn+','10–20 year construction timescale','Radioactive waste with no permanent storage solution globally'], verdict:'close', vtext:'Operational — but costly and slow to build' },
+  { icon:'🔋', name:'Grid Storage / Batteries', color:'var(--green)', pros:['Enables high renewable penetration by storing surplus energy','Costs falling rapidly — lithium-ion now economically viable at some scales','Fast response time; provides grid stability services'], cons:['Current scale is tiny relative to grid storage needs','Lithium and cobalt mining raises environmental and human rights concerns','Long-duration storage (weeks/seasons) not yet solved'], verdict:'complex', vtext:'Critical bottleneck — scale-up urgent' },
+  { icon:'💧', name:'Green Hydrogen', color:'var(--teal)', pros:['Can replace natural gas for industrial processes and heating','Stores energy over long periods — addresses seasonal storage','Could decarbonise shipping and aviation via synthetic fuels'], cons:['Deeply inefficient: ~70% of energy lost in electrolysis + reconversion','Production cost still far above fossil fuels','Infrastructure (pipelines, storage, fuel cells) largely doesn't exist yet'], verdict:'complex', vtext:'Promising but expensive and early-stage' },
+  { icon:'🌱', name:'Carbon Capture (CCUS)', color:'var(--red)', pros:['Can remove CO₂ from existing industrial processes','Direct Air Capture could remove historical emissions','May be essential for hard-to-abate sectors'], cons:['Currently tiny scale — global capacity removes &lt;0.1% of annual emissions','Extremely energy-intensive — can require 20–40% of a plant's output','Risk of creating 'moral hazard' — excuse to delay fossil fuel phase-out'], verdict:'complex', vtext:'Necessary but not a silver bullet' },
+];
+
+function buildTechGrid() {
+  const grid = document.getElementById('tech-grid');
+  if (!grid) return;
+  TECHS.forEach((tech, i) => {
+    const div = document.createElement('div');
+    div.className = 'tech-card'; div.id = 'tc-'+i;
+    div.innerHTML = `
+      <div class="tc-header" style="border-left:3px solid ${tech.color};">
+        <div class="tc-icon">${tech.icon}</div>
+        <div class="tc-name">${tech.name}</div>
+      </div>
+      <div class="tc-body" id="tcb-${i}">
+        <div style="margin-bottom:8px;">
+          ${tech.pros.map(p=>`<div class="tc-row tc-pro"><div class="tc-dot"></div><span>${p}</span></div>`).join('')}
+        </div>
+        <div>
+          ${tech.cons.map(c=>`<div class="tc-row tc-con"><div class="tc-dot"></div><span>${c}</span></div>`).join('')}
+        </div>
+        <div class="tc-verdict tv-${tech.verdict}">${tech.vtext}</div>
+      </div>`;
+    div.addEventListener('click', () => {
+      const body = document.getElementById('tcb-'+i);
+      body.classList.toggle('show');
+      div.classList.toggle('tc-open');
+    });
+    grid.appendChild(div);
+  });
+}
+
+// ── ACTION RANKER ──
+const ACTIONS = [
+  { icon:'♻️', text:'Recycling household waste', evidence:'Saves ~0.2t CO₂/year', correct:1 },
+  { icon:'🥦', text:'Switching to a plant-based diet', evidence:'Saves ~0.8t CO₂/year', correct:3 },
+  { icon:'✈️', text:'Taking one fewer long-haul flight', evidence:'Saves ~1.6t CO₂/year', correct:4 },
+  { icon:'🚗', text:'Going car-free', evidence:'Saves ~2.4t CO₂/year', correct:5 },
+  { icon:'💰', text:'Switching to a green energy tariff', evidence:'Saves ~1.5t CO₂/year', correct:2 },
+  { icon:'🗳️', text:'Voting for parties with strong climate policies', evidence:'Systemic — potentially unlimited', correct:7 },
+  { icon:'⚖️', text:'Supporting climate litigation against companies', evidence:'Shell 45% cut ordered', correct:6 },
+  { icon:'📢', text:'Campaigning / community organising', evidence:'Shaped multiple major policies', correct:8 },
+];
+
+let actionDrag = null;
+function buildActionRanker() {
+  const list = document.getElementById('action-ranker');
+  if (!list) return;
+  list.innerHTML = '';
+  document.getElementById('action-rank-fb').textContent = '';
+  const shuffled = [...ACTIONS].sort(() => Math.random() - 0.5);
+  shuffled.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'action-item'; div.draggable = true;
+    div.dataset.correct = item.correct;
+    div.innerHTML = `<span class="ai-handle">⠿</span><span class="ai-pos">${i+1}</span><span class="ai-icon">${item.icon}</span>${item.text}<span class="ai-evidence">${item.evidence}</span>`;
+    div.addEventListener('dragstart', () => { actionDrag=div; div.classList.add('ai-dragging'); });
+    div.addEventListener('dragend',   () => { div.classList.remove('ai-dragging'); updateActionPos(); });
+    div.addEventListener('dragover',  e => { e.preventDefault(); div.classList.add('ai-over'); });
+    div.addEventListener('dragleave', () => div.classList.remove('ai-over'));
+    div.addEventListener('drop', e => { e.preventDefault(); div.classList.remove('ai-over'); if(actionDrag && actionDrag!==div) list.insertBefore(actionDrag, div); updateActionPos(); });
+    list.appendChild(div);
+  });
+}
+
+function updateActionPos() {
+  document.querySelectorAll('#action-ranker .action-item').forEach((el,i) => el.querySelector('.ai-pos').textContent = i+1);
+}
+
+function checkActionRank() {
+  const items = [...document.querySelectorAll('#action-ranker .action-item')];
+  const sorted = [...ACTIONS].sort((a,b) => a.correct - b.correct);
+  const fb = document.getElementById('action-rank-fb');
+  fb.innerHTML = `<strong style="color:var(--green);">Research consensus order (lowest to highest impact):</strong><br>` +
+    sorted.map((a,i) => `<span style="color:var(--green);">${i+1}.</span> ${a.icon} ${a.text} — <em style="color:var(--muted);">${a.evidence}</em>`).join('<br>') +
+    '<br><br><span style="color:var(--amber);">Note: The top 3 (voting, organising, litigation) are systemic actions — they change the rules for everyone, not just yourself. Individual lifestyle actions matter, but system change is where the leverage is largest.</span>';
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  buildMythContainer();
+  buildDepDay();
+  buildTechGrid();
+  buildActionRanker();
+  getTab('l1').classList.add('visited');
+});
+</script>
+</body>
+</html>

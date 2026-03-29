@@ -1,0 +1,2633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don't Be Fooled – Fake News Unit Y9</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --ink: #1c1917;
+  --paper: #fffdf7;
+  --card: #ffffff;
+  --red: #dc2626;
+  --red-light: #fef2f2;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --green: #059669;
+  --green-light: #ecfdf5;
+  --blue: #2563eb;
+  --blue-light: #eff6ff;
+  --purple: #7c3aed;
+  --purple-light: #f5f3ff;
+  --muted: #78716c;
+  --border: #e7e5e4;
+  --shadow: 0 2px 16px rgba(28,25,23,0.08);
+  --radius: 12px;
+
+  /* lesson colours */
+  --l1: #dc2626; --l1b: #b91c1c; --l1t: #fef2f2;
+  --l2: #d97706; --l2b: #b45309; --l2t: #fffbeb;
+  --l3: #7c3aed; --l3b: #6d28d9; --l3t: #f5f3ff;
+  --l4: #0891b2; --l4b: #0e7490; --l4t: #ecfeff;
+  --l5: #059669; --l5b: #047857; --l5t: #ecfdf5;
+  --l6: #db2777; --l6b: #be185d; --l6t: #fdf2f8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── NEWSPAPER HERO ── */
+.hero {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero-masthead {
+  border-bottom: 3px solid var(--bg);
+  padding: 18px 24px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.masthead-date {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+.masthead-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 8vw, 80px);
+  letter-spacing: 2px;
+  line-height: 0.9;
+  text-align: center;
+  flex: 1;
+}
+.masthead-title .red-word { color: #ef4444; }
+.masthead-price {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+.hero-body {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+@media(max-width:600px){ .hero-body { grid-template-columns: 1fr; } }
+.hero-lead {
+  padding: 28px 28px 28px 28px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.hero-kicker {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ef4444;
+  margin-bottom: 10px;
+}
+.hero-headline {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(22px, 4vw, 36px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.hero-standfirst {
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.8;
+  font-weight: 300;
+  max-width: 480px;
+}
+.hero-sidebar {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hero-stat {
+  border-left: 3px solid #ef4444;
+  padding-left: 14px;
+}
+.hero-stat .stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  color: #ef4444;
+  line-height: 1;
+}
+.hero-stat .stat-label {
+  font-size: 11px;
+  opacity: 0.6;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.hero-pill {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--ink);
+  border-bottom: 3px solid #ef4444;
+  overflow-x: auto;
+  scrollbar-width: none;
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+nav::-webkit-scrollbar { display: none; }
+.nav-tab {
+  flex-shrink: 0;
+  padding: 14px 18px;
+  border: none;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+  transition: all 0.2s;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.nav-tab:hover { color: rgba(255,255,255,0.8); }
+.nav-tab.active { color: white; border-bottom-color: #ef4444; }
+.nav-tab .nt-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.nav-tab.visited .nt-dot { background: #22c55e; }
+.nav-tab.active .nt-dot  { background: #ef4444; }
+
+/* ── MAIN ── */
+main { max-width: 920px; margin: 0 auto; padding: 36px 16px 80px; }
+
+.panel { display: none; animation: fadeUp 0.35s ease; }
+.panel.active { display: block; }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(14px); }
+  to   { opacity:1; transform:none; }
+}
+
+/* ── LESSON BANNER ── */
+.lesson-banner {
+  border-radius: var(--radius);
+  padding: 30px 32px;
+  color: white;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.lesson-banner::before {
+  content: attr(data-bg);
+  position: absolute;
+  right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 130px;
+  opacity: 0.07;
+  pointer-events: none;
+  line-height: 1;
+}
+.lb-icon { font-size: 44px; flex-shrink: 0; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2)); }
+.lb-text .lb-label { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; margin-bottom: 5px; }
+.lb-text h2 { font-family: 'Fraunces', serif; font-size: clamp(20px, 4vw, 30px); font-weight: 900; line-height: 1.1; margin-bottom: 6px; }
+.lb-text p  { font-size: 14px; opacity: 0.85; line-height: 1.5; max-width: 520px; }
+
+/* ── SECTION CARDS ── */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.card p  { font-size: 14px; line-height: 1.75; color: #44403c; margin-bottom: 10px; }
+.card p:last-child { margin-bottom: 0; }
+
+/* ── OBJECTIVES ── */
+.objectives {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--amber);
+}
+.objectives h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--amber); margin-bottom: 10px; }
+.obj-row { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; margin-bottom: 7px; }
+.obj-row:last-child { margin-bottom: 0; }
+.obj-num { width: 22px; height: 22px; background: var(--ink); color: white; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+
+/* ── CALLOUTS ── */
+.callout {
+  border-radius: 10px; padding: 14px 18px; margin: 14px 0;
+  display: flex; gap: 11px; align-items: flex-start;
+  font-size: 14px; line-height: 1.65;
+}
+.callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.callout-body strong { display: block; font-weight: 700; margin-bottom: 3px; font-size: 13px; }
+.callout.tip    { background: var(--amber-light); border: 1px solid #fde68a; }
+.callout.alert  { background: var(--red-light);   border: 1px solid #fecaca; }
+.callout.fact   { background: var(--blue-light);  border: 1px solid #bfdbfe; }
+.callout.watch  { background: var(--purple-light);border: 1px solid #ddd6fe; }
+.callout.go     { background: var(--green-light); border: 1px solid #a7f3d0; }
+
+/* ── ACTIVITY BOX ── */
+.activity {
+  background: linear-gradient(135deg, #fefce8, #fff7ed);
+  border: 2px dashed var(--amber);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+.activity-hdr { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.activity-hdr h3 { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 700; color: #92400e; }
+.act-tag { background: var(--amber); color: white; border-radius: 6px; padding: 2px 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.activity p { font-size: 14px; line-height: 1.7; color: #78350f; margin-bottom: 8px; }
+.activity p:last-child { margin-bottom: 0; }
+
+/* ── HEADLINES GAME ── */
+.headline-cards { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+.headline-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+.headline-card:hover:not(.hc-locked) { border-color: var(--ink); box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+.headline-card .hc-text { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+.headline-card .hc-source { font-size: 11px; color: var(--muted); font-style: italic; margin-bottom: 10px; }
+.headline-card .hc-btns { display: flex; gap: 8px; }
+.hc-btn {
+  flex: 1; padding: 8px; border-radius: 7px; border: 1.5px solid var(--border);
+  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all 0.18s; background: white; text-align: center;
+}
+.hc-btn.real-btn:hover { border-color: var(--green); color: var(--green); background: var(--green-light); }
+.hc-btn.fake-btn:hover { border-color: var(--red);   color: var(--red);   background: var(--red-light); }
+.headline-card.answered-real { border-color: var(--green); background: var(--green-light); }
+.headline-card.answered-fake { border-color: var(--red);   background: var(--red-light); }
+.hc-reveal { font-size: 13px; font-weight: 600; margin-top: 8px; display: none; line-height: 1.5; }
+.headline-card.answered-real .hc-reveal, .headline-card.answered-fake .hc-reveal { display: block; }
+.hc-reveal.correct { color: #065f46; }
+.hc-reveal.wrong   { color: #991b1b; }
+
+/* ── SOURCE CHECK ACTIVITY ── */
+.source-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+@media(max-width:560px){ .source-grid { grid-template-columns: 1fr; } }
+.source-card {
+  background: white; border: 2px solid var(--border); border-radius: 10px; padding: 14px;
+  cursor: pointer; transition: all 0.2s; user-select: none;
+}
+.source-card:hover:not(.sc-locked) { border-color: var(--blue); }
+.source-card .sc-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.source-card .sc-url  { font-size: 11px; color: var(--muted); font-family: monospace; margin-bottom: 8px; }
+.source-card .sc-snippet { font-size: 12px; line-height: 1.5; color: #57534e; }
+.source-card.sc-trusted     { border-color: var(--green); background: var(--green-light); }
+.source-card.sc-questionable{ border-color: var(--amber); background: var(--amber-light); }
+.source-card.sc-unreliable  { border-color: var(--red);   background: var(--red-light); }
+
+/* ── MANIPULATION SLIDER ── */
+.slider-wrap { margin: 16px 0; }
+.slider-q { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.slider-row { display: flex; align-items: center; gap: 12px; }
+.slider-row input[type=range] {
+  flex: 1; accent-color: var(--red); height: 4px;
+}
+.slider-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+.slider-val { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--red); min-width: 36px; text-align: center; }
+
+/* ── QUIZ ── */
+.quiz-q { margin-bottom: 20px; }
+.quiz-q .qq-text { font-size: 15px; font-weight: 600; margin-bottom: 10px; line-height: 1.4; }
+.quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+.quiz-opt {
+  padding: 11px 15px; border: 2px solid var(--border); border-radius: 9px;
+  cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.18s;
+  background: white; display: flex; align-items: center; gap: 10px; user-select: none;
+}
+.quiz-opt:hover:not(.qlocked) { border-color: var(--ink); }
+.quiz-opt .qbadge {
+  width: 24px; height: 24px; border-radius: 6px; background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0; transition: all 0.18s;
+}
+.quiz-opt.qcorrect { border-color: var(--green); background: var(--green-light); }
+.quiz-opt.qcorrect .qbadge { background: var(--green); color: white; }
+.quiz-opt.qwrong   { border-color: var(--red);   background: var(--red-light); }
+.quiz-opt.qwrong   .qbadge { background: var(--red);   color: white; }
+.quiz-fb { font-size: 13px; font-weight: 700; margin-top: 7px; min-height: 16px; }
+.quiz-fb.qgood { color: #065f46; }
+.quiz-fb.qbad  { color: #991b1b; }
+
+/* ── CHECKLIST ── */
+.checklist { display: flex; flex-direction: column; gap: 8px; }
+.cl-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 15px; background: white;
+  border: 2px solid var(--border); border-radius: 9px;
+  cursor: pointer; transition: all 0.18s; font-size: 14px;
+  font-weight: 500; user-select: none;
+}
+.cl-item:hover { border-color: var(--green); }
+.cl-item.checked { border-color: var(--green); background: var(--green-light); }
+.cl-box {
+  width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 6px;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; transition: all 0.18s;
+}
+.cl-item.checked .cl-box { background: var(--green); border-color: var(--green); color: white; }
+
+/* ── SEARCH TASK ── */
+.search-task {
+  background: white; border-radius: var(--radius);
+  border: 2px solid var(--blue); padding: 20px;
+  margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.search-task-hdr {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.search-task-hdr h4 { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; }
+.search-num { width: 28px; height: 28px; background: var(--blue); color: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; }
+.search-steps { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.search-step { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; }
+.search-step .ss-num { width: 20px; height: 20px; background: var(--border); color: var(--muted); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+.search-field { margin-top: 10px; }
+.search-field label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); display: block; margin-bottom: 6px; }
+.search-field textarea, .search-field input[type=text] {
+  width: 100%; padding: 10px 13px; border: 2px solid var(--border); border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--ink);
+  background: #fafaf9; resize: vertical; transition: border-color 0.2s;
+}
+.search-field textarea:focus, .search-field input[type=text]:focus { outline: none; border-color: var(--blue); background: white; }
+.search-hint { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-style: italic; display: block; }
+
+/* ── IMAGE CLUE INSPECTOR ── */
+.img-clue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+@media(max-width:560px){ .img-clue-grid { grid-template-columns: 1fr; } }
+.img-clue {
+  border: 2px solid var(--border); border-radius: 9px; padding: 14px;
+  background: white; cursor: pointer; transition: all 0.2s; user-select: none;
+}
+.img-clue:hover:not(.ic-done) { border-color: var(--purple); }
+.img-clue .ic-img { font-size: 32px; text-align: center; margin-bottom: 8px; }
+.img-clue .ic-label { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.img-clue .ic-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.img-clue .ic-verdict { font-size: 12px; font-weight: 700; margin-top: 8px; display: none; }
+.img-clue.ic-real { border-color: var(--green); background: var(--green-light); }
+.img-clue.ic-real .ic-verdict { display: block; color: #065f46; }
+.img-clue.ic-fake { border-color: var(--red); background: var(--red-light); }
+.img-clue.ic-fake .ic-verdict { display: block; color: #991b1b; }
+
+/* ── MATCHING ── */
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media(max-width:500px){ .match-grid { grid-template-columns: 1fr; } }
+.match-col h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; }
+.match-item {
+  padding: 11px 14px; border: 2px solid var(--border); border-radius: 9px;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.18s;
+  background: white; user-select: none; margin-bottom: 7px;
+}
+.match-item:hover:not(.mi-matched):not(.mi-locked) { border-color: var(--ink); }
+.match-item.mi-selected { border-color: var(--blue); background: var(--blue-light); color: var(--blue); }
+.match-item.mi-matched  { border-color: var(--green); background: var(--green-light); color: #065f46; cursor: default; }
+.match-item.mi-wrong    { border-color: var(--red); background: var(--red-light); animation: shake 0.3s; }
+@keyframes shake { 0%,100%{transform:none} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+/* ── NEWSLETTER BUILDER ── */
+.newsletter-preview {
+  background: white;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.nl-header {
+  background: var(--ink);
+  color: white;
+  padding: 20px 24px;
+  text-align: center;
+}
+.nl-title-input {
+  background: transparent;
+  border: none;
+  color: white;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 2px;
+  text-align: center;
+  width: 100%;
+  cursor: text;
+}
+.nl-title-input:focus { outline: 2px dashed rgba(255,255,255,0.4); border-radius: 4px; }
+.nl-title-input::placeholder { color: rgba(255,255,255,0.3); }
+.nl-subtitle-input {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  text-align: center;
+  width: 100%;
+  margin-top: 6px;
+}
+.nl-subtitle-input:focus { outline: 2px dashed rgba(255,255,255,0.3); border-radius: 4px; }
+.nl-subtitle-input::placeholder { color: rgba(255,255,255,0.2); }
+.nl-body { padding: 24px; }
+.nl-section { margin-bottom: 22px; }
+.nl-section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--red);
+  border-bottom: 2px solid var(--red);
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+}
+.nl-textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  resize: vertical;
+  background: #fafaf9;
+  transition: border-color 0.2s;
+}
+.nl-textarea:focus { outline: none; border-color: var(--red); background: white; }
+.nl-tip { font-size: 11px; color: var(--muted); font-style: italic; display: block; margin-bottom: 6px; }
+.nl-footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.5);
+  padding: 12px 24px;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ── SORTING ── */
+.sort-list { display: flex; flex-direction: column; gap: 8px; }
+.sort-item {
+  padding: 12px 15px; background: white; border: 2px solid var(--border); border-radius: 9px;
+  font-size: 14px; font-weight: 500; cursor: grab; display: flex; align-items: center;
+  gap: 12px; transition: all 0.18s; user-select: none;
+}
+.sort-item:hover { border-color: var(--amber); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.sort-item.si-dragging { opacity: 0.45; cursor: grabbing; }
+.sort-item.si-over { border-color: var(--amber); background: var(--amber-light); }
+.si-handle { color: var(--border); font-size: 18px; }
+.si-pos { width: 24px; height: 24px; background: var(--border); color: var(--muted); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; transition: all 0.2s; }
+
+/* ── PROGRESS BAR ── */
+.progress-bar-wrap {
+  background: white; border-radius: var(--radius); padding: 14px 20px;
+  margin-bottom: 22px; display: flex; align-items: center; gap: 14px;
+  box-shadow: var(--shadow);
+}
+.pb-label { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.pb-track { flex: 1; height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.pb-fill  { height: 100%; border-radius: 999px; background: var(--red); transition: width 0.4s ease; }
+.pb-pct   { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--red); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 22px; border-radius: 9px; border: none;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; letter-spacing: 0.2px;
+}
+.btn-red   { background: var(--red); color: white; }
+.btn-red:hover { background: var(--red); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(220,38,38,0.3); }
+.btn-dark  { background: var(--ink); color: white; }
+.btn-dark:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(28,25,23,0.25); }
+.btn-amber { background: var(--amber); color: white; }
+.btn-amber:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(217,119,6,0.3); }
+.btn-outline { background: transparent; border: 2px solid var(--ink); color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: white; }
+.btn-green  { background: var(--green); color: white; }
+.btn-green:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(5,150,105,0.3); }
+.btn-sm { padding: 8px 16px; font-size: 12px; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+/* ── END CARD ── */
+.end-card {
+  border-radius: var(--radius); padding: 30px; text-align: center; margin-top: 8px;
+  border: 2px solid;
+}
+.end-card.red-end    { background: var(--red-light);   border-color: var(--red); }
+.end-card.amber-end  { background: var(--amber-light); border-color: var(--amber); }
+.end-card.purple-end { background: var(--purple-light);border-color: var(--purple); }
+.end-card.teal-end   { background: #ecfeff;           border-color: var(--l4); }
+.end-card.green-end  { background: var(--green-light); border-color: var(--green); }
+.end-card.pink-end   { background: #fdf2f8;           border-color: var(--l6); }
+.end-card .end-emoji { font-size: 48px; margin-bottom: 10px; }
+.end-card h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+.end-card p  { font-size: 14px; color: var(--muted); max-width: 400px; margin: 0 auto 18px; line-height: 1.6; }
+
+/* ── DIVIDER ── */
+.divider {
+  display: flex; align-items: center; gap: 12px; margin: 22px 0;
+  color: var(--muted); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.divider::before, .divider::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* kbd */
+.kbd {
+  display: inline-block; background: #f3f4f6; border: 1px solid #d1d5db;
+  border-bottom: 3px solid #9ca3af; border-radius: 4px; padding: 1px 7px;
+  font-family: monospace; font-size: 12px; color: var(--ink); margin: 0 2px;
+}
+
+/* responsive */
+@media(max-width:600px){
+  .lesson-banner { padding: 20px; flex-direction: column; }
+  .hero-body { grid-template-columns: 1fr; }
+  .match-grid { grid-template-columns: 1fr; }
+}
+
+/* ══════════════════════════════════════
+   NEW ACTIVITY STYLES
+══════════════════════════════════════ */
+
+/* CLAIM INVESTIGATOR */
+.claim-box {
+  background: var(--ink);
+  color: white;
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.claim-box::before {
+  content: '"';
+  position: absolute;
+  top: -10px; left: 10px;
+  font-family: 'Fraunces', serif;
+  font-size: 120px;
+  opacity: 0.06;
+  line-height: 1;
+  pointer-events: none;
+}
+.claim-source-bar {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.claim-platform {
+  background: rgba(255,255,255,0.12);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.claim-shares {
+  font-size: 11px;
+  opacity: 0.55;
+  margin-left: auto;
+}
+.claim-text {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+.claim-image-hint {
+  background: rgba(255,255,255,0.07);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  opacity: 0.7;
+  font-style: italic;
+  margin-bottom: 14px;
+}
+.claim-verdict-btns {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.verdict-btn {
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 2px solid;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s;
+  background: transparent;
+}
+.verdict-btn.v-true    { border-color: var(--green); color: var(--green); }
+.verdict-btn.v-false   { border-color: var(--red);   color: var(--red); }
+.verdict-btn.v-mislead { border-color: var(--amber); color: var(--amber); }
+.verdict-btn.v-unsure  { border-color: #94a3b8;      color: #94a3b8; }
+.verdict-btn:hover.v-true    { background: var(--green); color: white; }
+.verdict-btn:hover.v-false   { background: var(--red);   color: white; }
+.verdict-btn:hover.v-mislead { background: var(--amber); color: white; }
+.verdict-btn:hover.v-unsure  { background: #94a3b8;      color: white; }
+.verdict-btn.selected.v-true    { background: var(--green); color: white; }
+.verdict-btn.selected.v-false   { background: var(--red);   color: white; }
+.verdict-btn.selected.v-mislead { background: var(--amber); color: white; }
+.verdict-btn.selected.v-unsure  { background: #94a3b8;      color: white; }
+
+.claim-steps {
+  margin-top: 14px;
+  display: none;
+}
+.claim-steps.show { display: block; animation: fadeUp 0.3s ease; }
+.claim-step-row {
+  display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start;
+}
+.cs-num {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: rgba(255,255,255,0.15); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; flex-shrink: 0; margin-top: 2px;
+}
+.claim-steps textarea {
+  width: 100%; padding: 9px 12px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+.claim-steps textarea:focus { outline: none; border-color: rgba(255,255,255,0.5); }
+.claim-steps textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+.claim-reveal {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 10px;
+  display: none;
+  animation: fadeUp 0.35s ease;
+}
+.claim-reveal.show { display: block; }
+.claim-reveal.cr-false   { background: rgba(220,38,38,0.15); border: 1px solid rgba(220,38,38,0.4); }
+.claim-reveal.cr-mislead { background: rgba(217,119,6,0.15); border: 1px solid rgba(217,119,6,0.4); }
+.claim-reveal.cr-true    { background: rgba(5,150,105,0.15); border: 1px solid rgba(5,150,105,0.4); }
+.claim-reveal .cr-verdict {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.claim-reveal.cr-false   .cr-verdict { color: #f87171; }
+.claim-reveal.cr-mislead .cr-verdict { color: #fbbf24; }
+.claim-reveal.cr-true    .cr-verdict { color: #34d399; }
+.claim-reveal .cr-explanation { font-size: 13px; line-height: 1.6; opacity: 0.9; }
+.claim-reveal .cr-sources { margin-top: 8px; font-size: 11px; opacity: 0.6; }
+
+.claim-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.claim-progress { font-size: 12px; opacity: 0.55; font-family: 'DM Sans', sans-serif; }
+.claim-dots { display: flex; gap: 5px; }
+.claim-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: all 0.2s; }
+.claim-dot.cd-done    { background: var(--green); }
+.claim-dot.cd-active  { background: white; transform: scale(1.3); }
+.claim-score-banner {
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 12px;
+  background: rgba(255,255,255,0.07);
+  display: none;
+}
+.claim-score-banner.show { display: block; animation: fadeUp 0.4s ease; }
+.claim-score-banner .csb-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  line-height: 1;
+  color: #facc15;
+}
+.claim-score-banner p { font-size: 14px; opacity: 0.75; margin-top: 4px; }
+
+/* URL DETECTIVE */
+.url-line {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 9px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+.url-line:hover:not(.ul-locked) { border-color: var(--blue); }
+.url-line .ul-bar {
+  background: #f1f5f9;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: #0f172a;
+  margin-bottom: 8px;
+  letter-spacing: 0.2px;
+  word-break: break-all;
+}
+.url-line .ul-bar .ul-red   { color: var(--red);   font-weight: 700; }
+.url-line .ul-bar .ul-green { color: var(--green); font-weight: 700; }
+.ul-question { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.ul-opts { display: flex; gap: 7px; flex-wrap: wrap; }
+.ul-opt {
+  padding: 7px 14px;
+  border-radius: 7px; border: 1.5px solid var(--border);
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  background: white; transition: all 0.18s;
+}
+.ul-opt.uo-trusted      { border-color: var(--green); color: var(--green); }
+.ul-opt.uo-suspicious   { border-color: var(--amber); color: var(--amber); }
+.ul-opt.uo-fake         { border-color: var(--red);   color: var(--red); }
+.ul-opt.uo-trusted:hover    { background: var(--green-light); }
+.ul-opt.uo-suspicious:hover { background: var(--amber-light); }
+.ul-opt.uo-fake:hover       { background: var(--red-light); }
+.ul-opt.selected.uo-trusted    { background: var(--green); color: white; }
+.ul-opt.selected.uo-suspicious { background: var(--amber); color: white; }
+.ul-opt.selected.uo-fake       { background: var(--red);   color: white; }
+.ul-reveal { font-size: 13px; font-weight: 600; margin-top: 8px; display: none; line-height: 1.5; }
+.url-line.ul-locked .ul-reveal { display: block; }
+.ul-reveal.ur-good { color: #065f46; }
+.ul-reveal.ur-bad  { color: #991b1b; }
+
+/* DEEPFAKE SCENARIO CARDS */
+.dfscen-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.dfscen-card:hover:not(.dfs-done) { border-color: var(--purple); transform: translateY(-2px); }
+.dfscen-banner {
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dfscen-body { padding: 14px 18px; }
+.dfscen-scenario { font-size: 14px; line-height: 1.6; color: #44403c; margin-bottom: 12px; }
+.dfscen-q { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.dfscen-opts { display: flex; flex-direction: column; gap: 6px; }
+.dfscen-opt {
+  padding: 10px 14px; border: 2px solid var(--border); border-radius: 8px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  background: white; transition: all 0.18s; display: flex; align-items: center; gap: 8px;
+  user-select: none;
+}
+.dfscen-opt:hover:not(.dfo-locked) { border-color: var(--purple); }
+.dfscen-opt.dfo-correct { border-color: var(--green); background: var(--green-light); color: #065f46; }
+.dfscen-opt.dfo-wrong   { border-color: var(--red);   background: var(--red-light);   color: #991b1b; }
+.dfscen-opt .dfo-badge {
+  width: 22px; height: 22px; border-radius: 5px; background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800; flex-shrink: 0; transition: all 0.18s;
+}
+.dfscen-opt.dfo-correct .dfo-badge { background: var(--green); color: white; }
+.dfscen-opt.dfo-wrong   .dfo-badge { background: var(--red);   color: white; }
+.dfscen-fb { font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 16px; }
+
+/* PROPAGANDA SPOTTER */
+.prop-tweet {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  cursor: default;
+  box-shadow: var(--shadow);
+}
+.prop-tweet-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.prop-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.prop-handle { font-size: 13px; font-weight: 700; }
+.prop-verified { font-size: 11px; color: var(--muted); }
+.prop-text { font-size: 14px; line-height: 1.6; margin-bottom: 12px; color: #1c1917; }
+.prop-tags-area { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.prop-tag-btn {
+  padding: 5px 12px; border-radius: 7px;
+  border: 1.5px solid var(--border); background: #f9fafb;
+  font-size: 11px; font-weight: 700; cursor: pointer;
+  transition: all 0.18s; color: var(--ink);
+}
+.prop-tag-btn:hover { border-color: var(--ink); }
+.prop-tag-btn.ptb-selected { background: var(--ink); color: white; border-color: var(--ink); }
+.prop-tag-btn.ptb-correct  { background: var(--green); color: white; border-color: var(--green); }
+.prop-tag-btn.ptb-wrong    { background: var(--red);   color: white; border-color: var(--red); }
+.prop-submit-btn {
+  padding: 8px 16px; border-radius: 7px; border: none;
+  background: var(--ink); color: white;
+  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+}
+.prop-submit-btn:hover { background: var(--red); }
+.prop-reveal { font-size: 13px; line-height: 1.6; color: #44403c; margin-top: 10px; display: none; padding: 10px 14px; border-radius: 8px; }
+.prop-reveal.show { display: block; animation: fadeUp 0.3s ease; }
+
+/* FLOWCHART DECISION */
+.flow-box {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.flow-q { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; margin-bottom: 12px; text-align: center; }
+.flow-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.flow-btn {
+  padding: 9px 20px; border-radius: 8px;
+  border: 2px solid var(--border); background: white;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all 0.18s;
+}
+.flow-btn:hover { border-color: var(--ink); background: var(--ink); color: white; }
+.flow-outcome {
+  text-align: center; padding: 18px; border-radius: 10px; margin-bottom: 12px;
+  display: none; animation: fadeUp 0.3s ease;
+}
+.flow-outcome.show { display: block; }
+.flow-outcome.fo-good { background: var(--green-light); border: 2px solid var(--green); }
+.flow-outcome.fo-bad  { background: var(--red-light);   border: 2px solid var(--red); }
+.flow-outcome.fo-mid  { background: var(--amber-light); border: 2px solid var(--amber); }
+.flow-outcome .fo-icon { font-size: 36px; margin-bottom: 8px; }
+.flow-outcome h4 { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.flow-outcome p  { font-size: 13px; line-height: 1.6; color: #44403c; }
+
+/* BUBBLE BURST — echo chamber */
+.bubble-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.bubble-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.bubble-card {
+  background: #f1f5f9; border: 2px solid var(--border);
+  border-radius: 10px; padding: 12px 8px;
+  text-align: center; cursor: pointer; transition: all 0.2s;
+  user-select: none;
+}
+.bubble-card:hover:not(.bc-used) { transform: translateY(-2px); border-color: var(--ink); }
+.bubble-card.bc-echo   { background: #dbeafe; border-color: var(--blue); }
+.bubble-card.bc-burst  { background: var(--green-light); border-color: var(--green); }
+.bubble-card.bc-used   { opacity: 0.5; cursor: default; }
+.bc-emoji { font-size: 24px; margin-bottom: 5px; }
+.bc-label { font-size: 11px; font-weight: 700; line-height: 1.3; }
+.bubble-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.bubble-zone {
+  min-height: 80px; border-radius: 10px; padding: 12px;
+  border: 2px dashed;
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start;
+}
+.bubble-zone.bz-echo  { border-color: rgba(37,99,235,0.4); background: rgba(37,99,235,0.04); }
+.bubble-zone.bz-burst { border-color: rgba(5,150,105,0.4); background: rgba(5,150,105,0.04); }
+.bz-title { font-size: 12px; font-weight: 800; width: 100%; }
+.bz-echo  .bz-title { color: var(--blue); }
+.bz-burst .bz-title { color: var(--green); }
+.bz-chip { padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.bz-echo  .bz-chip { background: #bfdbfe; color: #1e40af; }
+.bz-burst .bz-chip { background: #a7f3d0; color: #065f46; }
+</style>
+</head>
+<body>
+
+<!-- ══ NEWSPAPER HERO ══ -->
+<header class="hero">
+  <div class="hero-masthead">
+    <div class="masthead-date">Y9 Enrichment · 6 Lessons · Digital Literacy</div>
+    <div class="masthead-title">DON'T BE <span class="red-word">FOOLED</span></div>
+    <div class="masthead-price">Think. Check. Question.</div>
+  </div>
+  <div class="hero-body">
+    <div class="hero-lead">
+      <div class="hero-kicker">Breaking: Misinformation Crisis</div>
+      <div class="hero-headline">How Fake News is Reshaping What Billions of People Believe — and How to Fight Back</div>
+      <div class="hero-standfirst">In this 6-lesson unit you will learn how fake news is created, why it spreads so fast, how AI is making it worse, and — most importantly — what you can do about it. You will finish with a real newsletter warning your community.</div>
+    </div>
+    <div class="hero-sidebar">
+      <div class="hero-stat"><div class="stat-num">68%</div><div class="stat-label">of adults get news from social media — where anyone can post anything</div></div>
+      <div class="hero-stat"><div class="stat-num">6×</div><div class="stat-label">faster — how much quicker false news spreads than true news online (MIT, 2018)</div></div>
+      <div class="hero-stat"><div class="stat-num">3.8B</div><div class="stat-label">social media users who can be reached by a single viral fake story</div></div>
+    </div>
+  </div>
+  <div class="hero-pills">
+    <div class="hero-pill">📰 6 Lessons</div>
+    <div class="hero-pill">⏱️ 1 hour each</div>
+    <div class="hero-pill">🔍 Internet research tasks</div>
+    <div class="hero-pill">🤖 AI &amp; deepfakes</div>
+    <div class="hero-pill">🗳️ Elections &amp; manipulation</div>
+    <div class="hero-pill">📣 Create a newsletter</div>
+  </div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav id="main-nav">
+  <button class="nav-tab active" onclick="goTo('l1',this)" data-panel="l1"><div class="nt-dot"></div>L1: What is Fake News?</button>
+  <button class="nav-tab" onclick="goTo('l2',this)" data-panel="l2"><div class="nt-dot"></div>L2: Spotting It</button>
+  <button class="nav-tab" onclick="goTo('l3',this)" data-panel="l3"><div class="nt-dot"></div>L3: AI &amp; Deepfakes</button>
+  <button class="nav-tab" onclick="goTo('l4',this)" data-panel="l4"><div class="nt-dot"></div>L4: Manipulation</button>
+  <button class="nav-tab" onclick="goTo('l5',this)" data-panel="l5"><div class="nt-dot"></div>L5: Fighting Back</button>
+  <button class="nav-tab" onclick="goTo('l6',this)" data-panel="l6"><div class="nt-dot"></div>L6: Your Newsletter</button>
+</nav>
+
+<main>
+
+<!-- ════════════════════════════════
+  LESSON 1: WHAT IS FAKE NEWS?
+════════════════════════════════ -->
+<div class="panel active" id="panel-l1">
+
+  <div class="lesson-banner" style="background:linear-gradient(130deg,var(--l1),var(--l1b));" data-bg="📰">
+    <div class="lb-icon">📰</div>
+    <div class="lb-text">
+      <div class="lb-label">Lesson 1 of 6</div>
+      <h2>What is Fake News — and Why Does It Matter?</h2>
+      <p>Understand the different types of misinformation and why they are dangerous.</p>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <span class="pb-label">Lesson 1</span>
+    <div class="pb-track"><div class="pb-fill" style="width:5%"></div></div>
+    <span class="pb-pct">5%</span>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-num">1</div>Know the difference between misinformation, disinformation and malinformation</div>
+    <div class="obj-row"><div class="obj-num">2</div>Understand why fake news spreads so quickly online</div>
+    <div class="obj-row"><div class="obj-num">3</div>Identify real vs fake headlines in an activity</div>
+    <div class="obj-row"><div class="obj-num">4</div>Explain why it matters using real examples</div>
+  </div>
+
+  <div class="card">
+    <h3>📰 What exactly IS "Fake News"?</h3>
+    <p>The phrase "fake news" gets thrown around a lot — but it actually covers several different things. Not all of them are the same, and knowing the difference helps you spot them.</p>
+    <div class="callout fact"><div class="callout-icon">📘</div><div class="callout-body"><strong>Misinformation</strong> — False information shared by someone who genuinely believes it is true. They are wrong, but not trying to deceive you. Example: sharing a health rumour your friend told you.</div></div>
+    <div class="callout alert"><div class="callout-icon">⚠️</div><div class="callout-body"><strong>Disinformation</strong> — False information spread <em>deliberately</em> to mislead people. Someone knows it is a lie and spreads it on purpose. Example: a government creating fake stories about an enemy country.</div></div>
+    <div class="callout watch"><div class="callout-icon">🔎</div><div class="callout-body"><strong>Malinformation</strong> — True information shared with the <em>intent to harm</em>. Example: leaking someone's private medical records to embarrass them.</div></div>
+    <p>All three can cause serious real-world harm — panic buying, violence, elections being swayed, and people making dangerous decisions based on false beliefs.</p>
+  </div>
+
+  <div class="card">
+    <h3>🚀 Why does fake news spread so fast?</h3>
+    <p>A study at MIT found that <strong>false news spreads six times faster</strong> than true news on Twitter/X. Why?</p>
+    <div class="callout tip"><div class="callout-icon">💡</div><div class="callout-body"><strong>It's designed to make you react.</strong> Fake stories are usually shocking, outrageous or frightening — emotions that make us share without thinking. Our brains are wired to pass on surprising information quickly. The people who create fake news know this and exploit it deliberately.</div></div>
+    <p>Think about the last thing you shared or forwarded. Did you check if it was true first? Most people don't — and that's exactly what fake news relies on.</p>
+  </div>
+
+  <!-- REAL OR FAKE HEADLINES ACTIVITY -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>🎯 Activity 1 — Real or Fake Headlines?</h3><div class="act-tag">Interactive</div></div>
+    <p>Read each headline carefully. Is it real news or fake news? Click your answer — then read the explanation!</p>
+    <div class="headline-cards" id="hc-list"></div>
+    <div id="hc-score" style="font-size:14px;font-weight:700;margin-top:8px;min-height:18px;color:var(--green);"></div>
+    <button class="btn btn-outline btn-sm" onclick="resetHeadlines()" style="margin-top:10px;">↺ Reset</button>
+  </div>
+
+  <div class="card">
+    <h3>📊 Real examples of fake news causing harm</h3>
+    <p><strong>Pizzagate (2016):</strong> A completely false story claimed a pizza restaurant in Washington DC was hiding a child trafficking operation. People believed it — one man drove from North Carolina and fired a gun inside the restaurant. Nobody was hurt, but it shows how fake news can cause real-world violence.</p>
+    <p><strong>COVID-19 misinformation (2020):</strong> False claims that 5G phone masts caused COVID-19 led to masts being set on fire across the UK, leaving people without mobile signal during an emergency.</p>
+    <p><strong>Fake election stories:</strong> During every recent major election, thousands of false stories circulate — many deliberately planted to make people distrust results or not bother voting.</p>
+    <div class="callout alert"><div class="callout-icon">🚨</div><div class="callout-body"><strong>The danger isn't just being wrong.</strong> Fake news erodes trust in everything — including real news, real science, and real democracy. When people don't know what to believe, bad actors take advantage.</div></div>
+  </div>
+
+  <!-- QUICK QUIZ L1 -->
+  <div class="card">
+    <h3>❓ Quick Check</h3>
+    <div class="quiz-q">
+      <div class="qq-text">1. What is the difference between misinformation and disinformation?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAnswer(this,false)"><div class="qbadge">A</div>There is no difference — both mean the same thing</div>
+        <div class="quiz-opt" onclick="qAnswer(this,true)"><div class="qbadge">B</div>Misinformation is spread accidentally; disinformation is spread deliberately</div>
+        <div class="quiz-opt" onclick="qAnswer(this,false)"><div class="qbadge">C</div>Misinformation is online; disinformation is in newspapers</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+    <div class="quiz-q">
+      <div class="qq-text">2. According to MIT research, how much faster does false news spread compared to true news?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAnswer(this,false)"><div class="qbadge">A</div>Twice as fast</div>
+        <div class="quiz-opt" onclick="qAnswer(this,false)"><div class="qbadge">B</div>Three times as fast</div>
+        <div class="quiz-opt" onclick="qAnswer(this,true)"><div class="qbadge">C</div>Six times as fast</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+    <div class="quiz-q">
+      <div class="qq-text">3. Why are fake stories often designed to be shocking or outrageous?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAnswer(this,false)"><div class="qbadge">A</div>Because shocking stories are easier to write</div>
+        <div class="quiz-opt" onclick="qAnswer(this,true)"><div class="qbadge">B</div>Because strong emotions make people share without checking first</div>
+        <div class="quiz-opt" onclick="qAnswer(this,false)"><div class="qbadge">C</div>Because people prefer reading shocking news</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+  </div>
+
+
+  <!-- ── CLAIM INVESTIGATOR: L1 ── -->
+  <div class="activity" style="background:var(--ink);border-color:#444;">
+    <div class="activity-hdr">
+      <h3 style="color:#facc15;">🕵️ Activity — Claim Investigator</h3>
+      <div class="act-tag" style="background:#facc15;color:#1c1917;">5 Claims</div>
+    </div>
+    <p style="color:rgba(255,255,255,0.75);">Below are 5 claims that went viral online. For each one: choose your verdict (True / False / Misleading / Not sure), then explain how you would check it. Hit <strong style="color:#facc15;">Reveal</strong> to see the real answer.</p>
+    <div id="ci-container"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-red" onclick="goTo('l2',getTab('l2'))">Next: Lesson 2 — Spotting Fake News →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  LESSON 2: SPOTTING FAKE NEWS
+════════════════════════════════ -->
+<div class="panel" id="panel-l2">
+
+  <div class="lesson-banner" style="background:linear-gradient(130deg,var(--l2),var(--l2b));" data-bg="🔍">
+    <div class="lb-icon">🔍</div>
+    <div class="lb-text">
+      <div class="lb-label">Lesson 2 of 6</div>
+      <h2>How to Spot Fake News — Check Your Sources</h2>
+      <p>Learn the practical skills to verify information before you share or believe it.</p>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-num">1</div>Know the SIFT method for fact-checking</div>
+    <div class="obj-row"><div class="obj-num">2</div>Understand how to evaluate sources critically</div>
+    <div class="obj-row"><div class="obj-num">3</div>Complete an internet research task comparing multiple sources</div>
+    <div class="obj-row"><div class="obj-num">4</div>Identify red flags in URLs, headlines and stories</div>
+  </div>
+
+  <div class="card">
+    <h3>🔦 The SIFT Method</h3>
+    <p>SIFT is a simple four-step method used by fact-checkers around the world. Use it every time you see a story you're not sure about.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+      <div style="background:var(--red-light);border:2px solid var(--red);border-radius:10px;padding:16px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--red);">S — Stop</div>
+        <div style="font-size:13px;line-height:1.6;color:#44403c;">Before sharing or believing anything — pause. Don't react immediately. Your first emotional reaction is exactly what fake news exploits.</div>
+      </div>
+      <div style="background:var(--amber-light);border:2px solid var(--amber);border-radius:10px;padding:16px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--amber);">I — Investigate</div>
+        <div style="font-size:13px;line-height:1.6;color:#44403c;">Who created this? What do you know about the source? Open a new tab and look up the publication or person before reading further.</div>
+      </div>
+      <div style="background:var(--blue-light);border:2px solid var(--blue);border-radius:10px;padding:16px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--blue);">F — Find coverage</div>
+        <div style="font-size:13px;line-height:1.6;color:#44403c;">Can you find the same story on other trusted news sites? If only one obscure site is reporting it, that's a red flag. Big real stories are covered everywhere.</div>
+      </div>
+      <div style="background:var(--green-light);border:2px solid var(--green);border-radius:10px;padding:16px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--green);">T — Trace claims</div>
+        <div style="font-size:13px;line-height:1.6;color:#44403c;">Follow the evidence back to its original source. Was the statistic quoted from a real study? Does the original source actually say what the story claims?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🚩 Red Flags to Look For</h3>
+    <p>Fake news often has telltale signs. Train yourself to spot these:</p>
+    <div class="checklist" id="redflags-cl" style="cursor:default;">
+      <div class="cl-item" style="cursor:default;border-color:var(--red);background:var(--red-light);">
+        <div class="cl-box" style="background:var(--red);border-color:var(--red);color:white;">🚩</div>
+        <div><strong>ALL CAPS headlines</strong> — designed to trigger emotion, not inform</div>
+      </div>
+      <div class="cl-item" style="cursor:default;border-color:var(--red);background:var(--red-light);">
+        <div class="cl-box" style="background:var(--red);border-color:var(--red);color:white;">🚩</div>
+        <div><strong>Suspicious URLs</strong> — e.g. "ABCnews.com.co" is NOT ABCnews.com</div>
+      </div>
+      <div class="cl-item" style="cursor:default;border-color:var(--red);background:var(--red-light);">
+        <div class="cl-box" style="background:var(--red);border-color:var(--red);color:white;">🚩</div>
+        <div><strong>No author named</strong> — real journalists are proud to put their name on their work</div>
+      </div>
+      <div class="cl-item" style="cursor:default;border-color:var(--red);background:var(--red-light);">
+        <div class="cl-box" style="background:var(--red);border-color:var(--red);color:white;">🚩</div>
+        <div><strong>Very old stories shared as new</strong> — check the publication date carefully</div>
+      </div>
+      <div class="cl-item" style="cursor:default;border-color:var(--red);background:var(--red-light);">
+        <div class="cl-box" style="background:var(--red);border-color:var(--red);color:white;">🚩</div>
+        <div><strong>Only one source or vague sources</strong> — "scientists say" without naming which scientists</div>
+      </div>
+      <div class="cl-item" style="cursor:default;border-color:var(--red);background:var(--red-light);">
+        <div class="cl-box" style="background:var(--red);border-color:var(--red);color:white;">🚩</div>
+        <div><strong>Poor spelling and grammar</strong> — professional news outlets proofread carefully</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOURCE RATING ACTIVITY -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>📚 Activity 2 — Rate These Sources</h3><div class="act-tag">Interactive</div></div>
+    <p>Below are four sources reporting on the same health story. Click each one to decide: is it <strong>Trusted</strong>, <strong>Questionable</strong> or <strong>Unreliable</strong>? Read the URL, publication name and snippet carefully.</p>
+    <div class="source-grid" id="source-grid"></div>
+    <div id="source-feedback" style="font-size:13px;font-weight:700;min-height:18px;margin-top:4px;"></div>
+  </div>
+
+  <!-- INTERNET RESEARCH TASK -->
+  <div class="search-task">
+    <div class="search-task-hdr">
+      <div class="search-num">🌐</div>
+      <h4>Internet Research Task — Cross-Check a Story</h4>
+    </div>
+    <p style="font-size:14px;color:#44403c;line-height:1.6;margin-bottom:14px;">
+      A friend sends you this message: <em>"Did you see? Scientists have proven that eating chocolate every day makes you smarter!"</em>
+      Your task is to fact-check this claim using at least <strong>three different sources</strong>.
+    </p>
+    <div class="search-steps">
+      <div class="search-step"><div class="ss-num">1</div><span>Open a new browser tab. Search: <strong>"chocolate intelligence study evidence"</strong></span></div>
+      <div class="search-step"><div class="ss-num">2</div><span>Find 3 different results. Are they from trusted news or academic sources?</span></div>
+      <div class="search-step"><div class="ss-num">3</div><span>Check: do all 3 sources agree? Or do some contradict others?</span></div>
+      <div class="search-step"><div class="ss-num">4</div><span>Write your findings below — do NOT just copy and paste!</span></div>
+    </div>
+    <div class="search-field">
+      <label>Source 1 — Name &amp; URL</label>
+      <input type="text" placeholder="e.g. BBC News — https://bbc.co.uk/...">
+    </div>
+    <div class="search-field">
+      <label>Source 2 — Name &amp; URL</label>
+      <input type="text" placeholder="e.g. NHS.uk — https://nhs.uk/...">
+    </div>
+    <div class="search-field">
+      <label>Source 3 — Name &amp; URL</label>
+      <input type="text" placeholder="e.g. PubMed research paper — https://pubmed...">
+    </div>
+    <div class="search-field">
+      <label>Your Verdict — Is the chocolate claim true, false, or somewhere in between? Why?</label>
+      <textarea rows="3" placeholder="Based on what I found, the claim is... because..."></textarea>
+    </div>
+    <div class="callout go" style="margin-top:12px;"><div class="callout-icon">✅</div><div class="callout-body"><strong>Key rule:</strong> If only ONE source says something and you can't find it anywhere else — be very suspicious. Real scientific findings get reported by multiple trusted outlets.</div></div>
+  </div>
+
+
+  <!-- ── URL DETECTIVE: L2 ── -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>🔗 Activity — URL Detective</h3><div class="act-tag">Spot the Fake</div></div>
+    <p>Look at each website address below. Can you spot which ones are trustworthy and which are designed to fool you? Click your verdict for each one.</p>
+    <div id="url-detective-list"></div>
+    <div id="url-det-score" style="font-size:14px;font-weight:700;margin-top:6px;min-height:18px;color:var(--green);"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l1',getTab('l1'))">← Back</button>
+    <button class="btn btn-amber" onclick="goTo('l3',getTab('l3'))">Next: Lesson 3 — AI &amp; Deepfakes →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  LESSON 3: AI & DEEPFAKES
+════════════════════════════════ -->
+<div class="panel" id="panel-l3">
+
+  <div class="lesson-banner" style="background:linear-gradient(130deg,var(--l3),var(--l3b));" data-bg="🤖">
+    <div class="lb-icon">🤖</div>
+    <div class="lb-text">
+      <div class="lb-label">Lesson 3 of 6</div>
+      <h2>AI, Deepfakes &amp; Synthetic Media</h2>
+      <p>Understand how artificial intelligence is being used to create convincingly fake images, videos and audio.</p>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-num">1</div>Understand what deepfakes are and how they are made</div>
+    <div class="obj-row"><div class="obj-num">2</div>Identify visual clues that an image or video may be AI-generated</div>
+    <div class="obj-row"><div class="obj-num">3</div>Know real-world examples of deepfakes causing harm</div>
+    <div class="obj-row"><div class="obj-num">4</div>Research a tool used to detect AI-generated images</div>
+  </div>
+
+  <div class="card">
+    <h3>🤖 What are Deepfakes?</h3>
+    <p>A <strong>deepfake</strong> is a photo, video or audio recording that has been manipulated — or entirely created — by artificial intelligence to show something that never happened. The word comes from "deep learning" (a type of AI) + "fake".</p>
+    <p>Just a few years ago, creating a convincing fake video required a Hollywood studio. Now, AI tools can create a realistic video of someone saying things they never said — in minutes, on a smartphone.</p>
+    <div class="callout alert"><div class="callout-icon">⚠️</div><div class="callout-body"><strong>Real examples of deepfake harm:</strong><br>
+    • A deepfake audio of a school headteacher in the US making racist comments led to death threats — before it was confirmed to be fake.<br>
+    • Deepfake videos of celebrities are used to promote investment scams, tricking people out of thousands of pounds.<br>
+    • During the 2022 Ukraine invasion, a deepfake video of President Zelensky "surrendering" was broadcast to confuse Ukrainian troops.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>🎨 AI Image Generation — How It Works</h3>
+    <p>Tools like Midjourney, DALL-E and Stable Diffusion can generate photorealistic images from a text description in seconds. Type "photo of a protest with thousands of people outside Buckingham Palace" — and the AI creates a convincing image that never existed.</p>
+    <p>These images are increasingly used in fake news stories because they look more convincing than old-fashioned photo manipulation.</p>
+    <div class="callout fact"><div class="callout-icon">📘</div><div class="callout-body"><strong>How does AI generate images?</strong> These tools are trained on billions of real photographs. They learn patterns — what faces look like, how light falls, how crowds behave. Then they can generate new images that match those patterns, but don't exist in reality.</div></div>
+  </div>
+
+  <!-- IMAGE CLUE INSPECTOR -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>🕵️ Activity 3 — Spot the AI Clues</h3><div class="act-tag">Interactive</div></div>
+    <p>AI-generated images often have telltale flaws. Click each clue below to learn what to look for — then you'll know what to check when you see a suspicious image online.</p>
+    <div class="img-clue-grid" id="img-clue-grid"></div>
+    <div id="img-clue-score" style="font-size:13px;font-weight:700;margin-top:6px;min-height:16px;color:var(--green);"></div>
+  </div>
+
+  <!-- INTERNET RESEARCH TASK L3 -->
+  <div class="search-task">
+    <div class="search-task-hdr">
+      <div class="search-num">🌐</div>
+      <h4>Internet Research Task — Find a Deepfake Detection Tool</h4>
+    </div>
+    <p style="font-size:14px;color:#44403c;line-height:1.6;margin-bottom:14px;">
+      Researchers and tech companies are building tools to detect AI-generated content. Your task is to research <strong>two detection tools</strong> and report on what they do.
+    </p>
+    <div class="search-steps">
+      <div class="search-step"><div class="ss-num">1</div><span>Search: <strong>"AI deepfake detection tool free"</strong> or <strong>"how to tell if image is AI generated"</strong></span></div>
+      <div class="search-step"><div class="ss-num">2</div><span>Find two tools (e.g. Google Reverse Image Search, TinEye, AI or Not, Hive Moderation)</span></div>
+      <div class="search-step"><div class="ss-num">3</div><span>For each tool: what does it do? Is it free? How accurate is it?</span></div>
+    </div>
+    <div class="search-field">
+      <label>Tool 1 — Name &amp; what it does</label>
+      <textarea rows="2" placeholder="e.g. Google Reverse Image Search — lets you upload an image to find where else it appears online, which can reveal if it's been taken out of context..."></textarea>
+    </div>
+    <div class="search-field">
+      <label>Tool 2 — Name &amp; what it does</label>
+      <textarea rows="2" placeholder="e.g. AI or Not — a website where you upload an image and it tells you if it was likely made by AI..."></textarea>
+    </div>
+    <div class="search-field">
+      <label>Which tool do you think is more useful, and why?</label>
+      <textarea rows="2" placeholder="I think... is more useful because..."></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔊 It's Not Just Images — Cloned Voices Too</h3>
+    <p>AI can now clone a person's voice from as little as three seconds of audio. Criminals have used this to call elderly people pretending to be their grandchild in trouble, asking for money. This is sometimes called "vishing" (voice phishing).</p>
+    <p>In 2023, a company in the UK lost £25 million after criminals used AI to fake the voice and video of the company's CFO on a video call with a junior employee who then authorised a bank transfer.</p>
+    <div class="callout watch"><div class="callout-icon">🔎</div><div class="callout-body"><strong>The "grandmother test":</strong> If you ever get a surprising call from someone you know asking for money urgently — hang up and call them back on a number you already have. Urgency and surprise are manipulation tactics.</div></div>
+  </div>
+
+
+  <!-- ── DEEPFAKE SCENARIO CARDS: L3 ── -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>🎭 Activity — Deepfake Dilemmas</h3><div class="act-tag">Scenarios</div></div>
+    <p>For each real-world scenario below, choose the best response. What would YOU do if this happened to you or someone you know?</p>
+    <div id="dfscen-container"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l2',getTab('l2'))">← Back</button>
+    <button class="btn btn-dark" style="background:var(--l3);" onclick="goTo('l4',getTab('l4'))">Next: Lesson 4 — Manipulation →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  LESSON 4: HOW WE ARE MANIPULATED
+════════════════════════════════ -->
+<div class="panel" id="panel-l4">
+
+  <div class="lesson-banner" style="background:linear-gradient(130deg,var(--l4),var(--l4b));" data-bg="🗳️">
+    <div class="lb-icon">🗳️</div>
+    <div class="lb-text">
+      <div class="lb-label">Lesson 4 of 6</div>
+      <h2>How We Are Manipulated — Elections, Votes &amp; Opinions</h2>
+      <p>Explore how fake news and algorithms are used to change what people believe and how they vote.</p>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-num">1</div>Understand what echo chambers and filter bubbles are</div>
+    <div class="obj-row"><div class="obj-num">2</div>Know how social media algorithms amplify misinformation</div>
+    <div class="obj-row"><div class="obj-num">3</div>Explain how fake news has been used to influence elections</div>
+    <div class="obj-row"><div class="obj-num">4</div>Recognise psychological manipulation techniques used online</div>
+  </div>
+
+  <div class="card">
+    <h3>🫧 Filter Bubbles &amp; Echo Chambers</h3>
+    <p>Every time you like, share or click on something online, algorithms learn what you like. Over time, they show you more of the same — and less of anything that might challenge your views.</p>
+    <div class="callout fact"><div class="callout-icon">📘</div><div class="callout-body"><strong>Filter Bubble:</strong> The invisible wall created by algorithms that only shows you content it thinks you'll agree with. You stop seeing opposing views — not because you chose to, but because the algorithm decided you wouldn't click on them.</div></div>
+    <div class="callout watch"><div class="callout-icon">🔎</div><div class="callout-body"><strong>Echo Chamber:</strong> When everyone around you (online or in person) agrees with each other, it feels like your view is the only reasonable one. Anyone who disagrees seems extreme or wrong — even if they're not.</div></div>
+    <p>This is dangerous for democracy. If people only ever see news that confirms what they already believe, they never encounter the truth when they're wrong — and they become easier to radicalise and manipulate.</p>
+  </div>
+
+  <div class="card">
+    <h3>🗳️ Fake News and Elections</h3>
+    <p>Fake news is particularly dangerous during elections — when what people believe directly determines who gains power.</p>
+    <p><strong>Brexit referendum (2016):</strong> The claim "We send the EU £350 million a week — let's fund our NHS instead" was printed on the side of a bus and widely shared. Independent fact-checkers found this figure was misleading, but by the time corrections were published, millions had already seen and believed the original claim.</p>
+    <p><strong>US Presidential election (2016):</strong> A Cambridge Analytica analysis revealed that Facebook data from millions of users was harvested without consent and used to target individuals with political advertisements specifically designed to manipulate their views.</p>
+    <div class="callout alert"><div class="callout-icon">⚠️</div><div class="callout-body"><strong>Why it's hard to undo:</strong> Research shows that a correction rarely reaches as many people as the original false story. The lie travels at six times the speed. By the time the truth catches up, the damage is done.</div></div>
+  </div>
+
+  <!-- MANIPULATION TECHNIQUES MATCHING -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>🧠 Activity 4 — Match the Manipulation Technique</h3><div class="act-tag">Interactive</div></div>
+    <p>Can you match each manipulation technique to its definition? Click a term on the left, then click the matching description on the right.</p>
+    <div class="match-grid" id="manip-match">
+      <div>
+        <h4>Technique</h4>
+        <div class="match-item" data-id="a" data-group="L" onclick="matchClick(this,'manip')">Astroturfing</div>
+        <div class="match-item" data-id="b" data-group="L" onclick="matchClick(this,'manip')">Clickbait</div>
+        <div class="match-item" data-id="c" data-group="L" onclick="matchClick(this,'manip')">Dog Whistle</div>
+        <div class="match-item" data-id="d" data-group="L" onclick="matchClick(this,'manip')">Firehose of Falsehood</div>
+        <div class="match-item" data-id="e" data-group="L" onclick="matchClick(this,'manip')">Sock Puppet</div>
+      </div>
+      <div>
+        <h4>Definition</h4>
+        <div class="match-item" data-id="d" data-group="R" onclick="matchClick(this,'manip')">Flooding the internet with so many false stories that people give up trying to know what is true</div>
+        <div class="match-item" data-id="b" data-group="R" onclick="matchClick(this,'manip')">A misleading headline designed purely to get you to click — the content rarely matches the promise</div>
+        <div class="match-item" data-id="e" data-group="R" onclick="matchClick(this,'manip')">A fake online account used to pretend there is more public support for an idea than there really is</div>
+        <div class="match-item" data-id="a" data-group="R" onclick="matchClick(this,'manip')">Fake grassroots campaigns that are actually coordinated by governments or corporations</div>
+        <div class="match-item" data-id="c" data-group="R" onclick="matchClick(this,'manip')">A phrase that sounds innocent to most people but sends a coded message to a specific group</div>
+      </div>
+    </div>
+    <div id="manip-match-status" style="font-size:13px;font-weight:700;margin-top:10px;min-height:18px;"></div>
+    <button class="btn btn-outline btn-sm" onclick="resetMatch('manip')" style="margin-top:10px;">↺ Reset</button>
+  </div>
+
+  <!-- RESEARCH TASK L4 -->
+  <div class="search-task">
+    <div class="search-task-hdr">
+      <div class="search-num">🌐</div>
+      <h4>Internet Research Task — Find a Real Fake News Election Story</h4>
+    </div>
+    <p style="font-size:14px;color:#44403c;line-height:1.6;margin-bottom:14px;">Your task is to find one documented case where fake news influenced a real election — and report on it. Use trusted sources only (BBC, Guardian, Reuters, AP, FullFact.org).</p>
+    <div class="search-steps">
+      <div class="search-step"><div class="ss-num">1</div><span>Search: <strong>"fake news election influence example"</strong> or <strong>"disinformation election BBC"</strong></span></div>
+      <div class="search-step"><div class="ss-num">2</div><span>Find an example from a trusted news source</span></div>
+      <div class="search-step"><div class="ss-num">3</div><span>Fill in the report below in your own words</span></div>
+    </div>
+    <div class="search-field">
+      <label>Which election and which country?</label>
+      <input type="text" placeholder="e.g. 2016 US Presidential Election">
+    </div>
+    <div class="search-field">
+      <label>What was the fake story or campaign?</label>
+      <textarea rows="2" placeholder="The false story claimed that..."></textarea>
+    </div>
+    <div class="search-field">
+      <label>What impact did it have?</label>
+      <textarea rows="2" placeholder="The impact was... because..."></textarea>
+    </div>
+    <div class="search-field">
+      <label>What source did you use? (URL)</label>
+      <input type="text" placeholder="https://...">
+    </div>
+  </div>
+
+  <!-- INFLUENCE SLIDER ACTIVITY -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>📊 Activity 5 — Opinion vs Evidence Slider</h3><div class="act-tag">Reflection</div></div>
+    <p>For each statement, drag the slider to show how much you think it relies on opinion vs evidence. There are no wrong answers — the point is to think carefully.</p>
+    <div class="slider-wrap">
+      <div class="slider-q">"The government is hiding the truth about vaccine side effects."</div>
+      <div class="slider-row">
+        <span style="font-size:11px;color:var(--muted);">Opinion</span>
+        <input type="range" min="0" max="100" value="50" oninput="this.nextElementSibling.textContent=this.value+'%'">
+        <div class="slider-val">50%</div>
+        <span style="font-size:11px;color:var(--muted);">Evidence</span>
+      </div>
+      <div class="slider-labels"><span>Pure opinion/fear</span><span>Backed by solid evidence</span></div>
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-q">"Climate change is caused by human activity."</div>
+      <div class="slider-row">
+        <span style="font-size:11px;color:var(--muted);">Opinion</span>
+        <input type="range" min="0" max="100" value="50" oninput="this.nextElementSibling.textContent=this.value+'%'">
+        <div class="slider-val">50%</div>
+        <span style="font-size:11px;color:var(--muted);">Evidence</span>
+      </div>
+      <div class="slider-labels"><span>Pure opinion/fear</span><span>Backed by solid evidence</span></div>
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-q">"Immigrants are responsible for rising crime rates."</div>
+      <div class="slider-row">
+        <span style="font-size:11px;color:var(--muted);">Opinion</span>
+        <input type="range" min="0" max="100" value="50" oninput="this.nextElementSibling.textContent=this.value+'%'">
+        <div class="slider-val">50%</div>
+        <span style="font-size:11px;color:var(--muted);">Evidence</span>
+      </div>
+      <div class="slider-labels"><span>Pure opinion/fear</span><span>Backed by solid evidence</span></div>
+    </div>
+    <div class="callout tip" style="margin-top:12px;"><div class="callout-icon">💡</div><div class="callout-body">The first and third statements are often spread as if they are established facts, but the evidence does not support them. The second statement is supported by an overwhelming scientific consensus. Notice how all three <em>sound</em> similar — that's deliberate.</div></div>
+  </div>
+
+
+  <!-- ── PROPAGANDA SPOTTER: L4 ── -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>📢 Activity — Propaganda Spotter</h3><div class="act-tag">Tag the Technique</div></div>
+    <p>Each post below uses a manipulation technique. Select <strong>all the techniques you can spot</strong> in each post, then click <em>Check</em> to see how you did.</p>
+    <div id="prop-container"></div>
+  </div>
+
+  <!-- ── ECHO CHAMBER: L4 ── -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>🫧 Activity — Burst the Bubble</h3><div class="act-tag">Sort It</div></div>
+    <p>Here are 10 things you might do online. Sort them: does this behaviour keep you trapped in an echo chamber — or help burst it? Click each one to assign it.</p>
+    <div class="bubble-wrap">
+      <div class="bubble-grid" id="bubble-source-grid"></div>
+      <div class="bubble-zones">
+        <div class="bubble-zone bz-echo"  id="bz-echo"><div class="bz-title">🫧 Keeps you in the bubble</div></div>
+        <div class="bubble-zone bz-burst" id="bz-burst"><div class="bz-title">💥 Bursts the bubble</div></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-dark btn-sm" id="bubble-check-btn" onclick="checkBubble()" disabled>✓ Check my answers</button>
+        <button class="btn btn-outline btn-sm" onclick="initBubbleV2()">↺ Reset</button>
+      </div>
+      <div id="bubble-fb" style="font-size:13px;font-weight:700;margin-top:10px;min-height:16px;"></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l3',getTab('l3'))">← Back</button>
+    <button class="btn btn-dark" style="background:var(--l4);" onclick="goTo('l5',getTab('l5'))">Next: Lesson 5 — Fighting Back →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  LESSON 5: FIGHTING BACK
+════════════════════════════════ -->
+<div class="panel" id="panel-l5">
+
+  <div class="lesson-banner" style="background:linear-gradient(130deg,var(--l5),var(--l5b));" data-bg="🛡️">
+    <div class="lb-icon">🛡️</div>
+    <div class="lb-text">
+      <div class="lb-label">Lesson 5 of 6</div>
+      <h2>Fighting Back — What Can Be Done?</h2>
+      <p>From personal habits to national laws — explore what individuals, platforms and governments are doing to fight fake news.</p>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-num">1</div>Know at least five personal habits that protect you from fake news</div>
+    <div class="obj-row"><div class="obj-num">2</div>Understand what fact-checking organisations do</div>
+    <div class="obj-row"><div class="obj-num">3</div>Know what platforms and governments are (and aren't) doing</div>
+    <div class="obj-row"><div class="obj-num">4</div>Research and evaluate a real fact-checking organisation</div>
+  </div>
+
+  <div class="card">
+    <h3>🧍 What YOU Can Do — Personal Habits</h3>
+    <p>The most powerful defence against fake news is a sceptical, curious mind. Here are habits that protect you:</p>
+  </div>
+
+  <!-- GOOD HABITS CHECKLIST — INTERACTIVE -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>✅ Activity 6 — Your Fake News Defence Checklist</h3><div class="act-tag">Self-Assessment</div></div>
+    <p>Read each habit. Tick the ones you <strong>already do</strong> regularly — be honest with yourself. Then focus on the ones you don't do yet!</p>
+    <div class="checklist" id="habits-cl">
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I pause before sharing anything surprising or emotional online</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I check the URL and the publication name before reading an article</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I look for the same story on at least two trusted, separate news sources</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I check the date of an article before sharing it</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I read beyond the headline before forming an opinion</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I use reverse image search when an image seems surprising</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I am aware that my social media feed is filtered by an algorithm</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I follow news sources that sometimes challenge my existing views</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I report fake news and misinformation when I see it on social media</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>I talk to people I trust when I'm not sure if something is true</div>
+    </div>
+    <div id="habits-score" style="font-size:13px;font-weight:700;margin-top:12px;color:var(--green);min-height:16px;"></div>
+  </div>
+
+  <div class="card">
+    <h3>🏛️ What Governments and Platforms Are Doing</h3>
+    <p><strong>Social media platforms</strong> have started adding fact-check labels to disputed content, removing the most dangerous misinformation, and reducing the reach of suspected fake news. But critics argue they don't go far enough — and that they are reluctant to act against content that drives engagement (and therefore advertising revenue).</p>
+    <p><strong>Governments</strong> in some countries have passed laws against spreading deliberately false information during elections or public health crises. The UK's Online Safety Act (2023) places new duties on platforms to protect users from harmful content.</p>
+    <p><strong>Fact-checking organisations</strong> like FullFact (UK), Snopes (US), and AFP Fact Check investigate viral claims and publish their findings publicly. They are independent and do not take political sides.</p>
+    <div class="callout alert"><div class="callout-icon">⚠️</div><div class="callout-body"><strong>The debate:</strong> Some people argue that laws against fake news could also be used by governments to silence legitimate criticism. Who decides what is "fake"? This is one of the hardest challenges of our time.</div></div>
+  </div>
+
+  <!-- FACT-CHECKER RESEARCH TASK -->
+  <div class="search-task">
+    <div class="search-task-hdr">
+      <div class="search-num">🌐</div>
+      <h4>Internet Research Task — Investigate a Real Fact-Check</h4>
+    </div>
+    <p style="font-size:14px;color:#44403c;line-height:1.6;margin-bottom:14px;">Your task is to visit a real fact-checking site and find one example where a viral story was investigated and found to be false or misleading.</p>
+    <div class="search-steps">
+      <div class="search-step"><div class="ss-num">1</div><span>Visit <strong>fullfact.org</strong> or <strong>snopes.com</strong> or search <strong>"fact check [topic] site:fullfact.org"</strong></span></div>
+      <div class="search-step"><div class="ss-num">2</div><span>Find a case where a viral claim was fact-checked and found to be false or misleading</span></div>
+      <div class="search-step"><div class="ss-num">3</div><span>Fill in the report below — in your own words, not copied!</span></div>
+    </div>
+    <div class="search-field">
+      <label>What was the claim that went viral?</label>
+      <textarea rows="2" placeholder="The claim was that..."></textarea>
+    </div>
+    <div class="search-field">
+      <label>What did the fact-checkers find?</label>
+      <textarea rows="2" placeholder="The fact-checkers found that..."></textarea>
+    </div>
+    <div class="search-field">
+      <label>Where did the false claim originate? (if stated)</label>
+      <input type="text" placeholder="The claim originated from...">
+    </div>
+    <div class="search-field">
+      <label>URL of the fact-check article</label>
+      <input type="text" placeholder="https://fullfact.org/...">
+    </div>
+    <div class="callout go" style="margin-top:12px;"><div class="callout-icon">✅</div><div class="callout-body">You can bookmark <strong>fullfact.org</strong> and <strong>snopes.com</strong> now. Next time you're not sure about a story, check them first!</div></div>
+  </div>
+
+  <!-- SORT: STEPS TO FIGHT FAKE NEWS -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>🔀 Activity 7 — Sort: Best Responses to Fake News</h3><div class="act-tag">Drag &amp; Drop</div></div>
+    <p>Put these responses to fake news in order from <strong>least effective (1)</strong> to <strong>most effective (5)</strong>. Drag them into your preferred order, then compare with a partner!</p>
+    <div class="sort-list" id="fnews-sort"></div>
+    <div class="btn-row">
+      <button class="btn btn-dark btn-sm" onclick="checkFnSort()">✓ Compare with suggested order</button>
+      <button class="btn btn-outline btn-sm" onclick="initFnSort()">↺ Shuffle</button>
+    </div>
+    <div id="fnews-sort-fb" style="font-size:13px;font-weight:600;margin-top:10px;line-height:1.6;color:#44403c;min-height:18px;"></div>
+  </div>
+
+
+  <!-- ── SHOULD I SHARE? FLOWCHART: L5 ── -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>🤔 Activity — Should I Share?</h3><div class="act-tag">Decision Flowchart</div></div>
+    <p>Work through this decision flowchart for the scenario below. Answer each question honestly — the flowchart will tell you what to do!</p>
+    <div class="callout fact" style="margin-bottom:14px;"><div class="callout-icon">📱</div><div class="callout-body"><strong>Scenario:</strong> Your uncle has just forwarded you a WhatsApp message: <em>"URGENT — scientists confirm new virus spreading in UK, hospitals overwhelmed, government hiding it. Share to warn everyone!"</em> It has a blurry photo of a hospital car park.</div></div>
+    <div id="flow-container"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l4',getTab('l4'))">← Back</button>
+    <button class="btn btn-green" onclick="goTo('l6',getTab('l6'))">Next: Lesson 6 — Create Your Newsletter →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  LESSON 6: YOUR NEWSLETTER
+════════════════════════════════ -->
+<div class="panel" id="panel-l6">
+
+  <div class="lesson-banner" style="background:linear-gradient(130deg,var(--l6),var(--l6b));" data-bg="📣">
+    <div class="lb-icon">📣</div>
+    <div class="lb-text">
+      <div class="lb-label">Lesson 6 of 6</div>
+      <h2>Create Your Fake News Awareness Newsletter</h2>
+      <p>Put everything you've learned together into a real newsletter that warns others about fake news and how to fight it.</p>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-num">1</div>Plan and write a genuine awareness newsletter for a real audience</div>
+    <div class="obj-row"><div class="obj-num">2</div>Apply persuasive writing techniques to make people care</div>
+    <div class="obj-row"><div class="obj-num">3</div>Include evidence, examples and actionable advice</div>
+    <div class="obj-row"><div class="obj-num">4</div>Peer-review a classmate's newsletter using a rubric</div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Your Audience &amp; Purpose</h3>
+    <p>Your newsletter should be aimed at someone who knows very little about fake news — perhaps a parent, a younger student, or a community member. Your job is to make them care about the problem and give them practical tools to protect themselves.</p>
+    <div class="callout tip"><div class="callout-icon">💡</div><div class="callout-body"><strong>Good newsletters do three things:</strong><br>
+    1. <strong>Inform</strong> — explain the problem clearly with real examples<br>
+    2. <strong>Persuade</strong> — make the reader feel this matters to them personally<br>
+    3. <strong>Empower</strong> — give them specific steps they can take right now</div></div>
+  </div>
+
+  <!-- NEWSLETTER BUILDER -->
+  <div class="newsletter-preview">
+    <div class="nl-header">
+      <input class="nl-title-input" id="nl-title" placeholder="YOUR NEWSLETTER NAME" maxlength="40">
+      <input class="nl-subtitle-input" id="nl-sub" placeholder="Your tagline — e.g. 'The truth about what you read online'" maxlength="80">
+      <div style="font-size:10px;opacity:0.4;margin-top:8px;letter-spacing:1px;">ISSUE 1 · FAKE NEWS SPECIAL</div>
+    </div>
+    <div class="nl-body">
+
+      <div class="nl-section">
+        <div class="nl-section-title">OPENING — WHY THIS MATTERS</div>
+        <span class="nl-tip">Start with a shocking fact or a short story to hook your reader. Make them feel this affects them personally.</span>
+        <textarea class="nl-textarea" id="nl-open" rows="4" placeholder="e.g. 'Did you know that the average person sees over 70 news stories per day on social media — and researchers estimate that up to a third of them contain misleading information? This newsletter is here to help you tell the difference.'"></textarea>
+      </div>
+
+      <div class="nl-section">
+        <div class="nl-section-title">SECTION 1 — WHAT IS FAKE NEWS?</div>
+        <span class="nl-tip">Explain misinformation vs disinformation in simple words your audience will understand. Use one real example.</span>
+        <textarea class="nl-textarea" id="nl-s1" rows="5" placeholder="Explain the difference between misinformation and disinformation, and give one real example of fake news causing harm..."></textarea>
+      </div>
+
+      <div class="nl-section">
+        <div class="nl-section-title">SECTION 2 — AI &amp; DEEPFAKES</div>
+        <span class="nl-tip">Explain what deepfakes are and why AI is making fake news much more convincing. Give a real example.</span>
+        <textarea class="nl-textarea" id="nl-s2" rows="5" placeholder="Explain what deepfakes are and how AI is being used to create fake images and videos..."></textarea>
+      </div>
+
+      <div class="nl-section">
+        <div class="nl-section-title">SECTION 3 — HOW WE'RE MANIPULATED</div>
+        <span class="nl-tip">Explain filter bubbles and how fake news is used to influence elections or opinions. Keep it simple but alarming!</span>
+        <textarea class="nl-textarea" id="nl-s3" rows="5" placeholder="Explain echo chambers, filter bubbles, and give one example of fake news affecting an election or public opinion..."></textarea>
+      </div>
+
+      <div class="nl-section">
+        <div class="nl-section-title">SECTION 4 — YOUR TOP TIPS: WHAT TO DO</div>
+        <span class="nl-tip">Give your reader 5 practical, specific tips they can start using TODAY. Number them. Make them easy to follow.</span>
+        <textarea class="nl-textarea" id="nl-s4" rows="6" placeholder="1. Before sharing anything surprising, pause and ask yourself: is this designed to make me angry or scared?&#10;2. Check the URL — is it a real news site or a lookalike?&#10;3. Search the same story on two other trusted sites...&#10;4.&#10;5."></textarea>
+      </div>
+
+      <div class="nl-section">
+        <div class="nl-section-title">CLOSING — CALL TO ACTION</div>
+        <span class="nl-tip">End with a powerful call to action. What do you want your reader to DO after reading this? Share it? Use a fact-checker? Tell a friend?</span>
+        <textarea class="nl-textarea" id="nl-close" rows="3" placeholder="e.g. 'The next time you see a surprising story, take 60 seconds to check it before you share it. That 60 seconds could prevent the spread of dangerous misinformation. Bookmark fullfact.org today.'"></textarea>
+      </div>
+
+    </div>
+    <div class="nl-footer">Created by a Y9 student · Fake News Awareness Unit · <span id="nl-today"></span></div>
+  </div>
+
+  <!-- PEER REVIEW RUBRIC -->
+  <div class="card">
+    <h3>👥 Peer Review Rubric</h3>
+    <p>Swap with a partner and use this rubric to give feedback on their newsletter. Tick each criterion you can see evidence of in their work.</p>
+    <div class="checklist" id="peer-review-cl">
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>The title is clear and attention-grabbing</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>The opening gives a fact or example that hooks the reader</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Misinformation and disinformation are explained clearly</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>At least one real example of fake news is included</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Deepfakes and AI are explained</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Filter bubbles or manipulation are explained</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>At least 5 practical tips are given</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>The language is appropriate for the audience (not too technical)</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>There is a clear call to action at the end</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>No spelling mistakes or grammatical errors</div>
+    </div>
+    <div id="peer-score" style="font-size:13px;font-weight:700;margin-top:12px;color:var(--green);min-height:16px;"></div>
+    <div class="search-field" style="margin-top:14px;">
+      <label>One thing that works really well</label>
+      <input type="text" placeholder="e.g. The opening statistic immediately makes you want to read more...">
+    </div>
+    <div class="search-field" style="margin-top:10px;">
+      <label>One thing that could be improved</label>
+      <input type="text" placeholder="e.g. The tips could be more specific — 'check two sources' is better than 'check sources'...">
+    </div>
+  </div>
+
+  <!-- FINAL REFLECTION -->
+  <div class="activity">
+    <div class="activity-hdr"><h3>💭 Final Reflection</h3><div class="act-tag">Written</div></div>
+    <p>Answer these questions in your own words. Be honest — this is about your own learning, not a right or wrong answer.</p>
+    <div class="search-field">
+      <label>What is the single most important thing you have learned in this unit?</label>
+      <textarea rows="2" placeholder="The most important thing I learned was..."></textarea>
+    </div>
+    <div class="search-field" style="margin-top:10px;">
+      <label>Has this unit changed how you will behave online? If so, how?</label>
+      <textarea rows="2" placeholder="After this unit, I will..."></textarea>
+    </div>
+    <div class="search-field" style="margin-top:10px;">
+      <label>What do you think governments, schools and tech companies should do more of?</label>
+      <textarea rows="2" placeholder="I think... should..."></textarea>
+    </div>
+  </div>
+
+  <div class="end-card pink-end">
+    <div class="end-emoji">🏆</div>
+    <h3>Unit Complete — Well Done!</h3>
+    <p>You now know how to spot fake news, understand how AI is used to create it, recognise manipulation, and fight back. You've also created a real newsletter to help others. Use these skills every single day online.</p>
+    <div class="btn-row" style="justify-content:center;">
+      <button class="btn btn-outline" onclick="goTo('l1',getTab('l1'))">← Back to Start</button>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<script>
+// ── NAV ──
+const tabPanels = ['l1','l2','l3','l4','l5','l6'];
+const visited = new Set();
+
+function goTo(id, btn) {
+  tabPanels.forEach(p => document.getElementById('panel-'+p).classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  if (btn) { btn.classList.add('active'); btn.classList.add('visited'); }
+  visited.add(id);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function getTab(id) { return document.querySelector(`[data-panel="${id}"]`); }
+
+// ── HEADLINES GAME ──
+const HEADLINES = [
+  { text:"Scientists discover microplastics in human blood for the first time", source:"BBC News, 2022", real:true,  why:"Real — BBC reported this in March 2022, based on peer-reviewed research published in the journal Environment International." },
+  { text:"URGENT: 5G towers proven to spread coronavirus — government silent!", source:"freedomtruth-news.net", real:false, why:"Fake — There is no scientific evidence linking 5G and COVID-19. This was a widely-debunked conspiracy theory. The suspicious URL is a red flag." },
+  { text:"Pope Francis endorses Donald Trump for President", source:"WTOE 5 News", real:false, why:"Fake — This was one of the most widely shared fake stories of 2016. WTOE 5 is a fictional news site. The Vatican denied it immediately." },
+  { text:"WHO declares global health emergency over new mpox outbreak", source:"Reuters, 2024", real:true,  why:"Real — The WHO declared a public health emergency of international concern over mpox in August 2024, widely reported by trusted outlets." },
+  { text:"Drinking bleach cures cancer, doctors are hiding this", source:"NaturalCuresHidden.com", real:false, why:"Fake — Dangerously false. Drinking bleach is potentially fatal. This type of misinformation can cause serious harm to vulnerable people." },
+  { text:"UK parliament passes Online Safety Act", source:"The Guardian, 2023", real:true, why:"Real — The Online Safety Act was passed in October 2023, placing new duties on social media platforms to protect users from harmful content." },
+];
+
+let hcAnswers = {};
+function buildHeadlines() {
+  const list = document.getElementById('hc-list');
+  list.innerHTML = '';
+  hcAnswers = {};
+  HEADLINES.forEach((h,i) => {
+    const div = document.createElement('div');
+    div.className = 'headline-card';
+    div.id = 'hc-'+i;
+    div.innerHTML = `
+      <div class="hc-text">${h.text}</div>
+      <div class="hc-source">📰 ${h.source}</div>
+      <div class="hc-btns">
+        <button class="hc-btn real-btn" onclick="hcAnswer(${i},true,event)">✅ Real News</button>
+        <button class="hc-btn fake-btn" onclick="hcAnswer(${i},false,event)">❌ Fake News</button>
+      </div>
+      <div class="hc-reveal" id="hcr-${i}"></div>`;
+    list.appendChild(div);
+  });
+  document.getElementById('hc-score').textContent = '';
+}
+
+function hcAnswer(i, guessReal, e) {
+  e.stopPropagation();
+  if (hcAnswers[i] !== undefined) return;
+  hcAnswers[i] = guessReal;
+  const h = HEADLINES[i];
+  const card = document.getElementById('hc-'+i);
+  const rev  = document.getElementById('hcr-'+i);
+  const correct = (guessReal === h.real);
+  card.classList.add(h.real ? 'answered-real' : 'answered-fake');
+  card.querySelectorAll('.hc-btn').forEach(b => { b.disabled=true; b.style.opacity='0.5'; });
+  rev.className = 'hc-reveal ' + (correct ? 'correct' : 'wrong');
+  rev.textContent = (correct ? '✓ Correct! ' : '✗ Wrong! ') + h.why;
+  const done = Object.keys(hcAnswers).length;
+  if (done === HEADLINES.length) {
+    const score = HEADLINES.filter((_,j) => hcAnswers[j] === HEADLINES[j].real).length;
+    document.getElementById('hc-score').textContent = `🎯 You got ${score} out of ${HEADLINES.length}!`;
+  }
+}
+
+function resetHeadlines() { buildHeadlines(); }
+
+// ── SOURCE RATING ──
+const SOURCES = [
+  { name:"BBC News Health", url:"bbc.co.uk/news/health", snippet:"A major new study of 10,000 participants published in The Lancet found no significant cognitive benefit from daily chocolate consumption.", rating:"trusted", why:"BBC is a publicly funded, editorially independent broadcaster with strict journalistic standards. The Lancet is a top peer-reviewed medical journal." },
+  { name:"HealthBuzzFeed.net", url:"healthbuzzfeed.net/chocolate-makes-you-smarter", snippet:"AMAZING DISCOVERY: Eating chocolate DAILY boosts your IQ by 20 points! One trick doctors don't want you to know!", rating:"unreliable", why:"Suspicious domain, clickbait headline with ALL CAPS and exclamation marks, vague claim about 'doctors' — classic fake health news red flags." },
+  { name:"NHS UK", url:"nhs.uk/live-well/eat-well/food-types/chocolate", snippet:"While some studies suggest flavonoids in dark chocolate may support cardiovascular health, evidence for cognitive benefits is limited and inconclusive.", rating:"trusted", why:"The NHS is the UK's national health service — a trusted, evidence-based source for health information." },
+  { name:"ChocolateTruthDaily", url:"chocolatetruth.daily.co", snippet:"SHOCKING: Big Pharma is suppressing the truth about chocolate and your brain. Share before they delete this!", rating:"unreliable", why:"Unknown domain, conspiracy language ('Big Pharma suppressing'), urgency pressure ('Share before they delete this') — major red flags." },
+];
+
+function buildSources() {
+  const grid = document.getElementById('source-grid');
+  grid.innerHTML = '';
+  SOURCES.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'source-card';
+    div.innerHTML = `<div class="sc-name">${s.name}</div><div class="sc-url">🔗 ${s.url}</div><div class="sc-snippet">"${s.snippet}"</div>`;
+    div.addEventListener('click', () => {
+      if (div.classList.contains('sc-locked')) return;
+      div.classList.add('sc-'+s.rating, 'sc-locked');
+      const icon = s.rating==='trusted' ? '✅' : s.rating==='questionable' ? '⚠️' : '❌';
+      div.innerHTML += `<div style="font-size:12px;font-weight:700;margin-top:8px;">${icon} ${s.rating.toUpperCase()}: ${s.why}</div>`;
+      const done = document.querySelectorAll('.sc-locked').length;
+      if (done === SOURCES.length) document.getElementById('source-feedback').textContent = '🎯 All sources rated! Notice how the trusted sources give balanced, evidence-based information while the unreliable ones use emotional language and vague claims.';
+    });
+    grid.appendChild(div);
+  });
+}
+
+// ── IMAGE CLUES ──
+const IMG_CLUES = [
+  { icon:"👁️", label:"Unnatural eyes", detail:"AI-generated faces often have eyes that are slightly asymmetrical, have odd reflections, or stare in slightly different directions. Always check the eyes first.", fake:true },
+  { icon:"✋", label:"Wrong number of fingers", detail:"AI struggles with hands — fingers are often the wrong number, merged together, or bent at impossible angles. Count the fingers carefully.", fake:true },
+  { icon:"📝", label:"Blurry or nonsense text", detail:"AI images often contain text that looks like letters but doesn't actually spell words, or backgrounds with blurred signage that makes no sense when you look closely.", fake:true },
+  { icon:"💡", label:"Inconsistent lighting", detail:"Real photographs have light coming from one consistent source. AI images sometimes show faces lit from different directions, or shadows that don't match.", fake:true },
+  { icon:"🎭", label:"Waxy or smooth skin", detail:"AI-generated skin often looks too perfect — no pores, no minor blemishes, no natural texture. Real people's skin has imperfections.", fake:true },
+  { icon:"🌀", label:"Distorted background", detail:"Backgrounds in AI images often have strange looping patterns, furniture that melts into walls, or architectural features that don't make structural sense.", fake:true },
+  { icon:"👓", label:"Inconsistent glasses", detail:"If a person in an image is wearing glasses, AI often makes the frames different on each side, or the lenses distort the face behind them unnaturally.", fake:true },
+  { icon:"🔍", label:"Reverse image search", detail:"This isn't a visual clue — it's a tool. Drag the image into Google Images or TinEye to see if it appears elsewhere online, which can reveal if it's been taken out of context.", fake:false },
+];
+
+let icAnswered = new Set();
+function buildImgClues() {
+  const grid = document.getElementById('img-clue-grid');
+  grid.innerHTML = '';
+  icAnswered.clear();
+  IMG_CLUES.forEach((c,i) => {
+    const div = document.createElement('div');
+    div.className = 'img-clue';
+    div.id = 'ic-'+i;
+    div.innerHTML = `<div class="ic-img">${c.icon}</div><div class="ic-label">${c.label}</div><div class="ic-detail">${c.detail}</div><div class="ic-verdict">${c.fake ? '🚨 AI red flag to watch for' : '🔧 Useful detection tool'}</div>`;
+    div.addEventListener('click', () => {
+      if (div.classList.contains('ic-done')) return;
+      div.classList.add(c.fake ? 'ic-fake' : 'ic-real', 'ic-done');
+      icAnswered.add(i);
+      if (icAnswered.size === IMG_CLUES.length) document.getElementById('img-clue-score').textContent = '🎯 You\'ve reviewed all 8 clues — use these every time you see a suspicious image!';
+    });
+    grid.appendChild(div);
+  });
+}
+
+// ── MATCHING ──
+const matchState = {};
+function matchClick(el, game) {
+  if (el.classList.contains('mi-matched')) return;
+  if (!matchState[game]) matchState[game] = { sel: null, done: new Set() };
+  const st = matchState[game];
+  if (!st.sel) {
+    document.querySelectorAll(`#${game}-match .match-item`).forEach(i => i.classList.remove('mi-selected'));
+    el.classList.add('mi-selected');
+    st.sel = el;
+  } else {
+    if (el === st.sel) { el.classList.remove('mi-selected'); st.sel = null; return; }
+    if (el.dataset.group === st.sel.dataset.group) {
+      document.querySelectorAll(`#${game}-match .match-item`).forEach(i => i.classList.remove('mi-selected'));
+      el.classList.add('mi-selected'); st.sel = el; return;
+    }
+    if (el.dataset.id === st.sel.dataset.id) {
+      el.classList.add('mi-matched'); st.sel.classList.add('mi-matched');
+      st.sel.classList.remove('mi-selected');
+      st.done.add(el.dataset.id); st.sel = null;
+      const total = document.querySelectorAll(`#${game}-match [data-group="L"]`).length;
+      const done = st.done.size;
+      document.getElementById(game+'-match-status').textContent = done===total ? '🎉 Perfect! All matched!' : `✓ ${done}/${total} matched`;
+      document.getElementById(game+'-match-status').style.color = done===total ? 'var(--green)' : 'var(--blue)';
+    } else {
+      el.classList.add('mi-wrong'); st.sel.classList.add('mi-wrong');
+      setTimeout(() => { el.classList.remove('mi-wrong','mi-selected'); st.sel.classList.remove('mi-wrong','mi-selected'); st.sel=null; }, 700);
+      document.getElementById(game+'-match-status').textContent = '✗ Not quite — try again!';
+      document.getElementById(game+'-match-status').style.color = 'var(--red)';
+    }
+  }
+}
+function resetMatch(game) {
+  document.querySelectorAll(`#${game}-match .match-item`).forEach(el => el.classList.remove('mi-matched','mi-selected','mi-wrong'));
+  if (matchState[game]) { matchState[game].sel = null; matchState[game].done = new Set(); }
+  document.getElementById(game+'-match-status').textContent = '';
+}
+
+// ── CHECKLIST TOGGLE ──
+function toggleCL(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.cl-box').textContent = el.classList.contains('checked') ? '✓' : '';
+  // update score for habits checklist
+  const wrap = el.closest('.checklist');
+  if (wrap && wrap.id === 'habits-cl') {
+    const checked = wrap.querySelectorAll('.checked').length;
+    const total   = wrap.querySelectorAll('.cl-item').length;
+    const el2 = document.getElementById('habits-score');
+    if (el2) el2.textContent = checked===total ? `🌟 ${checked}/${total} — brilliant! You\'re already a fake news fighter.` : checked>=7 ? `✅ ${checked}/${total} — great habits! Work on the rest.` : `📋 ${checked}/${total} — keep building these habits!`;
+  }
+  if (wrap && wrap.id === 'peer-review-cl') {
+    const checked = wrap.querySelectorAll('.checked').length;
+    const total   = wrap.querySelectorAll('.cl-item').length;
+    const el2 = document.getElementById('peer-score');
+    if (el2) el2.textContent = `${checked}/${total} criteria met`;
+  }
+}
+
+// ── QUIZ ──
+function qAnswer(el, correct) {
+  const block = el.closest('.quiz-q');
+  if (block.querySelector('.qcorrect,.qwrong')) return;
+  const fb = block.querySelector('.quiz-fb');
+  if (correct) {
+    el.classList.add('qcorrect');
+    fb.textContent = '✓ Correct!'; fb.className = 'quiz-fb qgood';
+  } else {
+    el.classList.add('qwrong');
+    fb.textContent = '✗ Not quite — re-read the information above and try again.'; fb.className = 'quiz-fb qbad';
+    block.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('qlocked'));
+    setTimeout(() => { el.classList.remove('qwrong'); block.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('qlocked')); fb.textContent=''; }, 1400);
+  }
+}
+
+// ── SORT: FIGHTING FAKE NEWS ──
+const FNSORT_ITEMS = [
+  { text:"Scroll past it and forget it", correct:1 },
+  { text:"Report it to the platform", correct:2 },
+  { text:"Tell a friend it's fake without checking yourself", correct:3 },
+  { text:"Fact-check it using a trusted site, then share the correction", correct:4 },
+  { text:"Contact the original poster, explain why it's false, and link to the evidence", correct:5 },
+];
+let fnDrag = null;
+
+function initFnSort() {
+  const list = document.getElementById('fnews-sort');
+  list.innerHTML = '';
+  document.getElementById('fnews-sort-fb').textContent = '';
+  const shuffled = [...FNSORT_ITEMS].sort(() => Math.random()-0.5);
+  shuffled.forEach((item,i) => {
+    const div = document.createElement('div');
+    div.className = 'sort-item';
+    div.draggable = true;
+    div.dataset.correct = item.correct;
+    div.innerHTML = `<span class="si-handle">⠿</span><span class="si-pos">${i+1}</span>${item.text}`;
+    div.addEventListener('dragstart', () => { fnDrag=div; div.classList.add('si-dragging'); });
+    div.addEventListener('dragend', () => { div.classList.remove('si-dragging'); updateSortPositions(); });
+    div.addEventListener('dragover', e => { e.preventDefault(); div.classList.add('si-over'); });
+    div.addEventListener('dragleave', () => div.classList.remove('si-over'));
+    div.addEventListener('drop', e => { e.preventDefault(); div.classList.remove('si-over'); if(fnDrag&&fnDrag!==div) list.insertBefore(fnDrag,div); updateSortPositions(); });
+    list.appendChild(div);
+  });
+}
+
+function updateSortPositions() {
+  document.querySelectorAll('#fnews-sort .sort-item').forEach((el,i) => { el.querySelector('.si-pos').textContent = i+1; });
+}
+
+function checkFnSort() {
+  const items = [...document.querySelectorAll('#fnews-sort .sort-item')];
+  const ideal = [1,2,3,4,5];
+  const current = items.map(el => parseInt(el.dataset.correct));
+  const fb = document.getElementById('fnews-sort-fb');
+  const match = current.every((v,i) => v===ideal[i]);
+  fb.textContent = match
+    ? '🎉 Perfect order! Contacting the original poster with evidence is the most powerful but hardest response.'
+    : `💬 Suggested order: 1) Scroll past, 2) Report it, 3) Tell a friend (without checking), 4) Fact-check and share correction, 5) Contact original poster with evidence. The higher up the list, the more impact — but also more effort!`;
+}
+
+// ── NEWSLETTER DATE ──
+function setNLDate() {
+  const el = document.getElementById('nl-today');
+  if (el) el.textContent = new Date().toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'});
+}
+
+
+// ════════════════════════════════════
+// CLAIM INVESTIGATOR
+// ════════════════════════════════════
+const CLAIMS = [
+  {
+    platform: "Facebook", shares: "142,000 shares",
+    text: "BREAKING: Scientists confirm that wearing masks actually increases your risk of COVID-19 by 300% due to CO₂ recycling.",
+    image: "Photo of a hospital with overlaid red text",
+    verdict: "false",
+    explanation: "This is false. No peer-reviewed study supports this claim. Extensive research — including from the WHO, CDC and NHS — confirms masks reduce transmission. The 'CO₂ recycling' claim misrepresents how masks work. The 300% figure has no sourcing.",
+    sources: "WHO, CDC, Cochrane Review (2023), NHS"
+  },
+  {
+    platform: "Twitter / X", shares: "89,000 retweets",
+    text: "The EU is planning to ban petrol cars by 2035 — millions of jobs at risk.",
+    image: null,
+    verdict: "misleading",
+    explanation: "Partially true but misleading. The EU did vote to end new petrol/diesel car sales by 2035. However, the framing 'millions of jobs at risk' is contested — many economists argue the transition will also create millions of new jobs in EV and battery manufacturing.",
+    sources: "European Parliament (2023), BBC News, Full Fact"
+  },
+  {
+    platform: "WhatsApp", shares: "Forwarded 10,000+ times",
+    text: "URGENT: A new law means police can search your phone without a warrant from January. Share before they delete this!",
+    image: null,
+    verdict: "false",
+    explanation: "False. No such law exists in the UK. The urgency language ('share before they delete this') and lack of any source are major red flags. This type of legal misinformation spreads panic and distrust. Always check GOV.UK for actual legislation.",
+    sources: "Full Fact, GOV.UK"
+  },
+  {
+    platform: "Instagram", shares: "220,000 likes",
+    text: "A photograph taken from space shows the Great Wall of China — the only man-made structure visible from the moon.",
+    image: "Satellite image with arrow pointing to a thin line",
+    verdict: "false",
+    explanation: "False. The Great Wall of China is NOT visible from the moon — it's too narrow (about 5-8 metres wide). Chinese astronaut Yang Liwei confirmed he could not see it. No human-made structures are visible from the moon with the naked eye.",
+    sources: "NASA, National Geographic, Chinese National Space Administration"
+  },
+  {
+    platform: "TikTok", shares: "1.2 million views",
+    text: "A teenager in Florida developed a rare heart condition after receiving a COVID-19 vaccine.",
+    image: "Blurred screenshot of a hospital record",
+    verdict: "misleading",
+    explanation: "Misleading. While rare cases of myocarditis (heart inflammation) have been documented — particularly in young males after the mRNA vaccine — the risk is very low and temporary. The risk of heart complications from COVID-19 itself is significantly higher. Presenting one case without context is classic cherry-picking.",
+    sources: "CDC VAERS data, British Heart Foundation, The Lancet"
+  },
+];
+
+let ciCurrent = 0;
+let ciAnswers = {};
+let ciScore = 0;
+
+function buildClaimInvestigator() {
+  ciCurrent = 0; ciAnswers = {}; ciScore = 0;
+  renderClaim();
+}
+
+function renderClaim() {
+  const container = document.getElementById('ci-container');
+  if (!container) return;
+  if (ciCurrent >= CLAIMS.length) {
+    const pct = Math.round((ciScore / CLAIMS.length) * 100);
+    container.innerHTML = `
+      <div class="claim-score-banner show">
+        <div class="csb-num">${ciScore}/${CLAIMS.length}</div>
+        <p>${pct >= 80 ? '🌟 Excellent work — you have a strong instinct for fake news!' : pct >= 60 ? '👍 Good effort — keep practising your fact-checking!' : '📚 Keep at it — the more you practise, the sharper your instincts get!'}</p>
+        <button class="btn btn-amber btn-sm" style="margin-top:12px;" onclick="buildClaimInvestigator()">↺ Try again</button>
+      </div>`;
+    return;
+  }
+  const cl = CLAIMS[ciCurrent];
+  container.innerHTML = `
+    <div class="claim-box">
+      <div class="claim-source-bar">
+        <div class="claim-platform">📱 ${cl.platform}</div>
+        <div class="claim-shares">🔁 ${cl.shares}</div>
+      </div>
+      <div class="claim-text">"${cl.text}"</div>
+      ${cl.image ? `<div class="claim-image-hint">🖼️ Attached image: ${cl.image}</div>` : ''}
+      <div class="claim-verdict-btns">
+        <button class="verdict-btn v-true"    onclick="ciVote('true')">✅ True</button>
+        <button class="verdict-btn v-false"   onclick="ciVote('false')">❌ False</button>
+        <button class="verdict-btn v-mislead" onclick="ciVote('misleading')">⚠️ Misleading</button>
+        <button class="verdict-btn v-unsure"  onclick="ciVote('unsure')">🤔 Not sure</button>
+      </div>
+      <div class="claim-steps" id="ci-steps">
+        <div class="claim-step-row"><div class="cs-num">1</div><div style="flex:1;"><div style="font-size:12px;opacity:0.7;margin-bottom:5px;">How would you check this? Name a source you'd use:</div><textarea rows="2" placeholder="e.g. I would search on BBC News or FullFact.org for..."></textarea></div></div>
+        <div class="claim-step-row"><div class="cs-num">2</div><div style="flex:1;"><div style="font-size:12px;opacity:0.7;margin-bottom:5px;">What red flag, if any, do you notice in how this claim is written?</div><textarea rows="2" placeholder="e.g. There is no source named, and the language is very urgent and emotional..."></textarea></div></div>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button class="verdict-btn v-true" style="padding:8px 16px;font-size:12px;" onclick="ciReveal()">🔍 Reveal the answer</button>
+        </div>
+      </div>
+      <div class="claim-reveal" id="ci-reveal"></div>
+      <div class="claim-nav">
+        <div class="claim-progress">Claim ${ciCurrent+1} of ${CLAIMS.length}</div>
+        <div class="claim-dots">${CLAIMS.map((_,i)=>`<div class="claim-dot ${i<ciCurrent?'cd-done':i===ciCurrent?'cd-active':''}"></div>`).join('')}</div>
+      </div>
+    </div>`;
+}
+
+function ciVote(verdict) {
+  if (ciAnswers[ciCurrent] !== undefined) return;
+  ciAnswers[ciCurrent] = verdict;
+  document.querySelectorAll('.verdict-btn').forEach(b => b.classList.remove('selected'));
+  const map = {'true':'v-true','false':'v-false','misleading':'v-mislead','unsure':'v-unsure'};
+  document.querySelector('.verdict-btn.'+map[verdict]).classList.add('selected');
+  document.getElementById('ci-steps').classList.add('show');
+}
+
+function ciReveal() {
+  const cl = CLAIMS[ciCurrent];
+  const chosen = ciAnswers[ciCurrent];
+  const correct = chosen === cl.verdict;
+  if (correct) ciScore++;
+  const revEl = document.getElementById('ci-reveal');
+  const labelMap = {true:'✅ TRUE', false:'❌ FALSE', misleading:'⚠️ MISLEADING'};
+  revEl.className = 'claim-reveal show cr-'+cl.verdict;
+  revEl.innerHTML = `
+    <div class="cr-verdict">${labelMap[cl.verdict]}</div>
+    <div class="cr-explanation">${correct ? '✓ Your verdict was correct! ' : '✗ Your verdict was incorrect — '}${cl.explanation}</div>
+    <div class="cr-sources">📚 Sources: ${cl.sources}</div>
+    <button class="verdict-btn v-true" style="padding:8px 16px;font-size:12px;margin-top:10px;" onclick="ciNext()">Next claim →</button>`;
+}
+
+function ciNext() {
+  ciCurrent++;
+  renderClaim();
+}
+
+// ════════════════════════════════════
+// URL DETECTIVE
+// ════════════════════════════════════
+const URL_ITEMS = [
+  {
+    display: 'https://www.<span class="ul-green">bbc.co.uk</span>/news/health-12345678',
+    question: "Is this a trustworthy source?",
+    opts: ['Trusted','Suspicious','Fake'],
+    correct: 'Trusted',
+    reveal: '✅ Trustworthy — bbc.co.uk is the official BBC domain. The /news/health path is consistent with BBC journalism.',
+    good: true
+  },
+  {
+    display: 'https://www.<span class="ul-red">BBCnews.com.co</span>/breaking/secret-cure',
+    question: "Does this look like the real BBC News website?",
+    opts: ['Trusted','Suspicious','Fake'],
+    correct: 'Fake',
+    reveal: '❌ Fake — The real BBC is bbc.co.uk. "BBCnews.com.co" is a lookalike domain designed to fool you. The ".co" at the end is a common fake news trick.',
+    good: false
+  },
+  {
+    display: 'https://www.<span class="ul-green">nhs.uk</span>/conditions/coronavirus',
+    question: "Is this the real NHS website?",
+    opts: ['Trusted','Suspicious','Fake'],
+    correct: 'Trusted',
+    reveal: '✅ Trustworthy — nhs.uk is the official NHS domain. Government and public health sites ending in .gov.uk or nhs.uk are reliable.',
+    good: true
+  },
+  {
+    display: 'http://<span class="ul-red">naturalhealthtruth.net</span>/doctors-hiding-cure',
+    question: "What do you notice about this URL?",
+    opts: ['Trusted','Suspicious','Fake'],
+    correct: 'Fake',
+    reveal: '❌ Fake — Vague domain name, "http" (not https — no padlock), path says "doctors-hiding-cure" — conspiracy language. Classic fake health news.',
+    good: false
+  },
+  {
+    display: 'https://<span class="ul-red">theguardian.health-news.co</span>/exclusive',
+    question: "Is this the Guardian newspaper's website?",
+    opts: ['Trusted','Suspicious','Fake'],
+    correct: 'Fake',
+    reveal: '❌ Fake — The real Guardian is theguardian.com. This adds "theguardian" as a subdomain of "health-news.co" — a deceptive trick. Always check the main domain.',
+    good: false
+  },
+  {
+    display: 'https://www.<span class="ul-green">reuters.com</span>/world/uk/story-2024',
+    question: "Is this a reliable news source?",
+    opts: ['Trusted','Suspicious','Fake'],
+    correct: 'Trusted',
+    reveal: '✅ Trustworthy — Reuters is one of the world's most trusted international news agencies. reuters.com is their official domain.',
+    good: true
+  },
+];
+
+let urlAnswers = {};
+function buildURLDetective() {
+  urlAnswers = {};
+  const list = document.getElementById('url-detective-list');
+  if (!list) return;
+  list.innerHTML = '';
+  URL_ITEMS.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'url-line'; div.id = 'ul-'+i;
+    div.innerHTML = `
+      <div class="ul-bar">${item.display}</div>
+      <div class="ul-question">${item.question}</div>
+      <div class="ul-opts">
+        ${item.opts.map(o => `<div class="ul-opt uo-${o.toLowerCase()}" onclick="urlAnswer(${i},'${o}')">${o}</div>`).join('')}
+      </div>
+      <div class="ul-reveal ${item.good?'ur-good':'ur-bad'}">${item.reveal}</div>`;
+    list.appendChild(div);
+  });
+  document.getElementById('url-det-score').textContent = '';
+}
+
+function urlAnswer(i, choice) {
+  if (urlAnswers[i]) return;
+  urlAnswers[i] = choice;
+  const item = URL_ITEMS[i];
+  const div  = document.getElementById('ul-'+i);
+  div.classList.add('ul-locked');
+  div.querySelectorAll('.ul-opt').forEach(o => {
+    if (o.textContent.trim() === choice) o.classList.add('selected');
+    if (o.textContent.trim() === item.correct) o.style.borderColor = 'var(--green)';
+  });
+  const done = Object.keys(urlAnswers).length;
+  if (done === URL_ITEMS.length) {
+    const score = URL_ITEMS.filter((_,j) => urlAnswers[j] === URL_ITEMS[j].correct).length;
+    document.getElementById('url-det-score').textContent = `🎯 ${score}/${URL_ITEMS.length} correct — ${score===URL_ITEMS.length?'Perfect URL detective skills!':'Review the red ones — always check the main domain carefully.'}`;
+  }
+}
+
+// ════════════════════════════════════
+// DEEPFAKE SCENARIOS
+// ════════════════════════════════════
+const DF_SCENARIOS = [
+  {
+    banner: "🎬 Scenario 1 — The Viral Video", bannerBg: "#4c1d95", bannerColor: "white",
+    scenario: "Your friend sends you a video that looks exactly like the Prime Minister announcing that all schools will close next week due to a new health scare. The video has 2 million views on YouTube and your friend says it's everywhere. You feel panicked.",
+    q: "What should you do first?",
+    opts: [
+      { text: "Share it immediately so your parents can prepare", correct: false },
+      { text: "Check the official government website (gov.uk) and BBC News to see if they're reporting it", correct: true },
+      { text: "Call the school to ask if they know about it", correct: false },
+      { text: "Assume it's true because it has 2 million views", correct: false },
+    ],
+    explanation: "Always verify using official sources before reacting. Government announcements appear on gov.uk and trusted news outlets immediately. View counts mean nothing — fake videos can go viral in hours. The BBC or Sky News would be reporting any genuine announcement within minutes."
+  },
+  {
+    banner: "🔊 Scenario 2 — The Voice Call", bannerBg: "#7c3aed", bannerColor: "white",
+    scenario: "You receive a phone call that sounds exactly like your mum. The voice says she's been in an accident abroad, needs £500 urgently, and you should transfer the money to an unfamiliar bank account. The voice sounds completely real and frightened.",
+    q: "What should you do?",
+    opts: [
+      { text: "Transfer the money immediately — it sounds just like her!", correct: false },
+      { text: "Hang up and immediately call your mum back on her regular number to verify", correct: true },
+      { text: "Ask the voice to answer a personal question only your mum would know", correct: false },
+      { text: "Tell a trusted adult in the house straight away", correct: false },
+    ],
+    explanation: "Hang up and call back on a known number is always the right first step. AI can now clone voices from a few seconds of audio — social media posts and voicemail recordings are enough. Asking security questions can be defeated by AI. The urgency and unusual payment request are manipulation tactics. Option C is also sensible, but B is the most secure response."
+  },
+  {
+    banner: "🖼️ Scenario 3 — The AI Image", bannerBg: "#be185d", bannerColor: "white",
+    scenario: "A viral image circulates showing a famous politician at a party with people drinking alcohol — supposedly during a time they publicly said they were sober. The image has been shared 500,000 times and people are calling for their resignation.",
+    q: "How would you investigate whether this image is real?",
+    opts: [
+      { text: "Believe it — why would so many people share it if it wasn't true?", correct: false },
+      { text: "Use Google Reverse Image Search to find the original source, and check if major news outlets are reporting it", correct: true },
+      { text: "Look closely at the hands, eyes, and background for AI signs, then reverse search it", correct: true },
+      { text: "Ask a friend what they think", correct: false },
+    ],
+    explanation: "Both B and C are correct responses — this is a case where you should do both! Reverse image search reveals if the image was created recently or taken from somewhere else. Checking trusted news outlets tells you whether this is verified. Examining AI tells (hands, eyes, background distortions) gives visual evidence. Popularity is meaningless — viral fake images are shared constantly."
+  },
+];
+
+function buildDFScenarios() {
+  const container = document.getElementById('dfscen-container');
+  if (!container) return;
+  container.innerHTML = '';
+  DF_SCENARIOS.forEach((sc, si) => {
+    const div = document.createElement('div');
+    div.className = 'dfscen-card'; div.id = 'dfs-'+si;
+    div.innerHTML = `
+      <div class="dfscen-banner" style="background:${sc.bannerBg};color:${sc.bannerColor};">${sc.banner}</div>
+      <div class="dfscen-body">
+        <div class="dfscen-scenario">${sc.scenario}</div>
+        <div class="dfscen-q">❓ ${sc.q}</div>
+        <div class="dfscen-opts">
+          ${sc.opts.map((o,oi)=>`<div class="dfscen-opt" onclick="dfsAnswer(${si},${oi},${o.correct})" id="dfo-${si}-${oi}"><div class="dfo-badge">${String.fromCharCode(65+oi)}</div>${o.text}</div>`).join('')}
+        </div>
+        <div class="dfscen-fb" id="dfsfb-${si}"></div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function dfsAnswer(si, oi, correct) {
+  const card = document.getElementById('dfs-'+si);
+  if (card.classList.contains('dfs-done')) return;
+  const opt = document.getElementById('dfo-'+si+'-'+oi);
+  const fb  = document.getElementById('dfsfb-'+si);
+  opt.classList.add(correct ? 'dfo-correct' : 'dfo-wrong');
+  card.querySelectorAll('.dfscen-opt').forEach(o => o.classList.add('dfo-locked'));
+  // Highlight all correct answers
+  DF_SCENARIOS[si].opts.forEach((o,i) => { if(o.correct) document.getElementById('dfo-'+si+'-'+i).classList.add('dfo-correct'); });
+  fb.textContent = (correct ? '✓ Good thinking! ' : '✗ Not the best response — ') + DF_SCENARIOS[si].explanation;
+  fb.style.color = correct ? '#065f46' : '#991b1b';
+  card.classList.add('dfs-done');
+}
+
+// ════════════════════════════════════
+// PROPAGANDA SPOTTER
+// ════════════════════════════════════
+const PROP_POSTS = [
+  {
+    avatar: "😠", handle: "@TruePatriot_99", verified: false, bg: "#fef2f2",
+    text: "BOMBSHELL: Secret leaked documents PROVE the government is deliberately poisoning our water supply to make people more compliant. They DON'T want you to see this. SHARE before censored! 🚨🚨🚨",
+    techniques: ["Clickbait", "Conspiracy framing", "Urgency / fear", "Vague source"],
+    explanation: "This post uses: <b>Clickbait</b> (BOMBSHELL, PROVE), <b>Conspiracy framing</b> (secret documents, government hiding truth), <b>Urgency/fear</b> (SHARE before censored), and <b>Vague source</b> ('leaked documents' — from where?). Every technique is designed to bypass your critical thinking."
+  },
+  {
+    avatar: "📊", handle: "@FactsAndStats", verified: false, bg: "#fffbeb",
+    text: "Crime has risen 47% in areas with high immigration. The numbers don't lie. Time to have an honest conversation about this country's future. #TruthTellers",
+    techniques: ["Cherry-picking", "Dog whistle", "Missing context"],
+    explanation: "This uses: <b>Cherry-picking</b> (selecting one statistic without showing the full picture), <b>Dog whistle</b> (coded anti-immigration language framed as 'just asking questions'), and <b>Missing context</b> (crime statistics without time period, region, or comparison to other factors). This is a common disinformation pattern."
+  },
+  {
+    avatar: "🇬🇧", handle: "@BreakingNewsAlert", verified: false, bg: "#eff6ff",
+    text: "JUST IN: Government confirms new lockdown starting Monday. ALL schools closed. Stock up now. Our source inside Whitehall says announcement coming tomorrow. RT to warn your family!",
+    techniques: ["Urgency / fear", "False authority", "Vague source", "Clickbait"],
+    explanation: "This uses: <b>Urgency/fear</b> (Stock up NOW), <b>False authority</b> ('source inside Whitehall' — unverifiable), <b>Vague source</b> (no named source), and <b>Clickbait</b> (JUST IN, ALL CAPS). A real government announcement would come from gov.uk and major broadcasters, not a Twitter account."
+  },
+];
+
+const propSelected = {};
+function buildPropaganda() {
+  const container = document.getElementById('prop-container');
+  if (!container) return;
+  container.innerHTML = '';
+  const ALL_TECHNIQUES = ["Clickbait","Conspiracy framing","Urgency / fear","Vague source","Cherry-picking","Dog whistle","Missing context","False authority"];
+  PROP_POSTS.forEach((post, pi) => {
+    propSelected[pi] = new Set();
+    const div = document.createElement('div');
+    div.className = 'prop-tweet';
+    div.style.background = post.bg;
+    div.innerHTML = `
+      <div class="prop-tweet-top">
+        <div class="prop-avatar" style="background:${post.bg};border:2px solid var(--border);">${post.avatar}</div>
+        <div><div class="prop-handle">${post.handle}</div><div class="prop-verified">${post.verified?'✅ Verified':'⚠️ Not verified'}</div></div>
+      </div>
+      <div class="prop-text">"${post.text}"</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">🏷️ Which techniques can you spot? Select all that apply:</div>
+      <div class="prop-tags-area" id="ptags-${pi}">
+        ${ALL_TECHNIQUES.map(t=>`<div class="prop-tag-btn" onclick="propToggle(${pi},'${t}')" data-tech="${t}">${t}</div>`).join('')}
+      </div>
+      <button class="prop-submit-btn" onclick="propCheck(${pi})">Check my answer</button>
+      <div class="prop-reveal" id="prev-${pi}"></div>`;
+    container.appendChild(div);
+  });
+}
+
+function propToggle(pi, tech) {
+  const btn = document.querySelector(`#ptags-${pi} [data-tech="${tech}"]`);
+  if (!btn || btn.classList.contains('ptb-correct') || btn.classList.contains('ptb-wrong')) return;
+  if (propSelected[pi].has(tech)) { propSelected[pi].delete(tech); btn.classList.remove('ptb-selected'); }
+  else { propSelected[pi].add(tech); btn.classList.add('ptb-selected'); }
+}
+
+function propCheck(pi) {
+  const post = PROP_POSTS[pi];
+  const revEl = document.getElementById('prev-'+pi);
+  document.querySelectorAll(`#ptags-${pi} .prop-tag-btn`).forEach(btn => {
+    const tech = btn.dataset.tech;
+    const isCorrect = post.techniques.includes(tech);
+    const wasSelected = propSelected[pi].has(tech);
+    btn.classList.remove('ptb-selected');
+    if (isCorrect) btn.classList.add('ptb-correct');
+    else if (wasSelected && !isCorrect) btn.classList.add('ptb-wrong');
+  });
+  const correct = post.techniques.filter(t => propSelected[pi].has(t)).length;
+  const missed  = post.techniques.filter(t => !propSelected[pi].has(t)).length;
+  const extra   = [...propSelected[pi]].filter(t => !post.techniques.includes(t)).length;
+  revEl.className = 'prop-reveal show';
+  revEl.style.background = correct===post.techniques.length&&extra===0 ? 'var(--green-light)' : 'var(--amber-light)';
+  revEl.innerHTML = `<strong>${correct===post.techniques.length&&extra===0?'🎉 Perfect!':correct>0?'👍 Partial — keep going!':'🔍 Look again!'}</strong><br>${post.explanation}${missed>0?`<br><em>You missed: ${post.techniques.filter(t=>!propSelected[pi].has(t)).join(', ')}</em>`:''}`;
+}
+
+// ════════════════════════════════════
+// ECHO CHAMBER / BUBBLE BURST
+// ════════════════════════════════════
+const BUBBLE_ITEMS = [
+  { emoji:"📸", label:"Only follow accounts you agree with",    echo:true },
+  { emoji:"🔕", label:"Mute anyone who challenges your views", echo:true },
+  { emoji:"📖", label:"Read news from 2+ different outlets",   echo:false },
+  { emoji:"💬", label:"Share without reading past headline",   echo:true },
+  { emoji:"🔍", label:"Search for opposing views on a topic",  echo:false },
+  { emoji:"🧠", label:"Ask 'what would someone disagree say?'",echo:false },
+  { emoji:"📲", label:"Only share content that makes you angry",echo:true },
+  { emoji:"🌐", label:"Follow a journalist you disagree with", echo:false },
+  { emoji:"🚫", label:"Block anyone with a different opinion", echo:true },
+  { emoji:"📚", label:"Check a claim on fullfact.org first",   echo:false },
+];
+
+const bubblePlacements = {};
+
+function initBubble() {
+  Object.keys(bubblePlacements).forEach(k => delete bubblePlacements[k]);
+  const grid = document.getElementById('bubble-source-grid');
+  const echo = document.getElementById('bz-echo');
+  const burst= document.getElementById('bz-burst');
+  if (!grid||!echo||!burst) return;
+  grid.innerHTML = '';
+  echo.innerHTML  = '<div class="bz-title">🫧 Keeps you in the bubble</div>';
+  burst.innerHTML = '<div class="bz-title">💥 Bursts the bubble</div>';
+  document.getElementById('bubble-fb').textContent = '';
+  document.getElementById('bubble-check-btn').disabled = true;
+  BUBBLE_ITEMS.forEach((item,i) => {
+    const div = document.createElement('div');
+    div.className = 'bubble-card'; div.id = 'bc-'+i;
+    div.innerHTML = `<div class="bc-emoji">${item.emoji}</div><div class="bc-label">${item.label}</div>`;
+    div.addEventListener('click', () => bubblePlace(i));
+    grid.appendChild(div);
+  });
+}
+
+function bubblePlace(i) {
+  const card = document.getElementById('bc-'+i);
+  if (!card || card.classList.contains('bc-used')) return;
+  const item = BUBBLE_ITEMS[i];
+  bubblePlacements[i] = item.echo ? 'echo' : 'burst'; // auto-assign for simplicity -- but ask user
+  // Show a quick prompt
+  const zone = item.echo ? 'echo' : 'burst';
+  // Actually let user decide -- toggle between zones
+  if (!bubblePlacements[i]) bubblePlacements[i] = 'echo';
+  else if (bubblePlacements[i] === 'echo') bubblePlacements[i] = 'burst';
+  else { delete bubblePlacements[i]; card.classList.remove('bc-used','bc-echo','bc-burst'); refreshBubbleZones(); return; }
+  card.classList.add('bc-used', 'bc-'+bubblePlacements[i]);
+  refreshBubbleZones();
+  const allPlaced = Object.keys(bubblePlacements).length === BUBBLE_ITEMS.length;
+  document.getElementById('bubble-check-btn').disabled = !allPlaced;
+}
+
+// Simpler click-to-assign: first click = echo, second click = burst, third click = unassign
+// Actually let's use a cleaner approach: user clicks card, it cycles echo -> burst -> unassigned
+function refreshBubbleZones() {
+  const echo  = document.getElementById('bz-echo');
+  const burst = document.getElementById('bz-burst');
+  echo.innerHTML  = '<div class="bz-title">🫧 Keeps you in the bubble</div>';
+  burst.innerHTML = '<div class="bz-title">💥 Bursts the bubble</div>';
+  BUBBLE_ITEMS.forEach((item,i) => {
+    const placement = bubblePlacements[i];
+    if (!placement) return;
+    const chip = document.createElement('div');
+    chip.className = 'bz-chip';
+    chip.textContent = item.emoji + ' ' + item.label;
+    if (placement === 'echo') echo.appendChild(chip);
+    else burst.appendChild(chip);
+  });
+}
+
+function checkBubble() {
+  let correct = 0;
+  BUBBLE_ITEMS.forEach((item,i) => {
+    const card = document.getElementById('bc-'+i);
+    const placed = bubblePlacements[i];
+    const right = item.echo ? 'echo' : 'burst';
+    if (placed === right) { correct++; card.style.borderColor='var(--green)'; }
+    else { card.style.borderColor='var(--red)'; }
+  });
+  const fb = document.getElementById('bubble-fb');
+  fb.textContent = correct === BUBBLE_ITEMS.length
+    ? `🎉 Perfect — ${correct}/${BUBBLE_ITEMS.length}! You know exactly which habits trap you in a bubble.`
+    : `${correct}/${BUBBLE_ITEMS.length} correct. The red ones are in the wrong box — think about whether that behaviour exposes you to different views or keeps you in your comfort zone.`;
+  fb.style.color = correct === BUBBLE_ITEMS.length ? 'var(--green)' : 'var(--amber)';
+}
+
+// ════════════════════════════════════
+// SHOULD I SHARE — DECISION FLOWCHART
+// ════════════════════════════════════
+const FLOW_STEPS = {
+  start: {
+    q: "Step 1: Does the message make you feel an urgent emotion — fear, panic, anger or outrage?",
+    yes: 'emotional', no: 'source_check'
+  },
+  emotional: {
+    q: "Step 2: You feel emotional — that's a red flag. Pause. Can you find this story on the BBC, Sky News or Gov.UK right now?",
+    yes: 'source_real', no: 'source_missing'
+  },
+  source_check: {
+    q: "Step 2: Good — you're calm. Is there a named, verifiable source (e.g. a named journalist, a named study, a government website)?",
+    yes: 'corroborate', no: 'no_source'
+  },
+  source_real: {
+    q: "Step 3: The story IS on trusted news sites. Do they all report the same facts, with no significant contradictions?",
+    yes: 'outcome_ok', no: 'outcome_wait'
+  },
+  source_missing: {
+    outcome: 'bad',
+    icon: '🛑', title: "Don't share this.",
+    msg: "If a story creates panic but you can't find it on any trusted news site, it is almost certainly false. The urgency language is a manipulation tactic. Delete it. You can tell your uncle kindly that you couldn't verify it."
+  },
+  corroborate: {
+    q: "Step 3: There is a source. Does the same story appear on at least two other independent, trusted outlets?",
+    yes: 'outcome_ok', no: 'outcome_check_more'
+  },
+  no_source: {
+    outcome: 'mid',
+    icon: '⚠️', title: "Wait before sharing.",
+    msg: "No named source is a major red flag. Real journalism names its sources. Search the claim on a fact-checking site like fullfact.org before doing anything. If you can't verify it, don't share it."
+  },
+  outcome_ok: {
+    outcome: 'good',
+    icon: '✅', title: "Safe to engage with.",
+    msg: "The story is reported by multiple independent trusted sources with consistent facts. You can read it, discuss it, or share it — but still add your own context when sharing so others know where it comes from."
+  },
+  outcome_wait: {
+    outcome: 'mid',
+    icon: '⏸️', title: "Wait for more information.",
+    msg: "Different outlets are reporting different facts — this is a developing story where the truth is still unclear. Share nothing yet. Check back in a few hours. Breaking news is often wrong in the first hour."
+  },
+  outcome_check_more: {
+    outcome: 'mid',
+    icon: '🔍', title: "Fact-check before sharing.",
+    msg: "Only one outlet has the story. Go to fullfact.org or snopes.com and search for the claim. If they've investigated it and found it's solid, you can share. If not — wait."
+  }
+};
+
+let flowCurrent = 'start';
+function buildFlow() {
+  flowCurrent = 'start';
+  renderFlow();
+}
+
+function renderFlow() {
+  const container = document.getElementById('flow-container');
+  if (!container) return;
+  const step = FLOW_STEPS[flowCurrent];
+  if (step.outcome) {
+    container.innerHTML = `
+      <div class="flow-outcome fo-${step.outcome} show">
+        <div class="fo-icon">${step.icon}</div>
+        <h4>${step.title}</h4>
+        <p>${step.msg}</p>
+      </div>
+      <div style="text-align:center;margin-top:10px;">
+        <button class="btn btn-dark btn-sm" onclick="buildFlow()">↺ Try the flowchart again</button>
+      </div>`;
+  } else {
+    container.innerHTML = `
+      <div class="flow-box">
+        <div class="flow-q">${step.q}</div>
+        <div class="flow-btns">
+          <button class="flow-btn" onclick="flowGo('${step.yes}')">Yes →</button>
+          <button class="flow-btn" onclick="flowGo('${step.no}')">No →</button>
+        </div>
+      </div>`;
+  }
+}
+
+function flowGo(next) {
+  flowCurrent = next;
+  renderFlow();
+}
+
+// ════════════════════════════════════
+// BUBBLE: override click to show modal choice
+// ════════════════════════════════════
+// Simpler redesign: clicking a card in source pops choice buttons
+function initBubbleV2() {
+  Object.keys(bubblePlacements).forEach(k => delete bubblePlacements[k]);
+  const grid = document.getElementById('bubble-source-grid');
+  const echo = document.getElementById('bz-echo');
+  const burst= document.getElementById('bz-burst');
+  if (!grid||!echo||!burst) return;
+  grid.innerHTML = '';
+  echo.innerHTML  = '<div class="bz-title">🫧 Keeps you in the bubble</div>';
+  burst.innerHTML = '<div class="bz-title">💥 Bursts the bubble</div>';
+  document.getElementById('bubble-fb').textContent = '';
+  document.getElementById('bubble-check-btn').disabled = true;
+
+  BUBBLE_ITEMS.forEach((item,i) => {
+    const div = document.createElement('div');
+    div.className = 'bubble-card'; div.id = 'bc-'+i;
+    div.innerHTML = `<div class="bc-emoji">${item.emoji}</div><div class="bc-label">${item.label}</div>`;
+    div.addEventListener('click', () => {
+      if (div.classList.contains('bc-used')) return;
+      // cycle: unassigned -> echo -> burst -> unassigned
+      if (!bubblePlacements[i]) { bubblePlacements[i]='echo'; div.classList.add('bc-echo'); }
+      else if (bubblePlacements[i]==='echo') { bubblePlacements[i]='burst'; div.classList.remove('bc-echo'); div.classList.add('bc-burst'); }
+      else { delete bubblePlacements[i]; div.classList.remove('bc-echo','bc-burst'); }
+      const allPlaced = Object.keys(bubblePlacements).length === BUBBLE_ITEMS.length;
+      document.getElementById('bubble-check-btn').disabled = !allPlaced;
+      refreshBubbleZonesV2();
+    });
+    grid.appendChild(div);
+  });
+}
+
+function refreshBubbleZonesV2() {
+  const echo  = document.getElementById('bz-echo');
+  const burst = document.getElementById('bz-burst');
+  echo.innerHTML  = '<div class="bz-title">🫧 Keeps you in the bubble</div>';
+  burst.innerHTML = '<div class="bz-title">💥 Bursts the bubble</div>';
+  BUBBLE_ITEMS.forEach((item,i) => {
+    const placement = bubblePlacements[i];
+    if (!placement) return;
+    const chip = document.createElement('div');
+    chip.className = 'bz-chip';
+    chip.textContent = item.emoji + ' ' + item.label;
+    if (placement === 'echo') echo.appendChild(chip);
+    else burst.appendChild(chip);
+  });
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  buildHeadlines();
+  buildSources();
+  buildImgClues();
+  initFnSort();
+  setNLDate();
+  buildClaimInvestigator();
+  buildURLDetective();
+  buildDFScenarios();
+  buildPropaganda();
+  initBubbleV2();
+  buildFlow();
+  visited.add('l1');
+  getTab('l1').classList.add('visited');
+});
+</script>
+</body>
+</html>

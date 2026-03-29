@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weird & Wonderful Science – Y9 Enrichment</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Global */
+  --bg:      #1a0f07;
+  --surface: #221509;
+  --card:    #2c1c0e;
+  --border:  #4a3520;
+  --text:    #f0e8d8;
+  --muted:   #9c8060;
+  --brass:   #c9882a;
+  --brass-light: #e8b96a;
+  --cream:   #f5ead0;
+  --shadow:  0 4px 24px rgba(0,0,0,0.5);
+  --radius:  14px;
+
+  /* Lesson accent colours */
+  --l1: #c0392b; --l1l: #2a0a08;  /* Body — deep red */
+  --l2: #1a6b8a; --l2l: #061820;  /* Physics — teal */
+  --l3: #2d7a3a; --l3l: #071409;  /* Animals — forest */
+  --l4: #8b5e1a; --l4l: #1f1408;  /* History — amber */
+  --l5: #5b3fa0; --l5l: #120b1f;  /* Maths — purple */
+  --l6: #1a3a6b; --l6l: #05101f;  /* Space — navy */
+
+  --font-display: 'Playfair Display', serif;
+  --font-body:    'Libre Baskerville', serif;
+  --font-sans:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(201,136,42,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(192,57,43,0.04) 0%, transparent 60%);
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(160deg, #2c1c0e 0%, #1a0f07 60%);
+  border-bottom: 2px solid var(--brass);
+  padding: 56px 24px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: repeating-conic-gradient(rgba(201,136,42,0.015) 0deg 1deg, transparent 1deg 45deg);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 18px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 6vw, 64px);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 14px;
+  color: var(--cream);
+}
+.hero h1 em { font-style: italic; color: var(--brass-light); }
+.hero p {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto 28px;
+  line-height: 1.8;
+  font-style: italic;
+}
+.hero-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.hero-chip {
+  background: rgba(201,136,42,0.12);
+  border: 1px solid rgba(201,136,42,0.3);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brass-light);
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--surface);
+  border-bottom: 2px solid var(--brass);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+nav::-webkit-scrollbar { display: none; }
+.nav-tab {
+  flex-shrink: 0;
+  padding: 14px 20px;
+  border: none;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-tab:hover { color: var(--brass-light); }
+.nav-tab.active { color: var(--brass-light); border-bottom-color: var(--brass); }
+.nt-gem { font-size: 14px; }
+.nt-done { display: none; }
+.nav-tab.visited .nt-gem { display: none; }
+.nav-tab.visited .nt-done { display: inline; font-size: 10px; color: #4ade80; }
+
+/* ── MAIN ── */
+main { max-width: 940px; margin: 0 auto; padding: 40px 16px 100px; }
+
+.panel { display: none; animation: revealUp 0.4s ease; }
+.panel.active { display: block; }
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── LESSON BANNER ── */
+.lesson-banner {
+  border-radius: var(--radius);
+  padding: 32px 36px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+.lesson-banner::after {
+  content: attr(data-num);
+  position: absolute;
+  right: -8px; top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: 160px;
+  font-weight: 900;
+  opacity: 0.04;
+  line-height: 1;
+  pointer-events: none;
+  color: white;
+}
+.lb-icon { font-size: 52px; flex-shrink: 0; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); }
+.lb-meta { flex: 1; }
+.lb-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 6px;
+}
+.lb-meta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  color: var(--cream);
+}
+.lb-meta p { font-size: 14px; opacity: 0.8; line-height: 1.6; max-width: 520px; }
+.lb-meta .lb-portfolio-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 26px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card p {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.8;
+  color: #c8b898;
+  margin-bottom: 12px;
+}
+.card p:last-child { margin-bottom: 0; }
+.card p strong { color: var(--brass-light); font-weight: 700; }
+
+/* ── FACT BOX ── */
+.fact-box {
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 16px 0;
+  border-left: 4px solid;
+  background: rgba(255,255,255,0.03);
+}
+.fact-box.wow   { border-color: var(--brass);  }
+.fact-box.alert { border-color: #e74c3c; }
+.fact-box.blue  { border-color: #3498db; }
+.fact-box.green { border-color: #2ecc71; }
+.fact-box .fb-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 6px;
+}
+.fact-box.blue  .fb-label { color: #3498db; }
+.fact-box.green .fb-label { color: #2ecc71; }
+.fact-box.alert .fb-label { color: #e74c3c; }
+.fact-box p { font-size: 14px; line-height: 1.7; color: #c8b898; margin: 0; }
+.fact-box p strong { color: var(--cream); }
+
+/* ── OBJECTIVES ── */
+.objectives {
+  background: rgba(201,136,42,0.08);
+  border: 1px solid rgba(201,136,42,0.25);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 22px;
+}
+.objectives h4 {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 12px;
+}
+.obj-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c8b898;
+  margin-bottom: 8px;
+}
+.obj-row:last-child { margin-bottom: 0; }
+.obj-num {
+  width: 22px; height: 22px;
+  background: var(--brass);
+  color: var(--bg);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; flex-shrink: 0;
+}
+
+/* ── ACTIVITY ── */
+.activity {
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 22px;
+  border: 1.5px dashed var(--brass);
+  background: rgba(201,136,42,0.04);
+}
+.act-hdr { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.act-hdr h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brass-light);
+}
+.act-tag {
+  background: var(--brass);
+  color: var(--bg);
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.activity p { font-size: 14px; line-height: 1.75; color: #c8b898; margin-bottom: 10px; }
+.activity p:last-child { margin-bottom: 0; }
+
+/* ── TRUE/TOO WEIRD GAME ── */
+.ttw-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  transition: all 0.2s;
+}
+.ttw-fact {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.ttw-btns { display: flex; gap: 8px; }
+.ttw-btn {
+  flex: 1; padding: 9px; border-radius: 8px;
+  border: 1.5px solid var(--border);
+  font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all 0.18s; background: transparent;
+  text-align: center;
+}
+.ttw-btn.true-btn  { color: #4ade80; border-color: #4ade80; }
+.ttw-btn.weird-btn { color: #f87171; border-color: #f87171; }
+.ttw-btn.true-btn:hover  { background: rgba(74,222,128,0.15); }
+.ttw-btn.weird-btn:hover { background: rgba(248,113,113,0.15); }
+.ttw-btn.selected.true-btn  { background: #166534; border-color: #4ade80; color: #4ade80; }
+.ttw-btn.selected.weird-btn { background: #7f1d1d; border-color: #f87171; color: #f87171; }
+.ttw-reveal {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  display: none;
+}
+.ttw-reveal.show { display: block; animation: revealUp 0.3s ease; }
+.ttw-reveal.correct { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.3); color: #86efac; }
+.ttw-reveal.wrong   { background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3); color: #fca5a5; }
+.ttw-score { font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 18px; color: var(--brass-light); }
+
+/* ── QUIZ ── */
+.quiz-q { margin-bottom: 20px; }
+.qq-text { font-size: 15px; font-weight: 600; margin-bottom: 10px; color: var(--cream); line-height: 1.4; }
+.quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+.quiz-opt {
+  padding: 11px 15px; border: 1.5px solid var(--border); border-radius: 9px;
+  cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.18s;
+  background: rgba(255,255,255,0.03); display: flex; align-items: center;
+  gap: 10px; user-select: none; color: #c8b898;
+}
+.quiz-opt:hover:not(.qlocked) { border-color: var(--brass); color: var(--cream); }
+.quiz-opt .qbadge {
+  width: 24px; height: 24px; border-radius: 6px; background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0; transition: all 0.18s;
+  color: var(--muted);
+}
+.quiz-opt.qcorrect { border-color: #4ade80; background: rgba(74,222,128,0.08); color: #86efac; }
+.quiz-opt.qcorrect .qbadge { background: #166534; color: #4ade80; }
+.quiz-opt.qwrong   { border-color: #f87171; background: rgba(248,113,113,0.08); color: #fca5a5; }
+.quiz-opt.qwrong   .qbadge { background: #7f1d1d; color: #f87171; }
+.quiz-fb { font-size: 13px; font-weight: 700; margin-top: 7px; min-height: 16px; }
+.quiz-fb.qgood { color: #4ade80; }
+.quiz-fb.qbad  { color: #f87171; }
+
+/* ── RANK DRAG ── */
+.rank-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.rank-item {
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: grab;
+  display: flex; align-items: center; gap: 12px;
+  transition: all 0.18s; user-select: none; color: #c8b898;
+}
+.rank-item:hover { border-color: var(--brass); color: var(--cream); }
+.rank-item.ri-dragging { opacity: 0.4; cursor: grabbing; }
+.rank-item.ri-over { border-color: var(--brass); background: rgba(201,136,42,0.1); }
+.ri-handle { color: var(--border); font-size: 18px; }
+.ri-pos {
+  width: 26px; height: 26px; border-radius: 7px;
+  background: var(--border); color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; flex-shrink: 0;
+  transition: all 0.2s;
+}
+.ri-emoji { font-size: 20px; flex-shrink: 0; }
+
+/* ── WORKSHEET ── */
+.worksheet {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+.ws-header {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ws-icon { font-size: 26px; }
+.ws-header h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--cream); }
+.ws-header p  { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.ws-body { padding: 22px; }
+.ws-field { margin-bottom: 18px; }
+.ws-field:last-child { margin-bottom: 0; }
+.ws-field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.ws-field .ws-hint {
+  font-size: 12px;
+  color: #7a6a50;
+  font-style: italic;
+  display: block;
+  margin-bottom: 7px;
+}
+.ws-field textarea,
+.ws-field input[type=text] {
+  width: 100%;
+  padding: 11px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text);
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+.ws-field textarea:focus,
+.ws-field input[type=text]:focus { outline: none; border-color: var(--brass); background: rgba(255,255,255,0.06); }
+.ws-field textarea::placeholder,
+.ws-field input[type=text]::placeholder { color: #5a4a30; }
+.ws-field textarea { min-height: 80px; }
+.ws-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:560px){ .ws-row { grid-template-columns: 1fr; } }
+
+/* ── STARTER CHIPS ── */
+.starter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.s-chip {
+  background: rgba(201,136,42,0.1);
+  border: 1px solid rgba(201,136,42,0.3);
+  color: var(--brass-light);
+  border-radius: 6px;
+  padding: 4px 11px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-sans);
+}
+.s-chip:hover { background: rgba(201,136,42,0.2); border-color: var(--brass); }
+
+/* ── CHECKLIST ── */
+.cl-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 15px;
+  background: rgba(255,255,255,0.03);
+  border: 1.5px solid var(--border); border-radius: 9px;
+  cursor: pointer; transition: all 0.18s;
+  font-size: 14px; font-weight: 500; user-select: none;
+  color: #c8b898; margin-bottom: 8px;
+}
+.cl-item:hover { border-color: var(--brass); }
+.cl-item.checked { border-color: #4ade80; background: rgba(74,222,128,0.06); color: #86efac; }
+.cl-box {
+  width: 22px; height: 22px; border: 1.5px solid var(--border); border-radius: 6px;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; transition: all 0.18s;
+}
+.cl-item.checked .cl-box { background: #166534; border-color: #4ade80; color: #4ade80; }
+
+/* ── FACT CARD PREVIEW ── */
+.fact-card-preview {
+  background: var(--cream);
+  color: #1a0f07;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  border: 2px solid var(--brass);
+  position: relative;
+  overflow: hidden;
+}
+.fact-card-preview::before {
+  content: "SPECIMEN";
+  position: absolute;
+  top: 8px; right: 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(26,15,7,0.2);
+}
+.fcp-lesson {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8b5e1a;
+  margin-bottom: 8px;
+}
+.fcp-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  color: #1a0f07;
+  min-height: 50px;
+}
+.fcp-divider { height: 2px; background: #c9882a; margin: 10px 0; }
+.fcp-body { font-size: 13px; line-height: 1.7; color: #3d2b12; min-height: 60px; }
+.fcp-why {
+  background: rgba(201,136,42,0.1);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #5a3a10;
+  margin-top: 10px;
+  min-height: 36px;
+  font-style: italic;
+}
+.fcp-diagram {
+  margin-top: 10px;
+  background: rgba(26,15,7,0.06);
+  border: 1px dashed #c9882a;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 12px;
+  color: #8b5e1a;
+  min-height: 50px;
+  font-style: italic;
+}
+
+/* ── SEARCH TASK ── */
+.search-task {
+  background: rgba(26,107,138,0.08);
+  border: 1.5px solid #1a6b8a;
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 22px;
+}
+.search-task-hdr {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px; padding-bottom: 12px;
+  border-bottom: 1px solid rgba(26,107,138,0.3);
+}
+.search-task-hdr h4 { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--cream); }
+.search-num {
+  width: 32px; height: 32px; background: #1a6b8a; color: white;
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.search-steps { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.search-step { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #c8b898; }
+.ss-num {
+  width: 20px; height: 20px; background: rgba(26,107,138,0.4); color: #93c5fd;
+  border-radius: 5px; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 22px; border-radius: 9px; border: none;
+  font-family: var(--font-sans); font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; letter-spacing: 0.2px;
+}
+.btn-brass  { background: var(--brass); color: var(--bg); }
+.btn-brass:hover { background: var(--brass-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,136,42,0.35); }
+.btn-outline { background: transparent; border: 1.5px solid var(--brass); color: var(--brass-light); }
+.btn-outline:hover { background: rgba(201,136,42,0.1); }
+.btn-ghost { background: rgba(255,255,255,0.06); border: 1.5px solid var(--border); color: var(--muted); }
+.btn-ghost:hover { border-color: var(--brass); color: var(--brass-light); }
+.btn-sm { padding: 8px 16px; font-size: 12px; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+
+/* ── END CARD ── */
+.end-card {
+  border-radius: var(--radius); padding: 32px;
+  text-align: center; margin-top: 8px;
+  border: 1.5px solid var(--brass);
+  background: rgba(201,136,42,0.06);
+}
+.end-card .end-emoji { font-size: 52px; margin-bottom: 12px; }
+.end-card h3 {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 900; color: var(--cream); margin-bottom: 8px;
+}
+.end-card p { font-size: 14px; color: var(--muted); max-width: 420px; margin: 0 auto 20px; line-height: 1.7; }
+
+/* ── GLOSSARY ── */
+.glossary-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  align-items: start;
+}
+.glossary-row:last-child { border-bottom: none; }
+.gl-term {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brass-light);
+  padding-right: 14px;
+  line-height: 1.4;
+}
+.gl-def {
+  width: 100%; padding: 8px 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1.5px solid var(--border); border-radius: 7px;
+  font-family: var(--font-sans); font-size: 13px; color: var(--text);
+  resize: none; min-height: 50px; transition: border-color 0.2s;
+}
+.gl-def:focus { outline: none; border-color: var(--brass); }
+.gl-def::placeholder { color: #5a4a30; }
+@media(max-width:520px){ .glossary-row { grid-template-columns: 1fr; gap: 6px; } }
+
+/* ── BODY DIAGRAM ANNOTATOR ── */
+.body-diagram {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 22px;
+}
+.body-diagram h4 { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--cream); margin-bottom: 16px; }
+.annotation-list { display: flex; flex-direction: column; gap: 10px; }
+.annotation-row { display: grid; grid-template-columns: 36px auto 1fr; gap: 10px; align-items: start; }
+.ann-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; flex-shrink: 0;
+  color: var(--bg); background: var(--brass);
+}
+.ann-label { font-size: 13px; font-weight: 700; color: var(--brass-light); padding-top: 7px; white-space: nowrap; }
+.ann-field {
+  width: 100%; padding: 8px 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1.5px solid var(--border); border-radius: 7px;
+  font-family: var(--font-sans); font-size: 13px; color: var(--text);
+  resize: none; min-height: 44px; transition: border-color 0.2s;
+}
+.ann-field:focus { outline: none; border-color: var(--brass); }
+.ann-field::placeholder { color: #5a4a30; }
+
+/* ── TOP TRUMPS CARD ── */
+.top-trumps {
+  background: linear-gradient(160deg, #1f2a1f, #0d150d);
+  border: 2px solid #2d7a3a;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+.tt-header {
+  background: #2d7a3a;
+  padding: 14px 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.tt-title-input {
+  background: transparent; border: none;
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 900;
+  color: white; width: 100%;
+}
+.tt-title-input:focus { outline: 1px dashed rgba(255,255,255,0.4); border-radius: 3px; }
+.tt-title-input::placeholder { color: rgba(255,255,255,0.3); }
+.tt-body { padding: 20px; }
+.tt-stat-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 44px;
+  gap: 8px; align-items: center;
+  margin-bottom: 10px;
+}
+.tt-stat-label { font-size: 12px; font-weight: 700; color: #86efac; font-family: var(--font-mono); }
+.tt-stat-input {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(45,122,58,0.4);
+  border-radius: 6px; padding: 7px 10px;
+  font-family: var(--font-sans); font-size: 13px; color: var(--text);
+  width: 100%; transition: border-color 0.2s;
+}
+.tt-stat-input:focus { outline: none; border-color: #4ade80; }
+.tt-stat-input::placeholder { color: rgba(255,255,255,0.2); }
+.tt-score-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+.tt-score-fill { height: 100%; background: #2d7a3a; border-radius: 999px; width: 50%; transition: width 0.3s; }
+.tt-wow-field {
+  width: 100%; padding: 10px 13px;
+  background: rgba(255,255,255,0.04); border: 1px dashed rgba(45,122,58,0.4);
+  border-radius: 8px; font-family: var(--font-sans); font-size: 13px;
+  color: var(--text); resize: vertical; min-height: 60px; margin-top: 10px;
+}
+.tt-wow-field:focus { outline: none; border-color: #4ade80; }
+.tt-wow-field::placeholder { color: rgba(255,255,255,0.2); }
+
+/* ── NEWSPAPER FRONT PAGE ── */
+.newspaper {
+  background: #f5f0e0;
+  color: #1a1005;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--brass);
+}
+.np-masthead {
+  background: #1a1005;
+  color: #f5f0e0;
+  padding: 14px 20px;
+  text-align: center;
+  border-bottom: 3px double #c9882a;
+}
+.np-masthead-input {
+  background: transparent; border: none;
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 900;
+  color: #f5f0e0; text-align: center; width: 100%;
+  letter-spacing: 2px;
+}
+.np-masthead-input:focus { outline: 1px dashed rgba(255,255,255,0.3); border-radius: 3px; }
+.np-masthead-input::placeholder { color: rgba(245,240,224,0.25); }
+.np-date {
+  font-size: 10px; letter-spacing: 1px;
+  color: rgba(245,240,224,0.5); margin-top: 4px; font-family: var(--font-mono);
+}
+.np-body { padding: 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+@media(max-width:540px){ .np-body { grid-template-columns: 1fr; } }
+.np-headline-input {
+  width: 100%; background: rgba(26,16,5,0.06);
+  border: 1px dashed #c9882a; border-radius: 6px;
+  padding: 8px 12px; font-family: var(--font-display);
+  font-size: 20px; font-weight: 900; color: #1a1005;
+  resize: none; min-height: 60px;
+}
+.np-headline-input:focus { outline: none; border-color: #8b5e1a; }
+.np-headline-input::placeholder { color: rgba(26,16,5,0.2); }
+.np-textarea {
+  width: 100%; background: rgba(26,16,5,0.04);
+  border: 1px dashed #c9882a; border-radius: 6px;
+  padding: 8px 12px; font-family: 'Times New Roman', serif;
+  font-size: 13px; color: #1a1005; resize: vertical;
+  line-height: 1.7; margin-top: 8px;
+}
+.np-textarea:focus { outline: none; border-color: #8b5e1a; }
+.np-textarea::placeholder { color: rgba(26,16,5,0.25); }
+.np-section-label {
+  font-family: var(--font-mono);
+  font-size: 9px; letter-spacing: 2px;
+  text-transform: uppercase; color: #8b5e1a;
+  margin: 10px 0 4px;
+}
+.np-sidebar { border-left: 2px solid #c9882a; padding-left: 14px; }
+
+/* ── MISSION BRIEF ── */
+.mission-brief {
+  background: #050d1f;
+  border: 2px solid #1a3a6b;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+.mb-header {
+  background: #0a1a3a;
+  padding: 16px 22px;
+  border-bottom: 1px solid #1a3a6b;
+  display: flex; align-items: center; gap: 12px;
+}
+.mb-title-input {
+  background: transparent; border: none;
+  font-family: var(--font-mono); font-size: 15px; font-weight: 700;
+  color: #93c5fd; width: 100%; letter-spacing: 1px; text-transform: uppercase;
+}
+.mb-title-input:focus { outline: 1px dashed rgba(147,197,253,0.3); border-radius: 3px; }
+.mb-title-input::placeholder { color: rgba(147,197,253,0.2); text-transform: none; }
+.mb-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:540px){ .mb-body { grid-template-columns: 1fr; } }
+.mb-section-label {
+  font-family: var(--font-mono);
+  font-size: 9px; letter-spacing: 2px;
+  text-transform: uppercase; color: #3b82f6; margin-bottom: 5px;
+}
+.mb-textarea {
+  width: 100%; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(26,58,107,0.6); border-radius: 7px;
+  padding: 8px 12px; font-family: var(--font-sans);
+  font-size: 13px; color: #c8d8f8; resize: vertical; min-height: 70px;
+}
+.mb-textarea:focus { outline: none; border-color: #3b82f6; }
+.mb-textarea::placeholder { color: rgba(147,197,253,0.2); }
+.mb-full { grid-column: 1 / -1; }
+.mb-danger {
+  background: rgba(220,38,38,0.08);
+  border: 1px solid rgba(220,38,38,0.3);
+  border-radius: 7px; padding: 12px;
+}
+.mb-danger .mb-section-label { color: #f87171; }
+
+/* ── CONVINCE ME ── */
+.convince-box {
+  background: rgba(91,63,160,0.08);
+  border: 1.5px solid rgba(91,63,160,0.4);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 22px;
+}
+.convince-box h4 {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 700; color: var(--cream); margin-bottom: 10px;
+}
+.convince-box .cb-claim {
+  background: rgba(91,63,160,0.15);
+  border-left: 3px solid #7c3aed;
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--cream);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  display: flex; align-items: center; gap: 12px; margin: 24px 0;
+  color: var(--muted); font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px; font-family: var(--font-mono);
+}
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+@media(max-width:600px){
+  .lesson-banner { padding: 22px; flex-direction: column; }
+  .lb-icon { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="hero-eyebrow">Y9 Enrichment · 6 Lessons · Science &amp; History</div>
+  <h1>Weird &amp; <em>Wonderful</em><br>Science</h1>
+  <p>Six lessons exploring the most astonishing, counterintuitive and frankly impossible-sounding facts about the human body, physics, animals, history, mathematics and space.</p>
+  <div class="hero-grid">
+    <div class="hero-chip">🫀 Human Body</div>
+    <div class="hero-chip">⚛️ Physics</div>
+    <div class="hero-chip">🦑 Animals</div>
+    <div class="hero-chip">📜 Strange History</div>
+    <div class="hero-chip">∞ Mind-Bending Maths</div>
+    <div class="hero-chip">🪐 Space</div>
+    <div class="hero-chip">📋 Portfolio output each lesson</div>
+    <div class="hero-chip">🔍 Research tasks</div>
+  </div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav id="main-nav">
+  <button class="nav-tab active" onclick="goTo('l1',this)" data-panel="l1"><span class="nt-gem">🫀</span><span class="nt-done">✓</span>L1: The Body</button>
+  <button class="nav-tab" onclick="goTo('l2',this)" data-panel="l2"><span class="nt-gem">⚛️</span><span class="nt-done">✓</span>L2: Physics</button>
+  <button class="nav-tab" onclick="goTo('l3',this)" data-panel="l3"><span class="nt-gem">🦑</span><span class="nt-done">✓</span>L3: Animals</button>
+  <button class="nav-tab" onclick="goTo('l4',this)" data-panel="l4"><span class="nt-gem">📜</span><span class="nt-done">✓</span>L4: History</button>
+  <button class="nav-tab" onclick="goTo('l5',this)" data-panel="l5"><span class="nt-gem">∞</span><span class="nt-done">✓</span>L5: Maths</button>
+  <button class="nav-tab" onclick="goTo('l6',this)" data-panel="l6"><span class="nt-gem">🪐</span><span class="nt-done">✓</span>L6: Space</button>
+</nav>
+
+<main>
+
+<!-- ════════════════════════════════
+  LESSON 1: THE HUMAN BODY
+════════════════════════════════ -->
+<div class="panel active" id="panel-l1">
+
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#7f1d1d,#450a0a);" data-num="1">
+    <div class="lb-icon">🫀</div>
+    <div class="lb-meta">
+      <div class="lb-label">Lesson 1 of 6</div>
+      <h2>You Are Stranger Than You Think</h2>
+      <p>The human body is full of facts so bizarre they sound like science fiction — but every single one is true.</p>
+      <div class="lb-portfolio-flag">📋 Portfolio Output: Annotated Body Diagram</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-num">1</div>Know 6 astonishing facts about the human body</div>
+    <div class="obj-row"><div class="obj-num">2</div>Be able to explain each fact in plain English</div>
+    <div class="obj-row"><div class="obj-num">3</div>Complete an annotated body diagram for your portfolio</div>
+    <div class="obj-row"><div class="obj-num">4</div>Add 4 new scientific terms to your personal glossary</div>
+  </div>
+
+  <div class="card">
+    <h3>🦠 Fact 1 — You are more bacteria than human</h3>
+    <p>Your body contains roughly <strong>37 trillion human cells</strong> — but it also hosts approximately <strong>38 trillion bacterial cells</strong>. You are, in the most literal sense, a walking ecosystem. The majority live in your gut and are essential for digestion, immunity and even mood regulation.</p>
+    <div class="fact-box wow">
+      <div class="fb-label">The Scale</div>
+      <p>If you removed every bacterial cell from your body, you would lose about <strong>200 grams</strong> — roughly the weight of a bar of chocolate. You are a habitat.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⚡ Fact 2 — Your brain generates electricity</h3>
+    <p>Your brain produces about <strong>20 watts of electrical power</strong> — enough to power a dim light bulb. This electricity is generated by neurons firing electrochemical signals. An EEG (electroencephalogram) machine detects this electrical activity and displays it as brain waves.</p>
+    <div class="fact-box blue">
+      <div class="fb-label">Bizarre Implication</div>
+      <p>You have been glowing, very faintly, your entire life. The human body emits <strong>biophotons</strong> — actual light particles — at levels 1,000 times too dim for the naked eye to see. We literally glow in the dark.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>😶 Fact 3 — Your brain cannot feel pain</h3>
+    <p>The brain has <strong>no pain receptors</strong> (nociceptors) of its own. Brain surgery can be performed on a conscious patient without them feeling anything in their brain — surgeons sometimes do this deliberately to test responses. The headaches you feel are caused by pain receptors in the <em>surrounding tissue</em>, not the brain itself.</p>
+  </div>
+
+  <div class="card">
+    <h3>🦴 Fact 4 — You have fewer bones than a baby</h3>
+    <p>Babies are born with approximately <strong>270–300 bones</strong>. Adults have <strong>206</strong>. As you grow, many bones fuse together — a process that isn't complete until your mid-20s. The kneecap (patella) doesn't fully harden from cartilage to bone until around age 3.</p>
+    <div class="fact-box green">
+      <div class="fb-label">Extra Bizarre</div>
+      <p>The <strong>hyoid</strong> bone in your throat is the only bone in the human body not connected to any other bone. It floats, anchored only by muscle and ligament.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>👁️ Fact 5 — Your eyes are always the same size</h3>
+    <p>Unlike your nose and ears, which grow throughout your life, your <strong>eyeballs do not grow</strong> from birth. The eyes you have now are almost exactly the same size as when you were born. This is why newborn babies look like they have disproportionately large eyes — they do, relative to the rest of their face.</p>
+  </div>
+
+  <div class="card">
+    <h3>🩸 Fact 6 — Your blood vessels could circle the Earth</h3>
+    <p>If you laid all the blood vessels in a human body end to end — arteries, veins, and capillaries — they would stretch for approximately <strong>100,000 kilometres</strong>. The Earth's circumference is about 40,000 km. Your blood vessels could wrap around the planet <strong>two and a half times</strong>.</p>
+  </div>
+
+  <!-- TRUE OR TOO WEIRD GAME -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🃏 True or Too Weird to be True?</h3><div class="act-tag">Game</div></div>
+    <p>Each statement below is either a genuine scientific fact or a clever fake. Can you tell which is which? Click your verdict — then read the explanation!</p>
+    <div id="ttw-l1"></div>
+    <div class="ttw-score" id="ttw-score-l1"></div>
+    <button class="btn btn-ghost btn-sm" onclick="resetTTW('l1')" style="margin-top:10px;">↺ Reset</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card">
+    <h3>❓ Quick Knowledge Check</h3>
+    <div class="quiz-q">
+      <div class="qq-text">1. Roughly how many bacterial cells does a human body contain?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qbadge">A</div>About 1 million</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qbadge">B</div>About 1 billion</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qbadge">C</div>About 38 trillion</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+    <div class="quiz-q">
+      <div class="qq-text">2. Why can brain surgery be performed on a conscious patient without them feeling pain in their brain?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qbadge">A</div>The brain releases natural painkillers during surgery</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qbadge">B</div>The brain has no pain receptors of its own</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qbadge">C</div>The brain shuts down pain signals when opened</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+    <div class="quiz-q">
+      <div class="qq-text">3. How many bones does the average adult human have?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qbadge">A</div>270–300</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qbadge">B</div>206</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qbadge">C</div>180</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO: BODY DIAGRAM ANNOTATOR -->
+  <div class="body-diagram">
+    <h4>📋 Portfolio Task — Annotated Body Diagram</h4>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;font-family:var(--font-sans);">For each body part or system, write your own surprising annotation — in your own words, not copied! Aim for one sentence that would genuinely surprise someone who doesn't know this fact.</p>
+    <div class="annotation-list">
+      <div class="annotation-row">
+        <div class="ann-num">1</div>
+        <div class="ann-label">🧠 Brain</div>
+        <textarea class="ann-field" placeholder="Surprising fact about the brain in your own words…"></textarea>
+      </div>
+      <div class="annotation-row">
+        <div class="ann-num">2</div>
+        <div class="ann-label">🦴 Bones</div>
+        <textarea class="ann-field" placeholder="Surprising fact about bones in your own words…"></textarea>
+      </div>
+      <div class="annotation-row">
+        <div class="ann-num">3</div>
+        <div class="ann-label">🩸 Blood vessels</div>
+        <textarea class="ann-field" placeholder="Surprising fact about blood vessels in your own words…"></textarea>
+      </div>
+      <div class="annotation-row">
+        <div class="ann-num">4</div>
+        <div class="ann-label">🦠 Bacteria</div>
+        <textarea class="ann-field" placeholder="Surprising fact about your body's bacteria in your own words…"></textarea>
+      </div>
+      <div class="annotation-row">
+        <div class="ann-num">5</div>
+        <div class="ann-label">👁️ Eyes</div>
+        <textarea class="ann-field" placeholder="Surprising fact about eyes in your own words…"></textarea>
+      </div>
+      <div class="annotation-row">
+        <div class="ann-num">6</div>
+        <div class="ann-label">⚡ Electricity</div>
+        <textarea class="ann-field" placeholder="Surprising fact about the body's electricity in your own words…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACT CARD OUTPUT -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🃏 Portfolio: Your Lesson 1 Fact Card</h3><div class="act-tag">Output</div></div>
+    <p>Choose ONE fact from this lesson that surprised you most. Fill in your fact card below — this becomes page 1 of your Science Curiosity Portfolio.</p>
+    <div class="fact-card-preview">
+      <div class="fcp-lesson">Lesson 1 · The Human Body</div>
+      <input type="text" style="background:transparent;border:none;border-bottom:1px dashed #c9882a;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#1a0f07;width:100%;margin-bottom:6px;" placeholder="Your fact title here…" id="fcp1-title">
+      <div class="fcp-divider"></div>
+      <textarea style="width:100%;background:transparent;border:1px dashed #c9882a;border-radius:6px;padding:8px;font-family:Georgia,serif;font-size:13px;color:#3d2b12;resize:vertical;min-height:60px;" placeholder="Explain the fact in your own words — as if telling a friend…" id="fcp1-body"></textarea>
+      <div class="fcp-why"><textarea style="width:100%;background:transparent;border:none;font-family:Georgia,serif;font-size:12px;color:#5a3a10;resize:none;min-height:40px;" placeholder="Why does this matter or why is it so surprising?"></textarea></div>
+      <div class="fcp-diagram"><textarea style="width:100%;background:transparent;border:none;font-family:Georgia,serif;font-size:12px;color:#8b5e1a;resize:none;min-height:44px;" placeholder="Describe a diagram, sketch or analogy that would help explain this fact…"></textarea></div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Personal Glossary — Lesson 1</h3><p>Define each term in your own words. Don't just copy — explain it as if to a friend.</p></div></div>
+    <div class="ws-body">
+      <div class="glossary-row"><div class="gl-term">Nociceptor</div><textarea class="gl-def" placeholder="A nociceptor is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Biophoton</div><textarea class="gl-def" placeholder="A biophoton is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Microbiome</div><textarea class="gl-def" placeholder="The microbiome is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Hyoid</div><textarea class="gl-def" placeholder="The hyoid is…"></textarea></div>
+    </div>
+  </div>
+
+  <!-- RESEARCH TASK -->
+  <div class="search-task">
+    <div class="search-task-hdr"><div class="search-num">🔍</div><h4>Research Rabbit Hole — Pick ONE body fact to go deeper</h4></div>
+    <p style="font-size:14px;color:#c8b898;line-height:1.7;margin-bottom:14px;">Choose the fact from this lesson that surprised you most. Go online and find out more about the science behind it. Use at least two sources.</p>
+    <div class="search-steps">
+      <div class="search-step"><div class="ss-num">1</div><span>Choose your fact and search for the science behind it (e.g. "how does the human microbiome work BBC" or "biophotons human body study")</span></div>
+      <div class="search-step"><div class="ss-num">2</div><span>Find two reliable sources (NHS, BBC Science, New Scientist, Nature, Scientific American)</span></div>
+      <div class="search-step"><div class="ss-num">3</div><span>Write one thing you found that wasn't in this lesson</span></div>
+    </div>
+    <div class="ws-field" style="margin-top:10px;">
+      <label>Which fact did you research?</label>
+      <input type="text" placeholder="e.g. The human microbiome">
+    </div>
+    <div class="ws-field">
+      <label>Something new you discovered</label>
+      <textarea placeholder="I found out that…"></textarea>
+    </div>
+    <div class="ws-field">
+      <label>Your source URL</label>
+      <input type="text" placeholder="https://…">
+    </div>
+  </div>
+
+  <div class="end-card">
+    <div class="end-emoji">🫀</div>
+    <h3>Lesson 1 Complete</h3>
+    <p>You now know six astonishing facts about your own body — and you've started your portfolio. Save your work and move on to physics, where things get even stranger.</p>
+    <button class="btn btn-brass" onclick="goTo('l2',getTab('l2'))">Next: Physics Breaks Your Brain →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  LESSON 2: PHYSICS
+════════════════════════════════ -->
+<div class="panel" id="panel-l2">
+
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#0c3547,#061820);" data-num="2">
+    <div class="lb-icon">⚛️</div>
+    <div class="lb-meta">
+      <div class="lb-label">Lesson 2 of 6</div>
+      <h2>Physics Breaks Your Brain</h2>
+      <p>The rules of the universe are so strange that physicists themselves struggle to believe them. Every fact in this lesson has been experimentally confirmed.</p>
+      <div class="lb-portfolio-flag">📋 Portfolio Output: Myth-Busting Explainer</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-num">1</div>Understand 5 counterintuitive physics facts</div>
+    <div class="obj-row"><div class="obj-num">2</div>Be able to explain time dilation and quantum superposition in simple terms</div>
+    <div class="obj-row"><div class="obj-num">3</div>Write a myth-busting explainer for a younger student</div>
+    <div class="obj-row"><div class="obj-num">4</div>Add 4 physics terms to your glossary</div>
+  </div>
+
+  <div class="card">
+    <h3>⏱️ Fact 1 — Time moves slower near heavy objects</h3>
+    <p>Einstein's General Theory of Relativity predicts — and we have confirmed — that <strong>gravity slows time</strong>. The closer you are to a massive object, the slower time passes for you relative to someone further away. GPS satellites have to correct for this: clocks on satellites tick <em>faster</em> than clocks on Earth because they are further from Earth's gravity. Without this correction, GPS would be inaccurate by kilometres within hours.</p>
+    <div class="fact-box wow">
+      <div class="fb-label">Real Effect</div>
+      <p>Astronaut Scott Kelly spent 340 days on the International Space Station. When he returned, he was <strong>0.01 seconds younger</strong> than his identical twin brother Mark — who had stayed on Earth. Time travel into the future is real. It just requires extreme patience.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🫸 Fact 2 — Nothing ever actually touches anything</h3>
+    <p>When you pick up a pen, your fingers don't touch it. The electrons in your fingers and the electrons in the pen repel each other due to <strong>electromagnetic force</strong>. You are always separated from everything by a tiny but non-zero gap. What we call "touching" is actually the sensation of electromagnetic repulsion. You have never, in your entire life, physically touched anything.</p>
+  </div>
+
+  <div class="card">
+    <h3>🐱 Fact 3 — A particle can be in two places at once</h3>
+    <p><strong>Quantum superposition</strong> is the phenomenon where a quantum particle exists in multiple states simultaneously — until it is observed. The famous thought experiment "Schrödinger's Cat" illustrates this: a cat in a sealed box could be simultaneously alive and dead until you open the box and look. This isn't just a thought experiment — particles genuinely behave this way, confirmed in thousands of experiments.</p>
+    <div class="fact-box blue">
+      <div class="fb-label">Real Use</div>
+      <p>Quantum computers use superposition to perform calculations using <strong>qubits</strong> that can be 0 and 1 simultaneously — making them potentially millions of times more powerful than classical computers for certain problems.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💡 Fact 4 — Light has no experience of time</h3>
+    <p>From light's own "perspective" (if it had one), <strong>no time passes at all</strong> during its journey. A photon of light emitted by a star 10 billion light-years away travels for 10 billion years by our measurement — but experiences zero time. This is a direct consequence of Special Relativity: at the speed of light, time dilation becomes infinite. Light lives in an eternal present.</p>
+  </div>
+
+  <div class="card">
+    <h3>🌌 Fact 5 — Most of the universe is invisible</h3>
+    <p>Everything we can see — every star, planet, galaxy, and atom of ordinary matter — makes up only <strong>5% of the universe</strong>. The remaining 95% is split between <strong>dark matter</strong> (27%) and <strong>dark energy</strong> (68%), neither of which we can see, touch or directly detect. We know they exist only because of their gravitational effects. We have no idea what they actually are.</p>
+  </div>
+
+  <!-- TRUE OR TOO WEIRD -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🃏 True or Too Weird to be True?</h3><div class="act-tag">Game</div></div>
+    <p>All of these sound impossible. Most are real. Can you tell which is the fake?</p>
+    <div id="ttw-l2"></div>
+    <div class="ttw-score" id="ttw-score-l2"></div>
+    <button class="btn btn-ghost btn-sm" onclick="resetTTW('l2')" style="margin-top:10px;">↺ Reset</button>
+  </div>
+
+  <!-- RANK BY WEIRDNESS -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🏆 Rank the Physics Facts by Weirdness</h3><div class="act-tag">Drag &amp; Drop</div></div>
+    <p>Drag these physics facts from <strong>1 = Slightly Weird</strong> to <strong>5 = Brain Fully Broken</strong> in your own order. There's no right answer — just justify your ranking in the reflection box below.</p>
+    <div class="rank-list" id="rank-l2"></div>
+    <div class="ws-field" style="margin-top:12px;">
+      <label>Why did you put your top choice at #5 (weirdest)?</label>
+      <textarea placeholder="I put [fact] as the weirdest because…"></textarea>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="shuffleRank('l2')" style="margin-top:8px;">↺ Shuffle</button>
+  </div>
+
+  <!-- PORTFOLIO: MYTH-BUSTING EXPLAINER -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">✍️</div><div><h3>Portfolio Task — Myth-Busting Explainer</h3><p>Write this for a Year 7 student. No jargon. Use analogies. Make them say "wait, really?"</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>Myth 1 — "You can't travel through time"</label>
+        <span class="ws-hint">Use the GPS/astronaut example to explain why this is wrong.</span>
+        <div class="starter-row">
+          <div class="s-chip" onclick="sAppend(this.nextElementSibling.nextElementSibling,'Actually, time travel IS real — ')">Actually, time travel IS real…</div>
+          <div class="s-chip" onclick="sAppend(this.nextElementSibling.nextElementSibling,'Einstein proved that gravity slows time, which means ')">Einstein proved…</div>
+        </div>
+        <textarea placeholder="Actually, time travel is real…"></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Myth 2 — "You are touching this screen right now"</label>
+        <span class="ws-hint">Explain what's actually happening at the atomic level.</span>
+        <div class="starter-row">
+          <div class="s-chip" onclick="sAppend(this.nextElementSibling.nextElementSibling,'What you call ''touching'' is actually ')">What you call touching…</div>
+          <div class="s-chip" onclick="sAppend(this.nextElementSibling.nextElementSibling,'The electrons in your fingers repel ')">The electrons…</div>
+        </div>
+        <textarea placeholder="What you call touching is actually…"></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Myth 3 — "We understand most of the universe"</label>
+        <span class="ws-hint">Use the 5% statistic to challenge this assumption.</span>
+        <div class="starter-row">
+          <div class="s-chip" onclick="sAppend(this.nextElementSibling.nextElementSibling,'Everything we can see — every star and galaxy — is only ')">Everything we can see…</div>
+        </div>
+        <textarea placeholder="Everything we can see only accounts for…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Personal Glossary — Lesson 2</h3><p>Define in your own words.</p></div></div>
+    <div class="ws-body">
+      <div class="glossary-row"><div class="gl-term">Time dilation</div><textarea class="gl-def" placeholder="Time dilation is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Superposition</div><textarea class="gl-def" placeholder="Superposition means…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Dark matter</div><textarea class="gl-def" placeholder="Dark matter is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Qubit</div><textarea class="gl-def" placeholder="A qubit is…"></textarea></div>
+    </div>
+  </div>
+
+  <!-- FACT CARD -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🃏 Portfolio: Your Lesson 2 Fact Card</h3><div class="act-tag">Output</div></div>
+    <p>Fill in your second fact card — the one physics fact that most broke your brain.</p>
+    <div class="fact-card-preview">
+      <div class="fcp-lesson">Lesson 2 · Physics</div>
+      <input type="text" style="background:transparent;border:none;border-bottom:1px dashed #c9882a;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#1a0f07;width:100%;margin-bottom:6px;" placeholder="Your fact title here…">
+      <div class="fcp-divider"></div>
+      <textarea style="width:100%;background:transparent;border:1px dashed #c9882a;border-radius:6px;padding:8px;font-family:Georgia,serif;font-size:13px;color:#3d2b12;resize:vertical;min-height:60px;" placeholder="Explain the fact in your own words…"></textarea>
+      <div class="fcp-why"><textarea style="width:100%;background:transparent;border:none;font-family:Georgia,serif;font-size:12px;color:#5a3a10;resize:none;min-height:40px;" placeholder="Why does this matter / why is it surprising?"></textarea></div>
+      <div class="fcp-diagram"><textarea style="width:100%;background:transparent;border:none;font-family:Georgia,serif;font-size:12px;color:#8b5e1a;resize:none;min-height:44px;" placeholder="Describe an analogy or mental image that helps explain this…"></textarea></div>
+    </div>
+  </div>
+
+  <!-- RESEARCH TASK -->
+  <div class="search-task">
+    <div class="search-task-hdr"><div class="search-num">🔍</div><h4>Research Rabbit Hole — Go deeper into quantum physics</h4></div>
+    <p style="font-size:14px;color:#c8b898;line-height:1.7;margin-bottom:14px;">Search for the famous "double-slit experiment" — one of the most mind-bending experiments in all of physics. Watch a short video or read an article and summarise what happens.</p>
+    <div class="search-steps">
+      <div class="search-step"><div class="ss-num">1</div><span>Search: <strong>"double slit experiment explained simply"</strong> — look for a video or BBC/New Scientist article</span></div>
+      <div class="search-step"><div class="ss-num">2</div><span>Watch/read and answer the questions below in your own words</span></div>
+    </div>
+    <div class="ws-field" style="margin-top:10px;">
+      <label>What happens in the double-slit experiment?</label>
+      <textarea placeholder="When scientists fire electrons through two slits…"></textarea>
+    </div>
+    <div class="ws-field">
+      <label>Why is the result so strange?</label>
+      <textarea placeholder="The weird part is that…"></textarea>
+    </div>
+    <div class="ws-field">
+      <label>Source URL</label>
+      <input type="text" placeholder="https://…">
+    </div>
+  </div>
+
+  <div class="end-card">
+    <div class="end-emoji">⚛️</div>
+    <h3>Lesson 2 Complete</h3>
+    <p>Your myth-busting explainer is a key portfolio piece. Next — the animal kingdom, where evolution has produced things stranger than any physicist.</p>
+    <button class="btn btn-brass" onclick="goTo('l3',getTab('l3'))">Next: Animals Doing the Impossible →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  LESSON 3: ANIMALS
+════════════════════════════════ -->
+<div class="panel" id="panel-l3">
+
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#14532d,#052e16);" data-num="3">
+    <div class="lb-icon">🦑</div>
+    <div class="lb-meta">
+      <div class="lb-label">Lesson 3 of 6</div>
+      <h2>Animals Doing the Impossible</h2>
+      <p>Evolution has had 3.8 billion years to experiment. The results include animals that survive in space, see more colours than any other creature, and pass grudges down to their children.</p>
+      <div class="lb-portfolio-flag">📋 Portfolio Output: Top Trumps Animal Card</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-num">1</div>Know 5 extraordinary animal abilities and the science behind them</div>
+    <div class="obj-row"><div class="obj-num">2</div>Research one animal of your choice in depth</div>
+    <div class="obj-row"><div class="obj-num">3</div>Design a Top Trumps animal card for your portfolio</div>
+    <div class="obj-row"><div class="obj-num">4</div>Add 4 new biology terms to your glossary</div>
+  </div>
+
+  <div class="card">
+    <h3>🐻 Fact 1 — Tardigrades can survive in outer space</h3>
+    <p><strong>Tardigrades</strong> (also called water bears) are microscopic animals about 0.5mm long. They can survive: temperatures from −272°C to +150°C, pressures 6× deeper than the Marianas Trench, radiation 1,000× lethal to humans, and the vacuum of outer space. In 2007, European scientists exposed thousands of tardigrades to open space on a satellite — most survived. They do this by entering a state called <strong>cryptobiosis</strong>, where they essentially pause all biological processes.</p>
+    <div class="fact-box green">
+      <div class="fb-label">The Scale of Toughness</div>
+      <p>Tardigrades have survived all five of Earth's mass extinction events. They will almost certainly outlive humans. They may be the last living things on Earth when the Sun eventually expands and swallows the planet.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🦐 Fact 2 — Mantis shrimp see 16 colour channels</h3>
+    <p>Humans see colour using <strong>3 types of photoreceptors</strong> (red, green, blue). Most birds have 4. The mantis shrimp has <strong>16</strong>. They can see ultraviolet, infrared, and polarised light invisible to all other known animals. Their punch — used to break open crab shells — accelerates faster than a speeding bullet and hits with the force of a .22 calibre bullet. The shockwave alone can stun prey.</p>
+  </div>
+
+  <div class="card">
+    <h3>🐦 Fact 3 — Crows hold grudges and teach them to their children</h3>
+    <p>Researchers at the University of Washington wore masks and captured crows on campus. The captured crows began dive-bombing those specific masked faces — and <em>only</em> those faces — for years. More remarkably, they <strong>taught their chicks</strong> to mob the same masks, even though the chicks had never encountered the original capturers. Crows have demonstrated memory, pattern recognition, tool use, and now inter-generational cultural transmission of grudges.</p>
+    <div class="fact-box wow">
+      <div class="fb-label">Further Evidence</div>
+      <p>In Japan, crows have been observed dropping hard nuts onto zebra crossings, waiting for cars to crack them, then waiting for the green light before collecting the food. They are using <strong>traffic infrastructure as a tool</strong>.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🐙 Fact 4 — Octopuses have three hearts and blue blood</h3>
+    <p>Octopuses have <strong>three hearts</strong>: two pump blood to their gills; one pumps it to the body. When an octopus swims, the main heart stops — which is why they prefer crawling. Their blood is blue because it uses <strong>haemocyanin</strong> (copper-based) instead of haemoglobin (iron-based) to carry oxygen. Haemocyanin is better at delivering oxygen in cold, low-oxygen environments. Two-thirds of an octopus's neurons are in its arms — each arm can act semi-independently.</p>
+  </div>
+
+  <div class="card">
+    <h3>🐝 Fact 5 — Bees can recognise human faces</h3>
+    <p>Bees can be trained to recognise individual human faces and remember them for at least two days. This is remarkable because bees have a brain the size of a sesame seed with about <strong>one million neurons</strong> (humans have 86 billion). They use a technique called <em>configural processing</em> — the same technique humans use — assembling facial features into a whole pattern rather than processing each feature separately.</p>
+  </div>
+
+  <!-- TRUE OR TOO WEIRD -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🃏 True or Too Weird to be True?</h3><div class="act-tag">Game</div></div>
+    <div id="ttw-l3"></div>
+    <div class="ttw-score" id="ttw-score-l3"></div>
+    <button class="btn btn-ghost btn-sm" onclick="resetTTW('l3')" style="margin-top:10px;">↺ Reset</button>
+  </div>
+
+  <!-- PORTFOLIO: TOP TRUMPS CARD -->
+  <div class="top-trumps">
+    <div class="tt-header">
+      <span style="font-size:28px;">🃏</span>
+      <input class="tt-title-input" placeholder="Animal Name — e.g. Mantis Shrimp">
+    </div>
+    <div class="tt-body">
+      <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:14px;font-family:var(--font-sans);">Research your chosen animal and fill in its stats. Higher = better/more extreme. Score out of 10.</p>
+      <div class="tt-stat-row">
+        <div class="tt-stat-label">Speed (max)</div>
+        <input class="tt-stat-input" placeholder="e.g. 80km/h" oninput="updateTTBar(this)">
+        <div class="tt-score-bar"><div class="tt-score-fill" style="width:50%"></div></div>
+      </div>
+      <div class="tt-stat-row">
+        <div class="tt-stat-label">Strength</div>
+        <input class="tt-stat-input" placeholder="e.g. 9/10" oninput="updateTTBar(this)">
+        <div class="tt-score-bar"><div class="tt-score-fill" style="width:50%"></div></div>
+      </div>
+      <div class="tt-stat-row">
+        <div class="tt-stat-label">Survival rating</div>
+        <input class="tt-stat-input" placeholder="e.g. 10/10" oninput="updateTTBar(this)">
+        <div class="tt-score-bar"><div class="tt-score-fill" style="width:50%"></div></div>
+      </div>
+      <div class="tt-stat-row">
+        <div class="tt-stat-label">Intelligence</div>
+        <input class="tt-stat-input" placeholder="e.g. 7/10" oninput="updateTTBar(this)">
+        <div class="tt-score-bar"><div class="tt-score-fill" style="width:50%"></div></div>
+      </div>
+      <div class="tt-stat-row">
+        <div class="tt-stat-label">Weirdness 🤯</div>
+        <input class="tt-stat-input" placeholder="e.g. 11/10" oninput="updateTTBar(this)">
+        <div class="tt-score-bar"><div class="tt-score-fill" style="width:50%"></div></div>
+      </div>
+      <p style="font-size:11px;color:rgba(255,255,255,0.4);margin:10px 0 4px;font-family:var(--font-mono);letter-spacing:1px;text-transform:uppercase;">Most astonishing fact</p>
+      <textarea class="tt-wow-field" placeholder="The most incredible thing about this animal is…"></textarea>
+      <p style="font-size:11px;color:rgba(255,255,255,0.4);margin:10px 0 4px;font-family:var(--font-mono);letter-spacing:1px;text-transform:uppercase;">Sources used</p>
+      <input style="width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(45,122,58,0.3);border-radius:6px;padding:7px 10px;font-family:var(--font-sans);font-size:12px;color:rgba(255,255,255,0.6);" placeholder="e.g. BBC Nature, National Geographic, New Scientist">
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Personal Glossary — Lesson 3</h3></div></div>
+    <div class="ws-body">
+      <div class="glossary-row"><div class="gl-term">Cryptobiosis</div><textarea class="gl-def" placeholder="Cryptobiosis is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Photoreceptor</div><textarea class="gl-def" placeholder="A photoreceptor is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Haemocyanin</div><textarea class="gl-def" placeholder="Haemocyanin is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Configural processing</div><textarea class="gl-def" placeholder="Configural processing means…"></textarea></div>
+    </div>
+  </div>
+
+  <!-- RESEARCH + FACT CARD -->
+  <div class="search-task">
+    <div class="search-task-hdr"><div class="search-num">🔍</div><h4>Research Rabbit Hole — Find the most extreme animal adaptation</h4></div>
+    <p style="font-size:14px;color:#c8b898;line-height:1.7;margin-bottom:14px;">Search for an animal adaptation that wasn't covered in this lesson — something that seems physically impossible. Research it and report back.</p>
+    <div class="search-steps">
+      <div class="search-step"><div class="ss-num">1</div><span>Search: <strong>"most extreme animal adaptation science"</strong> or <strong>"impossible animal abilities BBC"</strong></span></div>
+      <div class="search-step"><div class="ss-num">2</div><span>Choose one that genuinely surprises you. Find 2 sources.</span></div>
+    </div>
+    <div class="ws-field" style="margin-top:10px;">
+      <label>Animal and adaptation</label>
+      <input type="text" placeholder="e.g. Pistol shrimp — creates plasma hotter than the surface of the Sun with its claw snap">
+    </div>
+    <div class="ws-field">
+      <label>Explain how it works</label>
+      <textarea placeholder="The way this works is…"></textarea>
+    </div>
+    <div class="ws-field">
+      <label>Source URL</label>
+      <input type="text" placeholder="https://…">
+    </div>
+  </div>
+
+  <div class="activity">
+    <div class="act-hdr"><h3>🃏 Portfolio: Your Lesson 3 Fact Card</h3><div class="act-tag">Output</div></div>
+    <div class="fact-card-preview">
+      <div class="fcp-lesson">Lesson 3 · Animals</div>
+      <input type="text" style="background:transparent;border:none;border-bottom:1px dashed #c9882a;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#1a0f07;width:100%;margin-bottom:6px;" placeholder="Your fact title here…">
+      <div class="fcp-divider"></div>
+      <textarea style="width:100%;background:transparent;border:1px dashed #c9882a;border-radius:6px;padding:8px;font-family:Georgia,serif;font-size:13px;color:#3d2b12;resize:vertical;min-height:60px;" placeholder="Explain the fact in your own words…"></textarea>
+      <div class="fcp-why"><textarea style="width:100%;background:transparent;border:none;font-family:Georgia,serif;font-size:12px;color:#5a3a10;resize:none;min-height:40px;" placeholder="Why does this matter?"></textarea></div>
+      <div class="fcp-diagram"><textarea style="width:100%;background:transparent;border:none;font-family:Georgia,serif;font-size:12px;color:#8b5e1a;resize:none;min-height:44px;" placeholder="Describe how you would draw this…"></textarea></div>
+    </div>
+  </div>
+
+  <div class="end-card">
+    <div class="end-emoji">🦑</div>
+    <h3>Lesson 3 Complete</h3>
+    <p>Your Top Trumps card is your most creative portfolio piece so far. Next — history, where real events are more bizarre than any fiction.</p>
+    <button class="btn btn-brass" onclick="goTo('l4',getTab('l4'))">Next: History's Strangest True Stories →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  LESSON 4: STRANGE HISTORY
+════════════════════════════════ -->
+<div class="panel" id="panel-l4">
+
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#78350f,#1f1408);" data-num="4">
+    <div class="lb-icon">📜</div>
+    <div class="lb-meta">
+      <div class="lb-label">Lesson 4 of 6</div>
+      <h2>History's Strangest True Stories</h2>
+      <p>History books filter out the bizarre. These events happened exactly as described — and none of them make it into standard history lessons.</p>
+      <div class="lb-portfolio-flag">📋 Portfolio Output: Newspaper Front Page</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-num">1</div>Know 4 genuinely bizarre historical events and their causes</div>
+    <div class="obj-row"><div class="obj-num">2</div>Analyse what each event reveals about history and human behaviour</div>
+    <div class="obj-row"><div class="obj-num">3</div>Write a newspaper front page covering one event</div>
+    <div class="obj-row"><div class="obj-num">4</div>Add 4 historical/scientific terms to your glossary</div>
+  </div>
+
+  <div class="card">
+    <h3>🍯 Event 1 — The Great Molasses Flood (Boston, 1919)</h3>
+    <p>On 15 January 1919, a <strong>14.6-metre tall steel tank containing 8.7 million litres of molasses</strong> burst in Boston's North End. A wave of molasses up to 4.5 metres high travelled at 56 km/h through the streets. It killed 21 people, injured 150, and demolished buildings and an elevated railway structure. Rescue workers, horses and dogs were trapped in the viscous flood. The area reportedly smelled of molasses on hot summer days for decades.</p>
+    <div class="fact-box wow">
+      <div class="fb-label">The Science</div>
+      <p>Molasses at cold temperatures is very thick (high viscosity). As temperatures rose suddenly that day, it became thinner and flowed rapidly. The tank had been filling beyond its design capacity for years and had known structural weaknesses. Corporate negligence caused a disaster that shaped American industrial safety law.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💃 Event 2 — The Dancing Plague of 1518 (Strasbourg)</h3>
+    <p>In July 1518, a woman named Frau Troffea began dancing in the streets of Strasbourg and couldn't stop. Within a week, <strong>34 people had joined her</strong>. Within a month, there were approximately 400 involuntary dancers. Some danced until they collapsed from exhaustion, heart attacks or strokes. The authorities, baffled, hired musicians to encourage the dancing — thinking it would pass faster. Historians believe it was a case of <strong>mass psychogenic illness</strong> (mass hysteria), triggered by extreme stress and famine in the region.</p>
+  </div>
+
+  <div class="card">
+    <h3>💣 Event 3 — The USA accidentally dropped nuclear bombs on itself (multiple times)</h3>
+    <p>Between 1950 and 1968, the United States accidentally dropped or nearly detonated nuclear weapons on American soil at least <strong>32 times</strong>. The most famous: in 1961, a B-52 broke apart over Goldsboro, North Carolina, releasing two 3.8-megaton nuclear bombs (each 250× more powerful than Hiroshima). One of them went through <strong>five of its six safety mechanisms</strong> before being recovered. A single switch prevented detonation. A later report, declassified in 2013, confirmed the bomb "came close to detonating."</p>
+    <div class="fact-box alert">
+      <div class="fb-label">Context</div>
+      <p>The concept of a nuclear accident is known as a "<strong>broken arrow</strong>" event in US military terminology. These incidents shaped the development of modern nuclear weapon safety systems, including the Permissive Action Link (PAL) — electronic locks preventing unauthorised or accidental detonation.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🐦 Event 4 — The Great Emu War (Australia, 1932)</h3>
+    <p>In 1932, the Australian government deployed soldiers with <strong>two Lewis guns and 10,000 rounds of ammunition</strong> to cull approximately 20,000 emus that were destroying wheat crops in Western Australia. The campaign failed almost completely. Emus scattered into small groups that were hard to target, and the Lewis guns repeatedly jammed. The commanding officer, Major G.P.W. Meredith, eventually withdrew. He reportedly commented: <em>"If we had a military division with the bullet-carrying capacity of these birds it would face any army in the world. They could face machine guns with the invulnerability of tanks."</em> The emus won.</p>
+  </div>
+
+  <!-- TRUE OR TOO WEIRD -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🃏 True or Too Weird to be True?</h3><div class="act-tag">Game</div></div>
+    <div id="ttw-l4"></div>
+    <div class="ttw-score" id="ttw-score-l4"></div>
+    <button class="btn btn-ghost btn-sm" onclick="resetTTW('l4')" style="margin-top:10px;">↺ Reset</button>
+  </div>
+
+  <!-- PORTFOLIO: NEWSPAPER FRONT PAGE -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📰</div><div><h3>Portfolio Task — Newspaper Front Page</h3><p>Choose ONE event from this lesson. Write a newspaper front page as if you are a journalist who was there.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>Which event are you covering?</label>
+        <input type="text" placeholder="e.g. The Great Molasses Flood">
+      </div>
+    </div>
+  </div>
+
+  <div class="newspaper">
+    <div class="np-masthead">
+      <input class="np-masthead-input" placeholder="THE BOSTON CHRONICLE">
+      <div class="np-date" id="np-date-l4"></div>
+    </div>
+    <div class="np-body">
+      <div>
+        <div class="np-section-label">Headline</div>
+        <textarea class="np-headline-input" placeholder="DISASTER STRIKES NORTH END AS…" rows="2"></textarea>
+        <div class="np-section-label">Opening paragraph — Who? What? Where? When?</div>
+        <textarea class="np-textarea" rows="4" placeholder="A catastrophic [what] occurred in [where] on [date], leaving [impact]…"></textarea>
+        <div class="np-section-label">What caused it? (the science or history)</div>
+        <textarea class="np-textarea" rows="3" placeholder="Investigators have determined that the cause was…"></textarea>
+        <div class="np-section-label">Eyewitness quote (invent a fictional witness)</div>
+        <textarea class="np-textarea" rows="2" placeholder='"I couldn't believe what I was seeing," said [name], who was…'></textarea>
+      </div>
+      <div class="np-sidebar">
+        <div class="np-section-label">Key Facts Box</div>
+        <textarea class="np-textarea" rows="3" placeholder="• Date:&#10;• Location:&#10;• Casualties:&#10;• Cause:"></textarea>
+        <div class="np-section-label">What changed as a result?</div>
+        <textarea class="np-textarea" rows="4" placeholder="As a direct result of this event, laws/procedures were changed because…"></textarea>
+        <div class="np-section-label">Your verdict — could this happen today?</div>
+        <textarea class="np-textarea" rows="3" placeholder="I think this could/couldn't happen today because…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Personal Glossary — Lesson 4</h3></div></div>
+    <div class="ws-body">
+      <div class="glossary-row"><div class="gl-term">Mass hysteria</div><textarea class="gl-def" placeholder="Mass hysteria is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Viscosity</div><textarea class="gl-def" placeholder="Viscosity is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Broken arrow</div><textarea class="gl-def" placeholder="A broken arrow event is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Permissive Action Link</div><textarea class="gl-def" placeholder="A PAL is…"></textarea></div>
+    </div>
+  </div>
+
+  <div class="activity">
+    <div class="act-hdr"><h3>🃏 Portfolio: Your Lesson 4 Fact Card</h3><div class="act-tag">Output</div></div>
+    <div class="fact-card-preview">
+      <div class="fcp-lesson">Lesson 4 · Strange History</div>
+      <input type="text" style="background:transparent;border:none;border-bottom:1px dashed #c9882a;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#1a0f07;width:100%;margin-bottom:6px;" placeholder="Your fact title here…">
+      <div class="fcp-divider"></div>
+      <textarea style="width:100%;background:transparent;border:1px dashed #c9882a;border-radius:6px;padding:8px;font-family:Georgia,serif;font-size:13px;color:#3d2b12;resize:vertical;min-height:60px;" placeholder="Explain the event in your own words…"></textarea>
+      <div class="fcp-why"><textarea style="width:100%;background:transparent;border:none;font-family:Georgia,serif;font-size:12px;color:#5a3a10;resize:none;min-height:40px;" placeholder="What does this event reveal about human behaviour or history?"></textarea></div>
+      <div class="fcp-diagram"><textarea style="width:100%;background:transparent;border:none;font-family:Georgia,serif;font-size:12px;color:#8b5e1a;resize:none;min-height:44px;" placeholder="Describe a scene from the event…"></textarea></div>
+    </div>
+  </div>
+
+  <div class="end-card">
+    <div class="end-emoji">📜</div>
+    <h3>Lesson 4 Complete</h3>
+    <p>Your newspaper front page is the most creative portfolio piece yet. Next — mathematics, where the numbers themselves refuse to behave.</p>
+    <button class="btn btn-brass" onclick="goTo('l5',getTab('l5'))">Next: Mathematics That Breaks Intuition →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  LESSON 5: MATHEMATICS
+════════════════════════════════ -->
+<div class="panel" id="panel-l5">
+
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#3b0764,#120b1f);" data-num="5">
+    <div class="lb-icon">∞</div>
+    <div class="lb-meta">
+      <div class="lb-label">Lesson 5 of 6</div>
+      <h2>Mathematics That Breaks Intuition</h2>
+      <p>Mathematics is brutally, provably true — which makes it all the more extraordinary when it produces results your brain refuses to accept.</p>
+      <div class="lb-portfolio-flag">📋 Portfolio Output: "Convince Me" Persuasive Paragraph</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-num">1</div>Understand the Birthday Problem and be able to explain why it works</div>
+    <div class="obj-row"><div class="obj-num">2</div>Understand that infinity comes in different sizes</div>
+    <div class="obj-row"><div class="obj-num">3</div>Write a "convince me" paragraph proving a counterintuitive maths fact</div>
+    <div class="obj-row"><div class="obj-num">4</div>Add 4 mathematical terms to your glossary</div>
+  </div>
+
+  <div class="card">
+    <h3>🎂 Fact 1 — The Birthday Problem</h3>
+    <p>How many people do you need in a room before there's a 50% chance two of them share a birthday? Most people guess around 183 (half of 365). The real answer is <strong>just 23</strong>. With 70 people, the probability is 99.9%.</p>
+    <p>Why? Because we don't need a specific match — we need <em>any</em> match. With 23 people, there are <strong>253 possible pairs</strong> of people. Each pair has a small chance of sharing a birthday. The cumulative probability of at least one match becomes surprisingly high, surprisingly quickly.</p>
+    <div class="fact-box wow">
+      <div class="fb-label">Try It</div>
+      <p>How many people are in your school year? Almost certainly enough for multiple shared birthdays. The intuition that this seems unlikely is exactly what makes it such a powerful example of how badly our brains handle probability.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>∞ Fact 2 — Infinity comes in different sizes</h3>
+    <p>There are infinitely many whole numbers: 1, 2, 3, 4… There are also infinitely many decimal numbers between just 0 and 1. But the German mathematician <strong>Georg Cantor</strong> proved in 1874 that these two infinities are <em>different sizes</em>. The infinity of decimals is provably, mathematically <strong>larger</strong> than the infinity of whole numbers. There is no way to match them one-for-one. Mathematicians call these different "sizes" of infinity <strong>cardinalities</strong>.</p>
+    <div class="fact-box blue">
+      <div class="fb-label">Cantor's Diagonal Argument (simplified)</div>
+      <p>Imagine listing all decimal numbers. Cantor showed you can always construct a new decimal number that isn't on your list — no matter how long the list. This proves the decimals can never be fully listed. They are uncountably infinite, while the whole numbers are only countably infinite.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🏨 Fact 3 — Hilbert's Hotel: a hotel with infinite rooms that is always full</h3>
+    <p>Imagine a hotel with infinitely many rooms, all occupied. A new guest arrives. Can the hotel accommodate them? Yes — move every guest from room <em>n</em> to room <em>n+1</em>. Room 1 is now free. What if a bus with infinitely many new guests arrives? Move every guest from room <em>n</em> to room <em>2n</em>. All the odd-numbered rooms are now free — infinitely many empty rooms. Infinity + 1 = Infinity. Infinity × 2 = Infinity. This isn't a paradox — it's how infinity actually works.</p>
+  </div>
+
+  <div class="card">
+    <h3>🃏 Fact 4 — The Monty Hall Problem</h3>
+    <p>You are on a game show. Behind one of three doors is a car; behind the others, goats. You pick door 1. The host (who knows what's behind each door) opens door 3 to reveal a goat. He offers you the chance to switch to door 2. Should you switch? Most people say it doesn't matter — 50/50. <strong>They are wrong.</strong> Switching gives you a <strong>2/3 chance</strong> of winning. Sticking gives you 1/3. This was published in a newspaper in 1990 and caused enormous controversy — even professional mathematicians wrote in to say it was wrong. It isn't.</p>
+    <div class="fact-box green">
+      <div class="fb-label">Why switching wins</div>
+      <p>When you first chose, you had a 1/3 chance of being right. That means there was a 2/3 chance the car was behind one of the other two doors. The host's action doesn't change your original odds — it concentrates the 2/3 probability onto the single remaining unchosen door. Switching harvests that 2/3 probability.</p>
+    </div>
+  </div>
+
+  <!-- TRUE OR TOO WEIRD -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🃏 True or Too Weird to be True?</h3><div class="act-tag">Game</div></div>
+    <div id="ttw-l5"></div>
+    <div class="ttw-score" id="ttw-score-l5"></div>
+    <button class="btn btn-ghost btn-sm" onclick="resetTTW('l5')" style="margin-top:10px;">↺ Reset</button>
+  </div>
+
+  <!-- PORTFOLIO: CONVINCE ME -->
+  <div class="convince-box">
+    <h4>📋 Portfolio Task — The "Convince Me" Paragraph</h4>
+    <p style="font-size:14px;color:#c8b898;line-height:1.7;margin-bottom:14px;">Your friend says: <em>"That birthday thing can't be right — 23 people is nowhere near enough."</em> Write a paragraph that convinces them. You must include a worked example with real numbers. No jargon. Plain English only.</p>
+    <div class="cb-claim">"There is NO WAY that only 23 people gives you a 50% chance of a shared birthday. That makes absolutely no sense."</div>
+    <div class="ws-field">
+      <div class="starter-row">
+        <div class="s-chip" onclick="sAppend(this.nextElementSibling,'I know it sounds wrong, but think about it this way: ')">I know it sounds wrong…</div>
+        <div class="s-chip" onclick="sAppend(this.nextElementSibling,'The trick is that we're not looking for a specific birthday — we're looking for ')">The trick is…</div>
+        <div class="s-chip" onclick="sAppend(this.nextElementSibling,'With 23 people, there are 253 different pairs of people. Each pair has a small chance of ')">With 23 people…</div>
+        <div class="s-chip" onclick="sAppend(this.nextElementSibling,'Your brain assumes we need half of 365, but actually ')">Your brain assumes…</div>
+      </div>
+      <textarea rows="5" placeholder="I know it sounds impossible, but here's why 23 is enough…"></textarea>
+    </div>
+  </div>
+
+  <div class="convince-box" style="margin-top:14px;">
+    <h4>💬 Now convince a sceptic about the Monty Hall Problem</h4>
+    <div class="cb-claim">"It doesn't matter if you switch or not. It's 50/50 once one door is open — obviously."</div>
+    <div class="ws-field">
+      <div class="starter-row">
+        <div class="s-chip" onclick="sAppend(this.nextElementSibling,'This is one of the most famous mistakes in probability. Here's why you're wrong: ')">Here's why that's wrong…</div>
+        <div class="s-chip" onclick="sAppend(this.nextElementSibling,'When you first chose, your odds were 1/3. That means ')">When you first chose…</div>
+      </div>
+      <textarea rows="5" placeholder="Your instinct says 50/50, but here's the mathematical proof that switching wins 2/3 of the time…"></textarea>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Personal Glossary — Lesson 5</h3></div></div>
+    <div class="ws-body">
+      <div class="glossary-row"><div class="gl-term">Probability</div><textarea class="gl-def" placeholder="Probability is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Cardinality</div><textarea class="gl-def" placeholder="Cardinality means…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Countable infinity</div><textarea class="gl-def" placeholder="Countable infinity is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Counterintuitive</div><textarea class="gl-def" placeholder="Something is counterintuitive when…"></textarea></div>
+    </div>
+  </div>
+
+  <div class="activity">
+    <div class="act-hdr"><h3>🃏 Portfolio: Your Lesson 5 Fact Card</h3><div class="act-tag">Output</div></div>
+    <div class="fact-card-preview">
+      <div class="fcp-lesson">Lesson 5 · Mathematics</div>
+      <input type="text" style="background:transparent;border:none;border-bottom:1px dashed #c9882a;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#1a0f07;width:100%;margin-bottom:6px;" placeholder="Your fact title here…">
+      <div class="fcp-divider"></div>
+      <textarea style="width:100%;background:transparent;border:1px dashed #c9882a;border-radius:6px;padding:8px;font-family:Georgia,serif;font-size:13px;color:#3d2b12;resize:vertical;min-height:60px;" placeholder="Explain the mathematical fact in plain English…"></textarea>
+      <div class="fcp-why"><textarea style="width:100%;background:transparent;border:none;font-family:Georgia,serif;font-size:12px;color:#5a3a10;resize:none;min-height:40px;" placeholder="Why does the answer feel so wrong?"></textarea></div>
+      <div class="fcp-diagram"><textarea style="width:100%;background:transparent;border:none;font-family:Georgia,serif;font-size:12px;color:#8b5e1a;resize:none;min-height:44px;" placeholder="A worked example or diagram that makes it click…"></textarea></div>
+    </div>
+  </div>
+
+  <div class="end-card">
+    <div class="end-emoji">∞</div>
+    <h3>Lesson 5 Complete</h3>
+    <p>Your "Convince Me" paragraphs are the most intellectually demanding pieces in your portfolio. One lesson left — and the universe has saved its best for last.</p>
+    <button class="btn btn-brass" onclick="goTo('l6',getTab('l6'))">Next: Space — The Universe Is Weirder Than Fiction →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  LESSON 6: SPACE
+════════════════════════════════ -->
+<div class="panel" id="panel-l6">
+
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#0c1e3d,#05101f);" data-num="6">
+    <div class="lb-icon">🪐</div>
+    <div class="lb-meta">
+      <div class="lb-label">Lesson 6 of 6</div>
+      <h2>Space — The Universe Is Weirder Than Fiction</h2>
+      <p>The scale, strangeness and silence of space makes everything in the previous five lessons seem modest by comparison.</p>
+      <div class="lb-portfolio-flag">📋 Portfolio Output: Planetary Mission Briefing</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-num">1</div>Know 6 extraordinary facts about space and the cosmos</div>
+    <div class="obj-row"><div class="obj-num">2</div>Research a real planet or moon in detail</div>
+    <div class="obj-row"><div class="obj-num">3</div>Write a planetary mission briefing for your portfolio</div>
+    <div class="obj-row"><div class="obj-num">4</div>Complete your glossary and reflect on the full unit</div>
+  </div>
+
+  <div class="card">
+    <h3>💎 Fact 1 — There is a planet made mostly of diamond</h3>
+    <p><strong>55 Cancri e</strong> is an exoplanet approximately twice the size of Earth, orbiting a star 40 light-years away. It is so rich in carbon, at such extreme pressures and temperatures, that scientists believe its interior may be largely composed of <strong>diamond</strong>. The surface temperature is approximately 2,400°C. The "diamond" layer may be around 8,000 km deep. The planet's entire mass of diamond would be worth approximately $26.9 nonillion — far more than the entire global economy.</p>
+  </div>
+
+  <div class="card">
+    <h3>🌅 Fact 2 — A day on Venus is longer than its year</h3>
+    <p>Venus rotates so slowly on its axis that it takes <strong>243 Earth days</strong> to complete one rotation (one Venusian day). But it only takes <strong>225 Earth days</strong> to orbit the Sun (one Venusian year). Venus also rotates <em>backwards</em> compared to most planets — on Venus, the Sun rises in the west and sets in the east. Its surface temperature is 465°C — hotter than Mercury, which is twice as close to the Sun — because its thick CO₂ atmosphere traps heat in a runaway greenhouse effect.</p>
+  </div>
+
+  <div class="card">
+    <h3>⭐ Fact 3 — You are made of dead stars</h3>
+    <p>Every atom of carbon in your body, every atom of oxygen in the water you drink, every atom of iron in your blood — was forged inside a <strong>dying star</strong>. The Big Bang only produced hydrogen and helium. Heavier elements were created inside stellar cores over billions of years through nuclear fusion. When those stars exploded in <strong>supernovae</strong>, they scattered those elements across the universe. Eventually they formed new stars, planets, and — on at least one of them — you.</p>
+    <div class="fact-box wow">
+      <div class="fb-label">Carl Sagan</div>
+      <p>"The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of starstuff."</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔇 Fact 4 — The universe is mostly silence and void</h3>
+    <p>If you removed all the empty space from every atom in every human being on Earth, all 8 billion of us would fit in a <strong>sugar cube</strong>. Atoms are almost entirely empty space. The nearest star to our Sun (Proxima Centauri) is 4.2 light-years away — approximately <strong>40 trillion kilometres</strong>. If the Sun were the size of an orange on a table in London, Proxima Centauri would be another orange in Berlin. Between them: nothing.</p>
+  </div>
+
+  <div class="card">
+    <h3>🕳️ Fact 5 — Black holes can sing</h3>
+    <p>In 2003, NASA's Chandra X-ray Observatory detected pressure waves emanating from a supermassive black hole at the centre of the Perseus galaxy cluster, 250 million light-years away. These pressure waves are sound — but at a frequency <strong>57 octaves below middle C</strong>. That is a million billion times lower than the lowest note audible to human hearing. The universe's deepest note has been playing for over a billion years.</p>
+  </div>
+
+  <div class="card">
+    <h3>🌍 Fact 6 — We have already sent a message to alien civilisations</h3>
+    <p>The <strong>Voyager 1</strong> spacecraft, launched in 1977, is now over 23 billion kilometres from Earth — the furthest any human-made object has ever travelled. It carries a <strong>Golden Record</strong> containing sounds and images of Earth, greetings in 55 languages, and 90 minutes of music. It is currently travelling at 61,000 km/h. It will reach the nearest star system in approximately 70,000 years. It is, technically, our first diplomatic mission to the universe.</p>
+  </div>
+
+  <!-- TRUE OR TOO WEIRD -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🃏 True or Too Weird to be True?</h3><div class="act-tag">Game</div></div>
+    <div id="ttw-l6"></div>
+    <div class="ttw-score" id="ttw-score-l6"></div>
+    <button class="btn btn-ghost btn-sm" onclick="resetTTW('l6')" style="margin-top:10px;">↺ Reset</button>
+  </div>
+
+  <!-- PORTFOLIO: MISSION BRIEFING -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">🚀</div><div><h3>Portfolio Task — Planetary Mission Briefing</h3><p>Choose a real planet or moon. Research it and fill in your mission brief. This is the final and most substantial portfolio piece.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>Choose your destination</label>
+        <div class="starter-row">
+          <div class="s-chip" onclick="sAppend(document.getElementById('dest-input'),'Europa (moon of Jupiter)')">Europa</div>
+          <div class="s-chip" onclick="sAppend(document.getElementById('dest-input'),'Titan (moon of Saturn)')">Titan</div>
+          <div class="s-chip" onclick="sAppend(document.getElementById('dest-input'),'Mars')">Mars</div>
+          <div class="s-chip" onclick="sAppend(document.getElementById('dest-input'),'Venus')">Venus</div>
+          <div class="s-chip" onclick="sAppend(document.getElementById('dest-input'),'Enceladus (moon of Saturn)')">Enceladus</div>
+          <div class="s-chip" onclick="sAppend(document.getElementById('dest-input'),'55 Cancri e')">55 Cancri e</div>
+        </div>
+        <input type="text" id="dest-input" placeholder="Type your destination or click a suggestion above">
+      </div>
+    </div>
+  </div>
+
+  <div class="mission-brief">
+    <div class="mb-header">
+      <span style="font-size:22px;">🛸</span>
+      <input class="mb-title-input" placeholder="MISSION BRIEFING: [DESTINATION NAME]">
+    </div>
+    <div class="mb-body">
+      <div>
+        <div class="mb-section-label">📍 Basic facts</div>
+        <textarea class="mb-textarea" rows="3" placeholder="Distance from Earth:&#10;Size compared to Earth:&#10;Day length / Year length:"></textarea>
+      </div>
+      <div>
+        <div class="mb-section-label">🌡️ Surface conditions</div>
+        <textarea class="mb-textarea" rows="3" placeholder="Temperature range:&#10;Atmosphere (if any):&#10;Gravity compared to Earth:"></textarea>
+      </div>
+      <div class="mb-full mb-danger">
+        <div class="mb-section-label">⚠️ Top 3 survival threats</div>
+        <textarea class="mb-textarea" rows="3" placeholder="1. [Biggest threat and why]&#10;2. [Second threat]&#10;3. [Third threat]"></textarea>
+      </div>
+      <div>
+        <div class="mb-section-label">🔬 What equipment you'd need</div>
+        <textarea class="mb-textarea" rows="3" placeholder="To survive, you would need…"></textarea>
+      </div>
+      <div>
+        <div class="mb-section-label">🤯 Most astonishing fact</div>
+        <textarea class="mb-textarea" rows="3" placeholder="The single most extraordinary thing about this place is…"></textarea>
+      </div>
+      <div class="mb-full">
+        <div class="mb-section-label">🎯 Why should humanity go here? (Your argument)</div>
+        <textarea class="mb-textarea" rows="3" placeholder="Humanity should prioritise visiting this destination because…"></textarea>
+      </div>
+      <div class="mb-full">
+        <div class="mb-section-label">📚 Sources used</div>
+        <textarea class="mb-textarea" rows="2" placeholder="e.g. NASA.gov, ESA.int, BBC Science, New Scientist…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Personal Glossary — Lesson 6</h3></div></div>
+    <div class="ws-body">
+      <div class="glossary-row"><div class="gl-term">Supernova</div><textarea class="gl-def" placeholder="A supernova is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Exoplanet</div><textarea class="gl-def" placeholder="An exoplanet is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Event horizon</div><textarea class="gl-def" placeholder="An event horizon is…"></textarea></div>
+      <div class="glossary-row"><div class="gl-term">Light year</div><textarea class="gl-def" placeholder="A light year is…"></textarea></div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO REFLECTION -->
+  <div class="activity">
+    <div class="act-hdr"><h3>📋 Portfolio Final Reflection</h3><div class="act-tag">Written</div></div>
+    <p>You have completed all 6 lessons and built a Science Curiosity Portfolio. Answer these final questions.</p>
+    <div class="ws-field">
+      <label>Which single fact from the entire unit surprised you most — and why?</label>
+      <div class="starter-row">
+        <div class="s-chip" onclick="sAppend(this.nextElementSibling.nextElementSibling,'The fact that surprised me most was ')">The fact that surprised me…</div>
+        <div class="s-chip" onclick="sAppend(this.nextElementSibling.nextElementSibling,'I found it hard to believe that ')">I found it hard to believe…</div>
+      </div>
+      <textarea rows="3" placeholder="The fact that surprised me most was…"></textarea>
+    </div>
+    <div class="ws-field" style="margin-top:12px;">
+      <label>Did any of the facts change how you think about something in everyday life?</label>
+      <textarea rows="3" placeholder="After learning about [fact], I now think about [everyday thing] differently because…"></textarea>
+    </div>
+    <div class="ws-field" style="margin-top:12px;">
+      <label>If you could add a Lesson 7 to this unit, what topic would you choose and why?</label>
+      <textarea rows="3" placeholder="I would add a lesson about… because…"></textarea>
+    </div>
+  </div>
+
+  <div class="end-card">
+    <div class="end-emoji">🌌</div>
+    <h3>Unit Complete — You Are Made of Starstuff</h3>
+    <p>Six lessons. Six portfolio pieces. Hundreds of facts that sound impossible but are completely true. Keep asking questions. Keep following the rabbit holes. The universe is stranger than anyone has yet imagined.</p>
+    <button class="btn btn-brass" onclick="goTo('l1',getTab('l1'))">← Back to the Beginning</button>
+  </div>
+</div>
+
+</main>
+<script>
+// ── NAV ──
+const panels = ['l1','l2','l3','l4','l5','l6'];
+const visited = new Set();
+function goTo(id, btn) {
+  panels.forEach(p => document.getElementById('panel-'+p).classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  if (btn) { btn.classList.add('active','visited'); }
+  visited.add(id);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function getTab(id) { return document.querySelector(`[data-panel="${id}"]`); }
+
+// ── QUIZ ──
+function qAns(el, correct) {
+  const block = el.closest('.quiz-q');
+  if (block.querySelector('.qcorrect,.qwrong')) return;
+  const fb = block.querySelector('.quiz-fb');
+  if (correct) { el.classList.add('qcorrect'); fb.textContent='✓ Correct!'; fb.className='quiz-fb qgood'; }
+  else {
+    el.classList.add('qwrong'); fb.textContent='✗ Not quite — re-read the information above!'; fb.className='quiz-fb qbad';
+    block.querySelectorAll('.quiz-opt').forEach(o=>o.classList.add('qlocked'));
+    setTimeout(()=>{ el.classList.remove('qwrong'); block.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('qlocked')); fb.textContent=''; },1500);
+  }
+}
+
+// ── STARTER CHIPS ──
+function sAppend(el, text) {
+  if (typeof el === 'string') el = document.getElementById(el);
+  if (!el) return;
+  el.value += (el.value && !el.value.endsWith(' ') ? ' ' : '') + text;
+  el.focus();
+}
+
+// ── CHECKLIST ──
+function toggleCL(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.cl-box').textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+// ── TRUE OR TOO WEIRD ──
+const TTW_DATA = {
+  l1: [
+    { fact:"The human stomach lining replaces itself completely every 3 to 5 days to avoid digesting itself.", isTrue:true,  why:"True — the stomach lining would be destroyed by digestive acid without this constant renewal." },
+    { fact:"You lose approximately 15% of your height during a normal day due to spinal compression, and regain it while sleeping.", isTrue:true,  why:"True — gravity compresses the cartilage discs between vertebrae during the day. You can be up to 1–2cm shorter by evening." },
+    { fact:"Humans shed their entire outer layer of skin every 24 hours.", isTrue:false, why:"False — we shed our outer skin layer approximately every 2–4 weeks, not every 24 hours. We do lose about 30,000–40,000 dead skin cells per hour though." },
+    { fact:"Your body contains enough iron to make a 7cm nail.", isTrue:true,  why:"True — the average human body contains about 4 grams of iron, mostly in haemoglobin. That's enough to make a small nail." },
+    { fact:"The human eye can detect a single photon of light in complete darkness.", isTrue:true, why:"True — confirmed in 2016 by a study at Rockefeller University. Under ideal conditions, the human eye can detect individual photons." },
+  ],
+  l2: [
+    { fact:"If you removed all the empty space from every atom in all humans on Earth, we'd all fit in a sugar cube.", isTrue:true,  why:"True — atoms are almost entirely empty space. All 8 billion humans' actual matter would fit in roughly 1 cubic centimetre." },
+    { fact:"The universe contains more stars than grains of sand on all of Earth's beaches.", isTrue:true,  why:"True — estimated 10²⁴ stars in the observable universe vs roughly 7.5×10¹⁸ grains of sand on Earth. Stars win by over a million times." },
+    { fact:"Because of time dilation, a person who lives at sea level ages faster than a person who lives at the top of a mountain.", isTrue:false, why:"False — it's the opposite. At higher altitude you are further from Earth's gravity, so time passes very slightly faster there. Sea level time ticks marginally slower." },
+    { fact:"Sound travels five times faster through water than through air.", isTrue:true,  why:"True — sound travels at ~343 m/s in air and ~1,480 m/s in water. The denser medium allows faster propagation of the pressure wave." },
+  ],
+  l3: [
+    { fact:"A group of flamingos is called a flamboyance.", isTrue:true,  why:"True — and a group of crows is called a murder, a group of owls is a parliament, and a group of cats is a clowder." },
+    { fact:"Elephants are the only animals that cannot jump.", isTrue:false, why:"False — several other animals can't jump, including hippos, rhinos, sloths, and tortoises. Elephants are the largest animal that can't jump." },
+    { fact:"A snail can sleep for up to 3 years.", isTrue:true,  why:"True — in dry conditions, snails can enter a state called aestivation (similar to hibernation) for up to 3 years." },
+    { fact:"Sharks are older than trees.", isTrue:true,  why:"True — sharks first appeared approximately 450 million years ago. The oldest trees (Archaeopteris) appeared around 385 million years ago. Sharks predate forests by 65 million years." },
+    { fact:"The longest living vertebrate is the Greenland shark, which can live over 400 years.", isTrue:true, why:"True — in 2016, scientists used radiocarbon dating to confirm one Greenland shark was approximately 392 years old (±120 years). They reach sexual maturity at around 150 years old." },
+  ],
+  l4: [
+    { fact:"Napoleon Bonaparte was not actually short — he was average height for his time (about 5ft 7in).", isTrue:true, why:"True — the 'short Napoleon' myth arose partly from a confusion between French and English inches, and partly from British propaganda caricatures by James Gillray." },
+    { fact:"During the Black Death, some Europeans believed bathing would let the plague in through the skin and stopped washing.", isTrue:true, why:"True — Medieval medical theory held that bathing opened pores to bad air (miasma). Some stopped bathing entirely during plague outbreaks, which may have worsened conditions." },
+    { fact:"The first speeding ticket was issued to a driver going 8 miles per hour.", isTrue:true, why:"True — in 1896 in Paddock Wood, Kent. Walter Arnold was caught driving at 8mph in a 2mph zone. He was fined one shilling." },
+    { fact:"Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.", isTrue:true, why:"True — the Great Pyramid was built around 2560 BC. Cleopatra was born 69 BC — 2,491 years after the pyramid. The Moon landing was 1969 — just 2,038 years after Cleopatra. The pyramid is more historically distant from Cleopatra than the Moon landing is." },
+  ],
+  l5: [
+    { fact:"If you folded a piece of paper 42 times, it would reach the Moon.", isTrue:true,  why:"True — each fold doubles thickness. Starting at 0.1mm: 2⁴² × 0.1mm = 439,804 km. The Moon is 384,400 km away. Folding paper to the Moon in 42 folds." },
+    { fact:"There are more possible chess games than there are atoms in the observable universe.", isTrue:true,  why:"True — the Shannon Number estimates there are around 10¹²⁰ possible chess games. The observable universe contains an estimated 10⁸⁰ atoms." },
+    { fact:"If you pick any random number, the probability it is even is exactly 50%.", isTrue:false, why:"False — this seems obvious, but 'picking a random number' from all integers is mathematically problematic. You cannot construct a uniform probability distribution over an infinite set. The concept of 'random integer' is not mathematically well-defined." },
+    { fact:"0.9999… (recurring) is mathematically equal to 1, not just close to it.", isTrue:true,  why:"True — 1/3 = 0.333…, multiply both sides by 3: 3/3 = 0.999… = 1. This is mathematically proven, not an approximation." },
+  ],
+  l6: [
+    { fact:"There is a giant cloud of alcohol in space, 463 billion km wide, near the constellation Aquila.", isTrue:true,  why:"True — Sagittarius B2, a molecular cloud near the galactic centre, contains approximately 10¹⁰ litres of ethyl alcohol, among hundreds of other organic molecules." },
+    { fact:"One day on Neptune lasts only 16 hours.", isTrue:true,  why:"True — despite being a gas giant far from the Sun, Neptune rotates very quickly. A Neptunian day is 16 hours and 6 minutes. Its year, however, is 165 Earth years." },
+    { fact:"The footprints left on the Moon by Apollo astronauts will last approximately 10 million years.", isTrue:true,  why:"True — there is no wind or rain on the Moon to erode them. Only micrometeorite bombardment and cosmic radiation could disturb them over geological timescales." },
+    { fact:"The sun is white, not yellow — it only appears yellow from Earth due to atmospheric scattering.", isTrue:true,  why:"True — from space, the Sun appears white. Earth's atmosphere scatters shorter blue wavelengths, making the Sun appear more yellow/orange from the surface." },
+    { fact:"If two pieces of the same metal touch in space, they permanently fuse together.", isTrue:true, why:"True — this is called cold welding or vacuum welding. On Earth, surfaces oxidise instantly, preventing fusion. In a vacuum, clean metal surfaces bond at an atomic level on contact." },
+  ],
+};
+
+const ttwAnswers = {};
+function buildTTW(lesson) {
+  const data = TTW_DATA[lesson];
+  const container = document.getElementById('ttw-'+lesson);
+  if (!container) return;
+  ttwAnswers[lesson] = {};
+  container.innerHTML = '';
+  data.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'ttw-card'; div.id = `ttw-${lesson}-${i}`;
+    div.innerHTML = `
+      <div class="ttw-fact">"${item.fact}"</div>
+      <div class="ttw-btns">
+        <button class="ttw-btn true-btn"  onclick="ttwAnswer('${lesson}',${i},true)">✅ This is TRUE</button>
+        <button class="ttw-btn weird-btn" onclick="ttwAnswer('${lesson}',${i},false)">❌ Too Weird — FAKE</button>
+      </div>
+      <div class="ttw-reveal" id="ttwrev-${lesson}-${i}"></div>`;
+    container.appendChild(div);
+  });
+  document.getElementById('ttw-score-'+lesson).textContent = '';
+}
+
+function ttwAnswer(lesson, i, guessTrue) {
+  const data = TTW_DATA[lesson];
+  if (ttwAnswers[lesson][i] !== undefined) return;
+  ttwAnswers[lesson][i] = guessTrue;
+  const item = data[i];
+  const correct = guessTrue === item.isTrue;
+  const card = document.getElementById(`ttw-${lesson}-${i}`);
+  const rev  = document.getElementById(`ttwrev-${lesson}-${i}`);
+  card.querySelectorAll('.ttw-btn').forEach(b => { b.disabled=true; b.style.opacity='0.5'; });
+  rev.className = 'ttw-reveal show ' + (correct ? 'correct' : 'wrong');
+  rev.innerHTML = `<strong>${correct ? '✓ Correct!' : '✗ Wrong!'}</strong> ${item.isTrue ? '✅ This is TRUE' : '❌ This is FALSE'} — ${item.why}`;
+  const done = Object.keys(ttwAnswers[lesson]).length;
+  if (done === data.length) {
+    const score = data.filter((_,j) => ttwAnswers[lesson][j] === data[j].isTrue).length;
+    document.getElementById('ttw-score-'+lesson).textContent = `🎯 ${score}/${data.length} correct!`;
+  }
+}
+
+function resetTTW(lesson) { buildTTW(lesson); }
+
+// ── RANK / DRAG ──
+const RANK_DATA = {
+  l2: [
+    { emoji:'⏱️', text:'Time moves slower near heavy objects' },
+    { emoji:'🫸', text:'You never actually touch anything' },
+    { emoji:'🐱', text:'A particle can be in two places at once' },
+    { emoji:'💡', text:'Light experiences no passage of time' },
+    { emoji:'🌌', text:'Only 5% of the universe is visible matter' },
+  ],
+};
+const rankDrag = {};
+function buildRank(lesson) {
+  const list = document.getElementById('rank-'+lesson);
+  if (!list) return;
+  list.innerHTML = '';
+  const data = [...RANK_DATA[lesson]].sort(()=>Math.random()-0.5);
+  data.forEach((item,i) => {
+    const div = document.createElement('div');
+    div.className = 'rank-item'; div.draggable = true;
+    div.innerHTML = `<span class="ri-handle">⠿</span><span class="ri-pos">${i+1}</span><span class="ri-emoji">${item.emoji}</span>${item.text}`;
+    div.addEventListener('dragstart', ()=>{ rankDrag[lesson]=div; div.classList.add('ri-dragging'); });
+    div.addEventListener('dragend',   ()=>{ div.classList.remove('ri-dragging'); updateRankPos(lesson); });
+    div.addEventListener('dragover',  e=>{ e.preventDefault(); div.classList.add('ri-over'); });
+    div.addEventListener('dragleave', ()=> div.classList.remove('ri-over'));
+    div.addEventListener('drop', e=>{ e.preventDefault(); div.classList.remove('ri-over'); if(rankDrag[lesson]&&rankDrag[lesson]!==div) list.insertBefore(rankDrag[lesson],div); updateRankPos(lesson); });
+    list.appendChild(div);
+  });
+}
+function updateRankPos(lesson) {
+  document.querySelectorAll(`#rank-${lesson} .rank-item`).forEach((el,i)=>{ el.querySelector('.ri-pos').textContent=i+1; });
+}
+function shuffleRank(lesson) { buildRank(lesson); }
+
+// ── TOP TRUMPS SCORE BARS ──
+function updateTTBar(input) {
+  const row = input.closest('.tt-stat-row');
+  const bar = row.querySelector('.tt-score-fill');
+  const val = parseFloat(input.value);
+  if (!isNaN(val) && val >= 0 && val <= 10) bar.style.width = (val*10)+'%';
+}
+
+// ── NEWSPAPER DATE ──
+function setDates() {
+  ['l4'].forEach(l => {
+    const el = document.getElementById('np-date-'+l);
+    if (el) el.textContent = new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+  });
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  Object.keys(TTW_DATA).forEach(l => buildTTW(l));
+  Object.keys(RANK_DATA).forEach(l => buildRank(l));
+  setDates();
+  visited.add('l1');
+  getTab('l1').classList.add('visited');
+});
+</script>
+</body>
+</html>

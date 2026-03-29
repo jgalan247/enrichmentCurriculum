@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Y9 Enrichment Curriculum</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Newsreader:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f14;
+  --surface: #16161e;
+  --card: #1c1c28;
+  --border: #2a2a3a;
+  --text: #e8e8f0;
+  --muted: #8888a0;
+  --accent: #7c6aef;
+  --accent-light: #9d8ff5;
+  --radius: 16px;
+  --shadow: 0 4px 32px rgba(0,0,0,0.5);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(124,106,239,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(239,68,68,0.04) 0%, transparent 50%);
+}
+
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 5rem 2rem 3rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.hero-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent-light);
+}
+.hero-intro {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ── AIM SECTION ── */
+.aim {
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  padding: 0 2rem;
+}
+.aim-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+}
+.aim-card h2 {
+  font-family: 'Newsreader', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--accent-light);
+}
+.aim-card p {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.aim-card ul {
+  list-style: none;
+  margin-top: 1rem;
+}
+.aim-card ul li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+.aim-card ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ── GRID ── */
+.grid-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+}
+.grid-section h2 {
+  font-family: 'Newsreader', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+.card-colour {
+  height: 6px;
+}
+.card-body {
+  padding: 1.5rem 1.5rem 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+.card-title {
+  font-family: 'Newsreader', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+.card-sub {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.card-desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--muted);
+  flex: 1;
+}
+.card-lessons {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Card accent colours */
+.card--climate:hover { border-color: #22c55e; }
+.card--climate .card-colour { background: linear-gradient(90deg, #22c55e, #84cc16); }
+.card--climate .card-sub { color: #22c55e; }
+
+.card--english:hover { border-color: #8b1a1a; }
+.card--english .card-colour { background: linear-gradient(90deg, #8b1a1a, #b8860b); }
+.card--english .card-sub { color: #d4a574; }
+
+.card--fakenews:hover { border-color: #dc2626; }
+.card--fakenews .card-colour { background: linear-gradient(90deg, #dc2626, #d97706); }
+.card--fakenews .card-sub { color: #ef4444; }
+
+.card--maths:hover { border-color: #f5c800; }
+.card--maths .card-colour { background: linear-gradient(90deg, #f5c800, #d93025); }
+.card--maths .card-sub { color: #f5c800; }
+
+.card--phones:hover { border-color: #3b82f6; }
+.card--phones .card-colour { background: linear-gradient(90deg, #3b82f6, #8b5cf6); }
+.card--phones .card-sub { color: #3b82f6; }
+
+.card--science:hover { border-color: #c9882a; }
+.card--science .card-colour { background: linear-gradient(90deg, #c9882a, #c0392b); }
+.card--science .card-sub { color: #c9882a; }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 3rem 1.5rem 2rem; }
+  .aim-card { padding: 1.5rem; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-label">Year 9 Enrichment Programme</div>
+  <h1>Lessons That Go <em>Beyond the Syllabus</em></h1>
+  <p class="hero-intro">
+    Six enrichment units designed to challenge Year 9 students with the big questions that the standard curriculum doesn't always have time for. Each unit runs for six lessons and ends with a substantial piece of student work &mdash; a position paper, a creative piece, or a research project.
+  </p>
+</section>
+
+<!-- ── AIM ── -->
+<section class="aim">
+  <div class="aim-card">
+    <h2>What are these lessons for?</h2>
+    <p>These enrichment units sit alongside the core curriculum. They are not exam preparation. They exist to give students the space to think carefully about real-world issues, develop their own informed opinions, and practise the skills that matter most beyond school:</p>
+    <ul>
+      <li>Critical thinking &mdash; evaluating evidence, spotting bias, and questioning assumptions</li>
+      <li>Research skills &mdash; finding, reading, and weighing sources</li>
+      <li>Structured argument &mdash; building a case with evidence, not just opinion</li>
+      <li>Cross-curricular thinking &mdash; connecting science, maths, language, and ethics</li>
+      <li>Independent voice &mdash; forming and defending their own position</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── UNITS GRID ── -->
+<section class="grid-section">
+  <h2>The Units</h2>
+  <div class="grid">
+
+    <!-- Climate & Fossil Fuels -->
+    <a href="climate_fossil_fuels_y9.html" class="card card--climate">
+      <div class="card-colour"></div>
+      <div class="card-body">
+        <div class="card-icon">🌍</div>
+        <div class="card-sub">Geography &middot; Science &middot; Ethics</div>
+        <div class="card-title">The Hardest Problem — Climate &amp; Fossil Fuels</div>
+        <div class="card-desc">An honest investigation into why climate change is so difficult to solve, who is responsible, what actually works, and what students think should happen. Ends with a personal position paper.</div>
+        <div class="card-lessons">6 lessons &middot; Science, dependency, solutions, global justice, evidence &amp; position paper</div>
+      </div>
+    </a>
+
+    <!-- English Enrichment -->
+    <a href="english_enrichment_y9.html" class="card card--english">
+      <div class="card-colour"></div>
+      <div class="card-body">
+        <div class="card-icon">🖋️</div>
+        <div class="card-sub">English &middot; Media &middot; History</div>
+        <div class="card-title">The Power of Language</div>
+        <div class="card-desc">How language frames reality, from Aristotle's rhetoric to modern media spin. Students explore connotation, narrative structure, voice and power — then write something that matters.</div>
+        <div class="card-lessons">6 lessons &middot; Framing, rhetoric, narrative, voice &amp; power, language change &amp; creative writing</div>
+      </div>
+    </a>
+
+    <!-- Fake News -->
+    <a href="fake_news_unit_y9 (1).html" class="card card--fakenews">
+      <div class="card-colour"></div>
+      <div class="card-body">
+        <div class="card-icon">📰</div>
+        <div class="card-sub">Media Literacy &middot; PSHE &middot; Computing</div>
+        <div class="card-title">Don't Be Fooled — Fake News</div>
+        <div class="card-desc">From misinformation types to AI deepfakes, students learn to verify sources, understand algorithmic manipulation of elections and opinions, and create their own awareness newsletter.</div>
+        <div class="card-lessons">6 lessons &middot; Misinformation, source checking, deepfakes, elections, fighting back &amp; newsletter</div>
+      </div>
+    </a>
+
+    <!-- Maths Enrichment -->
+    <a href="maths_enrichment_y9.html" class="card card--maths">
+      <div class="card-colour"></div>
+      <div class="card-body">
+        <div class="card-icon">📐</div>
+        <div class="card-sub">Mathematics &middot; Statistics &middot; Ethics</div>
+        <div class="card-title">Maths That Matters</div>
+        <div class="card-desc">Statistics, probability, game theory and algorithms — the four areas of mathematics that most shape the world and that school almost never teaches. From misleading graphs to algorithmic justice.</div>
+        <div class="card-lessons">6 lessons &middot; Statistics, survivorship bias, probability, expected value, game theory &amp; algorithmic justice</div>
+      </div>
+    </a>
+
+    <!-- Phones & Social Media -->
+    <a href="phones_social_media_y9.html" class="card card--phones">
+      <div class="card-colour"></div>
+      <div class="card-body">
+        <div class="card-icon">📱</div>
+        <div class="card-sub">PSHE &middot; Science &middot; Citizenship</div>
+        <div class="card-title">The Device in Your Pocket</div>
+        <div class="card-desc">What does the science actually say about smartphones, social media, and the developing brain? Six lessons of research and debate, ending with a personal evidence-based verdict.</div>
+        <div class="card-lessons">6 lessons &middot; Research, dopamine &amp; design, screen time, global bans, benefits &amp; position paper</div>
+      </div>
+    </a>
+
+    <!-- Weird Science -->
+    <a href="weird_science_y9.html" class="card card--science">
+      <div class="card-colour"></div>
+      <div class="card-body">
+        <div class="card-icon">🔬</div>
+        <div class="card-sub">Science &middot; Maths &middot; History</div>
+        <div class="card-title">Weird &amp; Wonderful Science</div>
+        <div class="card-desc">The most astonishing, counterintuitive and impossible-sounding facts about the human body, physics, animals, history, mathematics and space. Every single one is true.</div>
+        <div class="card-lessons">6 lessons &middot; Human body, physics, animals, history, maths &amp; space</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<footer>
+  Y9 Enrichment Curriculum &middot; 36 lessons across 6 units
+</footer>
+
+</body>
+</html>

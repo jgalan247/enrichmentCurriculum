@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Device in Your Pocket – Y9 Enrichment</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #060d1a;
+  --surface:  #0b1525;
+  --card:     #0f1e35;
+  --card2:    #132540;
+  --border:   #1e3a5f;
+  --text:     #e8f0fe;
+  --muted:    #6b8ab0;
+  --blue:     #3b82f6;
+  --blue-b:   #2563eb;
+  --cyan:     #06b6d4;
+  --green:    #10b981;
+  --amber:    #f59e0b;
+  --red:      #ef4444;
+  --purple:   #8b5cf6;
+  --pink:     #ec4899;
+  --brass:    #f59e0b;
+
+  --l1c: #3b82f6; --l1d: #1e3a5f;
+  --l2c: #8b5cf6; --l2d: #2e1065;
+  --l3c: #06b6d4; --l3d: #083344;
+  --l4c: #ef4444; --l4d: #450a0a;
+  --l5c: #10b981; --l5d: #022c22;
+  --l6c: #f59e0b; --l6d: #451a03;
+
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.6);
+  --ff-display: 'Newsreader', serif;
+  --ff-body:    'Inter', sans-serif;
+  --ff-mono:    'JetBrains Mono', monospace;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(59,130,246,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 100%, rgba(139,92,246,0.05) 0%, transparent 50%);
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 60px 24px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background: repeating-linear-gradient(90deg, rgba(59,130,246,0.02) 0px, rgba(59,130,246,0.02) 1px, transparent 1px, transparent 60px),
+              repeating-linear-gradient(0deg,   rgba(59,130,246,0.02) 0px, rgba(59,130,246,0.02) 1px, transparent 1px, transparent 60px);
+  pointer-events:none;
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3);
+  border-radius:999px; padding:6px 16px;
+  font-family:var(--ff-mono); font-size:11px; font-weight:500;
+  color:var(--blue); margin-bottom:20px; letter-spacing:1px;
+}
+.hero h1 {
+  font-family:var(--ff-display);
+  font-size:clamp(30px,6vw,60px);
+  font-weight:700; line-height:1.05;
+  margin-bottom:14px; color:var(--text);
+}
+.hero h1 em { font-style:italic; color:var(--blue); }
+.hero-sub {
+  font-size:16px; color:var(--muted);
+  max-width:560px; margin:0 auto 30px;
+  line-height:1.8; font-weight:300;
+}
+.hero-stats {
+  display:flex; justify-content:center; gap:0;
+  flex-wrap:wrap; max-width:700px; margin:0 auto;
+}
+.hero-stat {
+  flex:1; min-width:130px;
+  padding:16px 20px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.02);
+}
+.hero-stat:first-child { border-radius:10px 0 0 10px; }
+.hero-stat:last-child  { border-radius:0 10px 10px 0; }
+.hs-num {
+  font-family:var(--ff-mono); font-size:26px; font-weight:700;
+  color:var(--blue); line-height:1;
+}
+.hs-label { font-size:11px; color:var(--muted); margin-top:5px; line-height:1.4; }
+
+/* ── NAV ── */
+nav {
+  background:var(--surface); border-bottom:1px solid var(--border);
+  display:flex; overflow-x:auto; scrollbar-width:none;
+  position:sticky; top:0; z-index:100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+nav::-webkit-scrollbar { display:none; }
+.nav-tab {
+  flex-shrink:0; padding:15px 20px; border:none; background:none;
+  font-family:var(--ff-body); font-size:12px; font-weight:600;
+  color:var(--muted); cursor:pointer;
+  border-bottom:2px solid transparent; margin-bottom:-1px;
+  transition:all 0.2s; white-space:nowrap;
+  display:flex; align-items:center; gap:8px;
+}
+.nav-tab:hover { color:var(--text); }
+.nav-tab.active { color:var(--blue); border-bottom-color:var(--blue); }
+.nav-tab .nt-check { display:none; color:#10b981; font-size:10px; }
+.nav-tab.visited .nt-check { display:inline; }
+
+/* ── MAIN ── */
+main { max-width:960px; margin:0 auto; padding:40px 16px 100px; }
+.panel { display:none; animation:fadeUp 0.35s ease; }
+.panel.active { display:block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+
+/* ── LESSON BANNER ── */
+.lesson-banner {
+  border-radius:var(--radius); padding:32px 36px;
+  margin-bottom:28px; position:relative; overflow:hidden;
+  display:flex; align-items:flex-start; gap:20px;
+}
+.lesson-banner::after {
+  content:attr(data-num);
+  position:absolute; right:16px; top:50%; transform:translateY(-50%);
+  font-family:var(--ff-mono); font-size:120px; font-weight:700;
+  opacity:0.05; line-height:1; pointer-events:none; color:white;
+}
+.lb-icon { font-size:48px; flex-shrink:0; }
+.lb-meta .lb-tag {
+  font-family:var(--ff-mono); font-size:10px; letter-spacing:2px;
+  text-transform:uppercase; opacity:0.6; margin-bottom:6px;
+}
+.lb-meta h2 {
+  font-family:var(--ff-display); font-size:clamp(20px,4vw,28px);
+  font-weight:700; line-height:1.1; margin-bottom:7px; color:white;
+}
+.lb-meta p { font-size:14px; opacity:0.8; line-height:1.6; max-width:520px; }
+.lb-output {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2);
+  border-radius:6px; padding:4px 12px; font-size:11px; font-weight:600;
+  margin-top:10px; letter-spacing:0.3px;
+}
+
+/* ── CARD ── */
+.card {
+  background:var(--card); border-radius:var(--radius);
+  padding:24px; margin-bottom:20px;
+  border:1px solid var(--border); box-shadow:var(--shadow);
+}
+.card h3 {
+  font-family:var(--ff-display); font-size:19px; font-weight:700;
+  margin-bottom:12px; color:var(--text); display:flex; align-items:center; gap:10px;
+}
+.card p { font-size:14px; line-height:1.8; color:#a8c0e0; margin-bottom:12px; }
+.card p:last-child { margin-bottom:0; }
+.card p strong { color:var(--text); font-weight:600; }
+
+/* ── FACT BOXES ── */
+.fbox {
+  border-radius:10px; padding:16px 20px; margin:14px 0;
+  border-left:3px solid; background:rgba(255,255,255,0.02);
+}
+.fbox .fb-tag {
+  font-family:var(--ff-mono); font-size:9px; letter-spacing:2px;
+  text-transform:uppercase; margin-bottom:6px;
+}
+.fbox p { font-size:14px; line-height:1.7; color:#a8c0e0; margin:0; }
+.fbox p strong { color:var(--text); }
+.fbox.blue  { border-color:var(--blue);   } .fbox.blue  .fb-tag { color:var(--blue); }
+.fbox.amber { border-color:var(--amber);  } .fbox.amber .fb-tag { color:var(--amber); }
+.fbox.red   { border-color:var(--red);    } .fbox.red   .fb-tag { color:var(--red); }
+.fbox.green { border-color:var(--green);  } .fbox.green .fb-tag { color:var(--green); }
+.fbox.purple{ border-color:var(--purple); } .fbox.purple .fb-tag { color:var(--purple); }
+.fbox.cyan  { border-color:var(--cyan);   } .fbox.cyan  .fb-tag { color:var(--cyan); }
+
+/* ── OBJECTIVES ── */
+.objectives {
+  background:rgba(59,130,246,0.06); border:1px solid rgba(59,130,246,0.2);
+  border-radius:var(--radius); padding:18px 22px; margin-bottom:22px;
+}
+.objectives h4 {
+  font-family:var(--ff-mono); font-size:10px; letter-spacing:2px;
+  text-transform:uppercase; color:var(--blue); margin-bottom:12px;
+}
+.obj-row { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:#a8c0e0; margin-bottom:8px; line-height:1.5; }
+.obj-row:last-child { margin-bottom:0; }
+.obj-n {
+  width:22px; height:22px; background:var(--blue); color:var(--bg);
+  border-radius:6px; display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:800; flex-shrink:0;
+}
+
+/* ── ACTIVITY ── */
+.activity {
+  border-radius:var(--radius); padding:24px; margin-bottom:20px;
+  border:1.5px dashed rgba(59,130,246,0.35);
+  background:rgba(59,130,246,0.03);
+}
+.act-hdr { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.act-hdr h3 { font-family:var(--ff-display); font-size:18px; font-weight:700; color:var(--text); }
+.act-tag {
+  background:var(--blue); color:var(--bg); border-radius:5px;
+  padding:2px 10px; font-size:10px; font-weight:800;
+  text-transform:uppercase; letter-spacing:1px;
+}
+.activity p { font-size:14px; line-height:1.75; color:#a8c0e0; margin-bottom:10px; }
+
+/* ── STAT SHOCK CARDS ── */
+.stat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-bottom:14px; }
+.stat-card {
+  background:var(--card2); border:1px solid var(--border);
+  border-radius:10px; padding:16px; cursor:pointer;
+  transition:all 0.2s; user-select:none;
+}
+.stat-card:hover:not(.sc-open) { border-color:var(--blue); transform:translateY(-2px); }
+.sc-num {
+  font-family:var(--ff-mono); font-size:32px; font-weight:700;
+  line-height:1; margin-bottom:6px; color:var(--blue);
+}
+.sc-label { font-size:13px; color:#a8c0e0; line-height:1.4; margin-bottom:10px; }
+.sc-source { font-size:10px; color:var(--muted); font-family:var(--ff-mono); margin-bottom:10px; }
+.sc-reveal { font-size:13px; color:#a8c0e0; line-height:1.6; display:none; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); }
+.sc-reveal.show { display:block; animation:fadeUp 0.3s ease; }
+.sc-react-label { font-size:11px; color:var(--muted); margin-bottom:5px; font-family:var(--ff-mono); letter-spacing:1px; }
+.sc-react {
+  width:100%; padding:7px 10px; background:rgba(255,255,255,0.04);
+  border:1px solid var(--border); border-radius:7px;
+  font-family:var(--ff-body); font-size:12px; color:var(--text);
+  resize:none; min-height:44px; transition:border-color 0.2s;
+}
+.sc-react:focus { outline:none; border-color:var(--blue); }
+.sc-react::placeholder { color:var(--muted); }
+
+/* ── SPECTRUM SLIDER ── */
+.spectrum-wrap { margin:14px 0; }
+.spec-q { font-size:14px; font-weight:600; color:var(--text); margin-bottom:8px; line-height:1.4; }
+.spec-row { display:flex; align-items:center; gap:12px; }
+.spec-row input[type=range] { flex:1; accent-color:var(--blue); }
+.spec-labels { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:4px; }
+.spec-val { font-family:var(--ff-mono); font-size:18px; font-weight:700; color:var(--blue); min-width:44px; text-align:center; }
+
+/* ── QUIZ ── */
+.quiz-q { margin-bottom:20px; }
+.qq-text { font-size:15px; font-weight:600; margin-bottom:10px; color:var(--text); line-height:1.4; }
+.quiz-opts { display:flex; flex-direction:column; gap:7px; }
+.quiz-opt {
+  padding:11px 15px; border:1px solid var(--border); border-radius:9px;
+  cursor:pointer; font-size:14px; font-weight:500; transition:all 0.18s;
+  background:rgba(255,255,255,0.02); display:flex; align-items:center;
+  gap:10px; user-select:none; color:#a8c0e0;
+}
+.quiz-opt:hover:not(.qlocked) { border-color:var(--blue); color:var(--text); }
+.quiz-opt .qb {
+  width:24px; height:24px; border-radius:6px; background:var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:700; flex-shrink:0; color:var(--muted);
+}
+.quiz-opt.qok { border-color:var(--green); background:rgba(16,185,129,0.08); color:#6ee7b7; }
+.quiz-opt.qok .qb { background:#065f46; color:var(--green); }
+.quiz-opt.qno { border-color:var(--red); background:rgba(239,68,68,0.08); color:#fca5a5; }
+.quiz-opt.qno .qb { background:#7f1d1d; color:var(--red); }
+.quiz-fb { font-size:13px; font-weight:700; margin-top:7px; min-height:16px; }
+.quiz-fb.qgood { color:var(--green); }
+.quiz-fb.qbad  { color:var(--red); }
+
+/* ── DEBATE PREP ── */
+.debate-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+@media(max-width:560px){ .debate-grid { grid-template-columns:1fr; } }
+.debate-side {
+  border-radius:10px; padding:16px;
+  border:1px solid;
+}
+.debate-side.for  { border-color:rgba(16,185,129,0.4); background:rgba(16,185,129,0.05); }
+.debate-side.against { border-color:rgba(239,68,68,0.4); background:rgba(239,68,68,0.05); }
+.debate-side h4 { font-size:13px; font-weight:700; margin-bottom:10px; }
+.debate-side.for h4 { color:var(--green); }
+.debate-side.against h4 { color:var(--red); }
+
+/* ── WORKSHEET FIELDS ── */
+.ws-field { margin-bottom:18px; }
+.ws-field:last-child { margin-bottom:0; }
+.ws-field label {
+  display:block; font-family:var(--ff-mono); font-size:10px;
+  font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:7px;
+}
+.ws-hint { font-size:12px; color:#4a6a8a; font-style:italic; display:block; margin-bottom:7px; }
+.ws-field textarea, .ws-field input[type=text] {
+  width:100%; padding:11px 14px;
+  background:rgba(255,255,255,0.04); border:1px solid var(--border);
+  border-radius:9px; font-family:var(--ff-body); font-size:14px;
+  color:var(--text); resize:vertical; transition:border-color 0.2s;
+}
+.ws-field textarea:focus, .ws-field input[type=text]:focus { outline:none; border-color:var(--blue); background:rgba(255,255,255,0.06); }
+.ws-field textarea::placeholder, .ws-field input[type=text]::placeholder { color:#2a4a6a; }
+.ws-field textarea { min-height:80px; }
+.ws-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media(max-width:560px){ .ws-row { grid-template-columns:1fr; } }
+
+/* ── WORKSHEET WRAPPER ── */
+.worksheet {
+  background:var(--card); border-radius:var(--radius);
+  border:1px solid var(--border); overflow:hidden; margin-bottom:20px;
+  box-shadow:var(--shadow);
+}
+.ws-header {
+  padding:16px 22px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:12px;
+}
+.ws-icon { font-size:26px; }
+.ws-header h3 { font-family:var(--ff-display); font-size:17px; font-weight:700; color:var(--text); }
+.ws-header p { font-size:12px; color:var(--muted); margin-top:2px; }
+.ws-body { padding:22px; }
+
+/* ── GLOSSARY ── */
+.gl-row {
+  display:grid; grid-template-columns:160px 1fr; gap:0;
+  border-bottom:1px solid var(--border); padding:10px 0; align-items:start;
+}
+.gl-row:last-child { border-bottom:none; }
+.gl-term { font-family:var(--ff-mono); font-size:12px; font-weight:700; color:var(--blue); padding-right:14px; line-height:1.4; padding-top:8px; }
+.gl-def {
+  width:100%; padding:8px 12px; background:rgba(255,255,255,0.03);
+  border:1px solid var(--border); border-radius:7px;
+  font-family:var(--ff-body); font-size:13px; color:var(--text);
+  resize:none; min-height:48px; transition:border-color 0.2s;
+}
+.gl-def:focus { outline:none; border-color:var(--blue); }
+.gl-def::placeholder { color:#2a4a6a; }
+@media(max-width:520px){ .gl-row { grid-template-columns:1fr; gap:6px; } }
+
+/* ── BRAIN ANNOTATOR ── */
+.brain-ann { display:flex; flex-direction:column; gap:10px; }
+.ba-row { display:grid; grid-template-columns:30px 130px 1fr; gap:10px; align-items:start; }
+.ba-num {
+  width:28px; height:28px; border-radius:50%; background:var(--purple);
+  color:white; display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:800; flex-shrink:0;
+}
+.ba-label { font-size:12px; font-weight:700; color:var(--purple); padding-top:6px; line-height:1.3; }
+.ba-field {
+  width:100%; padding:8px 12px; background:rgba(255,255,255,0.03);
+  border:1px solid var(--border); border-radius:7px;
+  font-family:var(--ff-body); font-size:13px; color:var(--text);
+  resize:none; min-height:46px; transition:border-color 0.2s;
+}
+.ba-field:focus { outline:none; border-color:var(--purple); }
+.ba-field::placeholder { color:#2a4a6a; }
+
+/* ── RESEARCH QUALITY RATER ── */
+.rq-study {
+  background:var(--card2); border:1px solid var(--border);
+  border-radius:10px; padding:16px; margin-bottom:12px;
+}
+.rq-study h4 { font-size:14px; font-weight:700; color:var(--text); margin-bottom:6px; }
+.rq-study .rq-detail { font-size:13px; color:#a8c0e0; line-height:1.6; margin-bottom:10px; }
+.rq-stars { display:flex; gap:4px; margin-bottom:8px; }
+.rq-star {
+  font-size:20px; cursor:pointer; transition:transform 0.15s; user-select:none;
+  opacity:0.3; color:var(--amber);
+}
+.rq-star.lit { opacity:1; }
+.rq-star:hover { transform:scale(1.2); }
+.rq-reason {
+  width:100%; padding:8px 12px; background:rgba(255,255,255,0.03);
+  border:1px solid var(--border); border-radius:7px;
+  font-family:var(--ff-body); font-size:12px; color:var(--text);
+  resize:none; min-height:44px;
+}
+.rq-reason:focus { outline:none; border-color:var(--amber); }
+.rq-reason::placeholder { color:#2a4a6a; }
+
+/* ── SCREEN AUDIT ── */
+.audit-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; margin-bottom:14px; }
+.audit-card {
+  background:var(--card2); border:1px solid var(--border);
+  border-radius:10px; padding:14px;
+}
+.audit-card .ac-label { font-size:12px; font-weight:700; color:var(--cyan); margin-bottom:8px; font-family:var(--ff-mono); }
+.audit-card input[type=number] {
+  width:100%; padding:8px 12px; background:rgba(255,255,255,0.04);
+  border:1px solid var(--border); border-radius:7px;
+  font-family:var(--ff-mono); font-size:18px; font-weight:700;
+  color:var(--text); text-align:center; transition:border-color 0.2s;
+}
+.audit-card input[type=number]:focus { outline:none; border-color:var(--cyan); }
+.audit-card .ac-unit { font-size:11px; color:var(--muted); text-align:center; margin-top:5px; }
+
+/* ── POLICY BRIEF ── */
+.policy-brief {
+  background:#030d1a; border:1px solid var(--red);
+  border-radius:var(--radius); overflow:hidden; margin-bottom:20px;
+}
+.pb-header {
+  background:var(--red); padding:14px 20px;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+}
+.pb-header-title { font-family:var(--ff-mono); font-size:12px; font-weight:700; color:white; letter-spacing:1px; text-transform:uppercase; }
+.pb-body { padding:20px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media(max-width:540px){ .pb-body { grid-template-columns:1fr; } }
+.pb-label { font-family:var(--ff-mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--red); margin-bottom:5px; }
+.pb-textarea {
+  width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(239,68,68,0.3);
+  border-radius:7px; padding:9px 12px; font-family:var(--ff-body);
+  font-size:13px; color:var(--text); resize:vertical; min-height:70px;
+}
+.pb-textarea:focus { outline:none; border-color:var(--red); }
+.pb-textarea::placeholder { color:#4a2a2a; }
+.pb-full { grid-column:1/-1; }
+
+/* ── POSITION PAPER ── */
+.position-paper {
+  background:#0a0a0f; border:1px solid var(--amber);
+  border-radius:var(--radius); overflow:hidden; margin-bottom:20px;
+}
+.pp-header {
+  background:linear-gradient(90deg,#1a0e00,#2a1800);
+  padding:16px 22px; border-bottom:1px solid rgba(245,158,11,0.3);
+  display:flex; align-items:center; gap:10px;
+}
+.pp-header span { font-family:var(--ff-mono); font-size:13px; font-weight:700; color:var(--amber); letter-spacing:1px; }
+.pp-body { padding:22px; display:flex; flex-direction:column; gap:14px; }
+.pp-section-label { font-family:var(--ff-mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--amber); margin-bottom:5px; }
+.pp-textarea {
+  width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(245,158,11,0.2);
+  border-radius:7px; padding:10px 14px; font-family:var(--ff-body);
+  font-size:14px; color:var(--text); resize:vertical; min-height:80px; line-height:1.7;
+}
+.pp-textarea:focus { outline:none; border-color:var(--amber); }
+.pp-textarea::placeholder { color:#3a2a0a; }
+
+/* ── STARTER CHIPS ── */
+.s-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.s-chip {
+  background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3);
+  color:#93c5fd; border-radius:6px; padding:4px 11px;
+  font-size:12px; cursor:pointer; transition:all 0.15s; font-family:var(--ff-body);
+}
+.s-chip:hover { background:rgba(59,130,246,0.2); border-color:var(--blue); }
+
+/* ── CHECKLIST ── */
+.cl-item {
+  display:flex; align-items:center; gap:12px; padding:11px 15px;
+  background:rgba(255,255,255,0.02); border:1px solid var(--border);
+  border-radius:9px; cursor:pointer; transition:all 0.18s;
+  font-size:14px; font-weight:500; user-select:none; color:#a8c0e0; margin-bottom:8px;
+}
+.cl-item:hover { border-color:var(--blue); }
+.cl-item.checked { border-color:var(--green); background:rgba(16,185,129,0.06); color:#6ee7b7; }
+.cl-box {
+  width:22px; height:22px; border:1px solid var(--border); border-radius:6px;
+  flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  font-size:12px; transition:all 0.18s;
+}
+.cl-item.checked .cl-box { background:#065f46; border-color:var(--green); color:var(--green); }
+
+/* ── BOTH SIDES TABLE ── */
+.both-sides {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;
+}
+@media(max-width:560px){ .both-sides { grid-template-columns:1fr; } }
+.bs-col { border-radius:10px; padding:16px; border:1px solid; }
+.bs-col.for { border-color:rgba(16,185,129,0.4); background:rgba(16,185,129,0.04); }
+.bs-col.against { border-color:rgba(239,68,68,0.4); background:rgba(239,68,68,0.04); }
+.bs-col h4 { font-size:13px; font-weight:700; margin-bottom:10px; }
+.bs-col.for h4 { color:var(--green); }
+.bs-col.against h4 { color:var(--red); }
+.bs-point {
+  display:flex; gap:8px; margin-bottom:10px; font-size:13px; color:#a8c0e0; line-height:1.5;
+}
+.bs-point .bsp-dot { flex-shrink:0; margin-top:4px; width:6px; height:6px; border-radius:50%; }
+.bs-col.for .bsp-dot { background:var(--green); }
+.bs-col.against .bsp-dot { background:var(--red); }
+
+/* ── BUTTONS ── */
+.btn {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 22px; border-radius:9px; border:none;
+  font-family:var(--ff-body); font-size:14px; font-weight:700;
+  cursor:pointer; transition:all 0.2s;
+}
+.btn-blue { background:var(--blue); color:white; }
+.btn-blue:hover { background:var(--blue-b); transform:translateY(-1px); box-shadow:0 4px 16px rgba(59,130,246,0.35); }
+.btn-outline { background:transparent; border:1px solid var(--blue); color:var(--blue); }
+.btn-outline:hover { background:rgba(59,130,246,0.1); }
+.btn-ghost { background:rgba(255,255,255,0.05); border:1px solid var(--border); color:var(--muted); }
+.btn-ghost:hover { border-color:var(--blue); color:var(--blue); }
+.btn-amber { background:var(--amber); color:#1a0e00; }
+.btn-amber:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(245,158,11,0.35); }
+.btn-sm { padding:8px 16px; font-size:12px; }
+.btn-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+
+/* ── END CARD ── */
+.end-card {
+  border-radius:var(--radius); padding:32px; text-align:center;
+  margin-top:8px; border:1px solid var(--border);
+  background:rgba(255,255,255,0.02);
+}
+.end-card .ee { font-size:52px; margin-bottom:12px; }
+.end-card h3 { font-family:var(--ff-display); font-size:24px; font-weight:700; color:var(--text); margin-bottom:8px; }
+.end-card p { font-size:14px; color:var(--muted); max-width:420px; margin:0 auto 20px; line-height:1.7; }
+
+/* ── SEARCH TASK ── */
+.search-task {
+  background:rgba(6,182,212,0.05); border:1px solid rgba(6,182,212,0.25);
+  border-radius:var(--radius); padding:22px; margin-bottom:20px;
+}
+.search-task-hdr { display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(6,182,212,0.2); }
+.search-task-hdr h4 { font-family:var(--ff-display); font-size:17px; font-weight:700; color:var(--text); }
+.sn { width:32px; height:32px; background:var(--cyan); color:var(--bg); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+.search-steps { display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
+.search-step { display:flex; gap:10px; align-items:flex-start; font-size:14px; color:#a8c0e0; line-height:1.5; }
+.ss-n { width:20px; height:20px; background:rgba(6,182,212,0.2); color:var(--cyan); border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; margin-top:2px; }
+
+/* ── COUNTRY CASE CARDS ── */
+.country-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin-bottom:14px; }
+.country-card {
+  background:var(--card2); border:1px solid var(--border);
+  border-radius:10px; padding:16px; cursor:pointer; transition:all 0.2s; user-select:none;
+}
+.country-card:hover:not(.cc-open) { border-color:var(--blue); transform:translateY(-2px); }
+.cc-flag { font-size:32px; margin-bottom:8px; }
+.cc-country { font-size:14px; font-weight:700; color:var(--text); margin-bottom:4px; }
+.cc-summary { font-size:12px; color:var(--muted); line-height:1.5; margin-bottom:10px; }
+.cc-detail { font-size:13px; color:#a8c0e0; line-height:1.6; display:none; padding-top:10px; border-top:1px solid var(--border); }
+.cc-detail.show { display:block; animation:fadeUp 0.3s ease; }
+.cc-verdict { font-size:11px; font-weight:700; margin-top:8px; padding:5px 10px; border-radius:5px; display:inline-block; }
+.cc-v-mixed { background:rgba(245,158,11,0.15); color:var(--amber); border:1px solid rgba(245,158,11,0.3); }
+.cc-v-ban   { background:rgba(239,68,68,0.12); color:var(--red); border:1px solid rgba(239,68,68,0.3); }
+.cc-v-flex  { background:rgba(16,185,129,0.1); color:var(--green); border:1px solid rgba(16,185,129,0.3); }
+
+/* ── TIMELINE ── */
+.timeline { position:relative; padding-left:24px; }
+.timeline::before { content:''; position:absolute; left:8px; top:0; bottom:0; width:2px; background:var(--border); }
+.tl-item { position:relative; margin-bottom:20px; }
+.tl-dot { width:16px; height:16px; border-radius:50%; background:var(--blue); border:2px solid var(--bg); position:absolute; left:-20px; top:2px; }
+.tl-year { font-family:var(--ff-mono); font-size:11px; font-weight:700; color:var(--blue); margin-bottom:4px; }
+.tl-text { font-size:14px; color:#a8c0e0; line-height:1.6; }
+.tl-text strong { color:var(--text); }
+
+/* responsive */
+@media(max-width:600px){ .lesson-banner{padding:22px;flex-direction:column;} .lb-icon{font-size:36px;} }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="hero-badge">📱 Y9 Enrichment · 6 Lessons · Digital Wellbeing</div>
+  <h1>The Device<br><em>in Your Pocket</em></h1>
+  <div class="hero-sub">What does the science actually say about smartphones, social media, and the developing brain? Six lessons of research, debate, and your own informed verdict.</div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hs-num">4.8h</div><div class="hs-label">Average daily screen time for UK teenagers (Ofcom 2024)</div></div>
+    <div class="hero-stat"><div class="hs-num">40+</div><div class="hs-label">Countries have introduced some form of school phone restriction</div></div>
+    <div class="hero-stat"><div class="hs-num">16</div><div class="hs-label">The minimum age Australia banned social media for (Nov 2024)</div></div>
+    <div class="hero-stat"><div class="hs-num">72%</div><div class="hs-label">of teens say they feel distracted by their phone during class</div></div>
+  </div>
+</header>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <button class="nav-tab active" onclick="goTo('l1',this)" data-panel="l1"><span class="nt-check">✓</span> 📱 L1: What the Research Says</button>
+  <button class="nav-tab" onclick="goTo('l2',this)" data-panel="l2"><span class="nt-check">✓</span> 🧠 L2: Your Brain on Social Media</button>
+  <button class="nav-tab" onclick="goTo('l3',this)" data-panel="l3"><span class="nt-check">✓</span> 😴 L3: The Stolen Hours</button>
+  <button class="nav-tab" onclick="goTo('l4',this)" data-panel="l4"><span class="nt-check">✓</span> 🏛️ L4: The Big Bans</button>
+  <button class="nav-tab" onclick="goTo('l5',this)" data-panel="l5"><span class="nt-check">✓</span> ⚖️ L5: The Other Side</button>
+  <button class="nav-tab" onclick="goTo('l6',this)" data-panel="l6"><span class="nt-check">✓</span> 📝 L6: Your Verdict</button>
+</nav>
+
+<main>
+
+<!-- ════════════ L1: WHAT THE RESEARCH SAYS ════════════ -->
+<div class="panel active" id="panel-l1">
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#1e3a5f,#060d1a);" data-num="1">
+    <div class="lb-icon">📱</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 1 of 6</div>
+      <h2>What the Research Actually Says</h2>
+      <p>Not what you've heard — what peer-reviewed studies have actually found. Including where experts disagree.</p>
+      <div class="lb-output">📋 Output: Research Summary Card</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Know what the major research studies say about phone use and young people</div>
+    <div class="obj-row"><div class="obj-n">2</div>Understand why some of this research is contested</div>
+    <div class="obj-row"><div class="obj-n">3</div>Be able to evaluate the quality of a research study</div>
+    <div class="obj-row"><div class="obj-n">4</div>Complete a research summary card for your portfolio</div>
+  </div>
+
+  <div class="card">
+    <h3>📊 The State of the Evidence</h3>
+    <p>The debate about smartphones and young people is often presented as settled — but the science is genuinely more complicated. Here is an honest summary of what we know, what we think we know, and what remains contested.</p>
+    <div class="fbox blue"><div class="fb-tag">What studies consistently find</div><p>Multiple large-scale studies, including a 2023 review of over 230 research papers, find associations between <strong>heavy social media use</strong> (defined as 5+ hours daily) and increased rates of anxiety, depression and loneliness in adolescents — particularly girls aged 11–14. The key word is <em>association</em>: correlation, not proven causation.</p></div>
+    <div class="fbox amber"><div class="fb-tag">The contested part</div><p>A landmark 2019 paper by Andrew Przybylski and Amy Orben at the Oxford Internet Institute analysed data from 355,000 teenagers and found the negative effect of screen time on wellbeing was <strong>smaller than the effect of wearing glasses, eating potatoes, or sleeping with a light on</strong>. They concluded the panic was disproportionate to the evidence.</p></div>
+    <div class="fbox red"><div class="fb-tag">What Jonathan Haidt argues</div><p>Social psychologist Jonathan Haidt, in his 2024 book <em>The Anxious Generation</em>, argues the evidence is stronger than critics claim. He identifies <strong>2012</strong> as the pivotal year when smartphone adoption among teenagers crossed 50% — and when rates of teen depression and anxiety began rising sharply in multiple countries simultaneously. He argues this is not coincidental.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>📅 The Timeline of Concern</h3>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2007</div><div class="tl-text">Apple releases the first iPhone. Facebook has 58 million users.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2010</div><div class="tl-text">Instagram launches. Smartphone ownership among teens begins rapid growth.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--red)"></div><div class="tl-year">2012</div><div class="tl-text"><strong>The inflection point</strong>: smartphone penetration among US teens crosses 50%. In the same year, rates of teen loneliness, anxiety and depression begin rising sharply. UK data shows similar patterns.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2018</div><div class="tl-text">First major academic papers linking social media use to depression in adolescent girls published in <em>Clinical Psychological Science</em>.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2021</div><div class="tl-text">Facebook whistleblower Frances Haugen reveals internal research showing Instagram knew its platform was harmful to teenage girls' body image and mental health.</div></div>
+      <div class="tl-item"><div class="tl-dot" style="background:var(--amber)"></div><div class="tl-year">2024</div><div class="tl-text">Jonathan Haidt publishes <em>The Anxious Generation</em>. Australia passes world's strictest social media age ban. UK schools required to have phone policies.</div></div>
+    </div>
+  </div>
+
+  <!-- STAT SHOCK ACTIVITY -->
+  <div class="activity">
+    <div class="act-hdr"><h3>📊 Activity — Stat Shock Cards</h3><div class="act-tag">Interactive</div></div>
+    <p>Click each statistic to reveal the full context and source. Then write your reaction in the box — does the number surprise you? Change your view? Or does the context matter more than the headline number?</p>
+    <div class="stat-grid" id="stat-grid-l1"></div>
+  </div>
+
+  <!-- RESEARCH QUALITY RATER -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🔬 Activity — Rate the Research Quality</h3><div class="act-tag">Critical Thinking</div></div>
+    <p>Not all research is equal. Rate each study from 1–5 stars and explain your reasoning. Things to consider: <em>sample size, correlation vs causation, who funded it, how recent it is, whether it's been replicated.</em></p>
+    <div id="rq-container"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card">
+    <h3>❓ Quick Check</h3>
+    <div class="quiz-q">
+      <div class="qq-text">1. What is the key difference between correlation and causation?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>Causation means two things happen together; correlation means one causes the other</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">B</div>Correlation means two things are linked; causation means one directly produces the other</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">C</div>They mean the same thing — both show that one thing causes another</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+    <div class="quiz-q">
+      <div class="qq-text">2. According to the Przybylski and Orben (2019) study, how significant was the negative effect of screen time?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>Very significant — screens were the single biggest risk factor for teen wellbeing</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">B</div>Moderate — roughly equivalent to skipping school regularly</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">C</div>Small — comparable to wearing glasses or eating potatoes, suggesting the concern may be exaggerated</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO OUTPUT -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📋</div><div><h3>Portfolio — Research Summary Card</h3><p>Summarise the key evidence from this lesson in your own words.</p></div></div>
+    <div class="ws-body">
+      <div class="ws-field">
+        <label>What three things does research consistently show about heavy phone use?</label>
+        <span class="ws-hint">Write 1–2 sentences each. Use your own words, not a copy.</span>
+        <textarea placeholder="1. Research consistently shows that...&#10;2. Studies also find...&#10;3. However..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>Why is this research contested? What are the main criticisms?</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The research is contested because most studies only show correlation, meaning ')">Correlation vs causation…</div>
+          <div class="s-chip" onclick="sApp(this,'Critics like Przybylski argue the effect size is ')">Effect size…</div>
+          <div class="s-chip" onclick="sApp(this,'Another problem is that the studies often rely on ')">Self-reported data…</div>
+        </div>
+        <textarea placeholder="The main criticism is..."></textarea>
+      </div>
+      <div class="ws-field">
+        <label>What do YOU think: is the research strong enough to justify banning phones in schools?</label>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'I think the research is strong enough because ')">Strong enough because…</div>
+          <div class="s-chip" onclick="sApp(this,'I am not convinced the research justifies a ban because ')">Not convincing enough because…</div>
+        </div>
+        <textarea placeholder="Based on what I've read, I think..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 1</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Correlation</div><textarea class="gl-def" placeholder="Correlation means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Causation</div><textarea class="gl-def" placeholder="Causation means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Peer-reviewed</div><textarea class="gl-def" placeholder="Peer-reviewed research is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Longitudinal study</div><textarea class="gl-def" placeholder="A longitudinal study is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row"><button class="btn btn-blue" onclick="goTo('l2',getTab('l2'))">Next: Your Brain on Social Media →</button></div>
+</div>
+
+<!-- ════════════ L2: BRAIN ON SOCIAL MEDIA ════════════ -->
+<div class="panel" id="panel-l2">
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#2e1065,#0d0520);" data-num="2">
+    <div class="lb-icon">🧠</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 2 of 6</div>
+      <h2>Your Brain on Social Media</h2>
+      <p>Dopamine, design, and deliberate addiction — who built these systems, and what were they trying to do?</p>
+      <div class="lb-output">📋 Output: Annotated Brain Diagram</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand how dopamine reward loops work and how apps exploit them</div>
+    <div class="obj-row"><div class="obj-n">2</div>Know what "persuasive technology" and "dark patterns" are</div>
+    <div class="obj-row"><div class="obj-n">3</div>Analyse how specific app features are designed to maximise engagement</div>
+    <div class="obj-row"><div class="obj-n">4</div>Complete an annotated brain diagram for your portfolio</div>
+  </div>
+
+  <div class="card">
+    <h3>🔬 The Dopamine Reward Loop</h3>
+    <p>Dopamine is a neurotransmitter — a chemical messenger in the brain. It is released when you anticipate a reward, reinforcing the behaviour that produced the reward. Crucially, it is released by <em>anticipation</em>, not just the reward itself. This is what makes variable-ratio reward schedules (like a slot machine — or a social media feed) so compulsive.</p>
+    <div class="fbox purple"><div class="fb-tag">The Variable Reward Problem</div><p>B.F. Skinner showed in the 1950s that <strong>variable rewards</strong> — rewards that arrive unpredictably — produce more compulsive behaviour than consistent rewards. Pull down your feed: sometimes something exciting appears, sometimes nothing. That unpredictability is not an accident. It is the design.</p></div>
+    <p>During adolescence, the brain's <strong>prefrontal cortex</strong> — responsible for impulse control, long-term planning, and weighing consequences — is still developing. It won't be fully mature until approximately age 25. Meanwhile, the dopamine-driven reward system is fully active. This creates a specific vulnerability in teenagers that doesn't exist in adults to the same degree.</p>
+  </div>
+
+  <div class="card">
+    <h3>🎰 Designed to be Addictive — By Design</h3>
+    <p>This is not a conspiracy theory. Former tech employees have spoken publicly about the deliberate engineering of compulsive use:</p>
+    <div class="fbox red"><div class="fb-tag">Tristan Harris — Former Google Design Ethicist</div><p>"A handful of people working at a handful of technology companies steer the thoughts of two billion people every day." Harris later founded the Centre for Humane Technology, arguing that attention-maximising design actively harms users — especially children.</p></div>
+    <div class="fbox amber"><div class="fb-tag">Sean Parker — Facebook Founding President (2017)</div><p>Parker admitted publicly: <em>"How do we consume as much of your time and conscious attention as possible? [We] give you a little dopamine hit every once in a while, because someone liked or commented on a photo… It's a social-validation feedback loop… exploiting a vulnerability in human psychology."</em> He added: "God only knows what it's doing to our children's brains."</p></div>
+    <div class="fbox blue"><div class="fb-tag">Specific Design Features That Exploit This</div><p><strong>Infinite scroll</strong> — removes the natural stopping point a page-end would provide. <strong>Pull-to-refresh</strong> — mimics a slot machine lever. <strong>Like counts</strong> — creates social validation anxiety. <strong>Notification timing</strong> — calibrated to interrupt at moments most likely to bring you back. <strong>Autoplay</strong> — removes the active decision to watch another video.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🎭 Social Comparison and Self-Image</h3>
+    <p>Humans have always compared themselves to peers — it is a normal part of social development. But social media creates a fundamentally different comparison environment: <strong>curated, filtered, highlight-reel comparisons</strong> against hundreds of people simultaneously, 24 hours a day.</p>
+    <p>A 2022 study in the journal <em>Body Image</em> found that girls aged 13–17 who used Instagram for more than 30 minutes daily reported significantly lower body satisfaction than those who used it less. Internal Facebook documents leaked in 2021 showed the company's own research found <strong>32% of teenage girls said that when they felt bad about their bodies, Instagram made them feel worse</strong>.</p>
+    <div class="fbox green"><div class="fb-tag">The Comparison Effect Is Not Equal</div><p>Research consistently finds the negative effects of social comparison are significantly stronger for girls than boys, and stronger for passive use (scrolling) than active use (posting, messaging). The type of use matters enormously.</p></div>
+  </div>
+
+  <!-- ACTIVITY: DESIGN ANALYSIS -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🎯 Activity — Decode the Design</h3><div class="act-tag">Analysis</div></div>
+    <p>Look at each social media feature below. Explain <em>why it was designed this way</em> — what psychological mechanism is it exploiting? There are no wrong answers, but try to use the vocabulary from this lesson.</p>
+    <div id="design-analysis-container"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card">
+    <h3>❓ Quick Check</h3>
+    <div class="quiz-q">
+      <div class="qq-text">1. Why are "variable rewards" more compelling than predictable rewards?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>Because they arrive more frequently</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">B</div>Because the unpredictability keeps us checking, hoping the next interaction will be rewarding</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">C</div>Because they are larger rewards when they do arrive</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+    <div class="quiz-q">
+      <div class="qq-text">2. Why are teenagers specifically more vulnerable to dopamine-driven design than adults?</div>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">A</div>Because teenagers use their phones more hours per day</div>
+        <div class="quiz-opt" onclick="qAns(this,false)"><div class="qb">B</div>Because teenagers are less intelligent than adults</div>
+        <div class="quiz-opt" onclick="qAns(this,true)"><div class="qb">C</div>Because the prefrontal cortex (impulse control) is still developing until around age 25, while the reward system is fully active</div>
+      </div>
+      <div class="quiz-fb"></div>
+    </div>
+  </div>
+
+  <!-- SPECTRUM ACTIVITY -->
+  <div class="activity">
+    <div class="act-hdr"><h3>💬 Activity — Where Do You Stand?</h3><div class="act-tag">Discussion</div></div>
+    <p>Drag the slider to show where you stand on each statement. Then write a sentence explaining your position. There are no right answers — this is about thinking carefully.</p>
+    <div class="spectrum-wrap">
+      <div class="spec-q">"Social media companies are deliberately making their products addictive and should be held legally responsible."</div>
+      <div class="spec-row"><span style="font-size:12px;color:var(--muted);">Strongly disagree</span><input type="range" min="0" max="100" value="50" oninput="this.nextElementSibling.textContent=this.value+'%'"><div class="spec-val">50%</div><span style="font-size:12px;color:var(--muted);">Strongly agree</span></div>
+      <div class="spec-labels"><span>Disagree</span><span>Agree</span></div>
+    </div>
+    <div class="ws-field">
+      <label>Explain your position</label>
+      <textarea placeholder="I think... because..."></textarea>
+    </div>
+    <div class="spectrum-wrap" style="margin-top:16px;">
+      <div class="spec-q">"It is the responsibility of parents, not the government, to manage how much social media their children use."</div>
+      <div class="spec-row"><span style="font-size:12px;color:var(--muted);">Strongly disagree</span><input type="range" min="0" max="100" value="50" oninput="this.nextElementSibling.textContent=this.value+'%'"><div class="spec-val">50%</div><span style="font-size:12px;color:var(--muted);">Strongly agree</span></div>
+      <div class="spec-labels"><span>Disagree</span><span>Agree</span></div>
+    </div>
+    <div class="ws-field">
+      <label>Explain your position</label>
+      <textarea placeholder="I think... because..."></textarea>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO: BRAIN DIAGRAM -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">🧠</div><div><h3>Portfolio — Annotated Brain Diagram</h3><p>Describe what each brain area or system does and how social media affects it.</p></div></div>
+    <div class="ws-body">
+      <div class="brain-ann">
+        <div class="ba-row"><div class="ba-num">1</div><div class="ba-label">Prefrontal Cortex</div><textarea class="ba-field" placeholder="This area controls... Social media affects it by..."></textarea></div>
+        <div class="ba-row"><div class="ba-num">2</div><div class="ba-label">Dopamine Pathway</div><textarea class="ba-field" placeholder="Dopamine is released when... Apps exploit this by..."></textarea></div>
+        <div class="ba-row"><div class="ba-num">3</div><div class="ba-label">Amygdala</div><textarea class="ba-field" placeholder="The amygdala processes... Negative social media content affects it by..."></textarea></div>
+        <div class="ba-row"><div class="ba-num">4</div><div class="ba-label">Reward System</div><textarea class="ba-field" placeholder="The reward system is triggered by... The variable reward of likes causes..."></textarea></div>
+        <div class="ba-row"><div class="ba-num">5</div><div class="ba-label">Social Brain Network</div><textarea class="ba-field" placeholder="Humans evolved a social brain that... Online social comparison exploits this by..."></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 2</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Dopamine</div><textarea class="gl-def" placeholder="Dopamine is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Prefrontal cortex</div><textarea class="gl-def" placeholder="The prefrontal cortex is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Variable reward</div><textarea class="gl-def" placeholder="A variable reward is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Dark pattern</div><textarea class="gl-def" placeholder="A dark pattern in design is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l1',getTab('l1'))">← Back</button>
+    <button class="btn btn-blue" onclick="goTo('l3',getTab('l3'))">Next: The Stolen Hours →</button>
+  </div>
+</div>
+
+<!-- ════════════ L3: THE STOLEN HOURS ════════════ -->
+<div class="panel" id="panel-l3">
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#083344,#030d18);" data-num="3">
+    <div class="lb-icon">😴</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 3 of 6</div>
+      <h2>The Stolen Hours</h2>
+      <p>Sleep, attention, academic performance, and real-world relationships. What does phone use actually cost us — and is it worth it?</p>
+      <div class="lb-output">📋 Output: Personal Screen Audit</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Understand the science of how phones affect sleep quality</div>
+    <div class="obj-row"><div class="obj-n">2</div>Know what research says about phones and academic performance</div>
+    <div class="obj-row"><div class="obj-n">3</div>Complete an honest personal screen audit</div>
+    <div class="obj-row"><div class="obj-n">4</div>Write a personal reflection on your own phone habits</div>
+  </div>
+
+  <div class="card">
+    <h3>😴 The Sleep Crisis</h3>
+    <p>Sleep is not optional maintenance — it is when the adolescent brain consolidates memories, regulates emotions, and physically grows. Teenagers need <strong>8–10 hours</strong> per night according to the NHS. The average UK teenager gets approximately <strong>6.5–7 hours</strong>.</p>
+    <div class="fbox red"><div class="fb-tag">Blue Light and Melatonin</div><p>Screen light — particularly blue-spectrum light — <strong>suppresses melatonin production</strong>. Melatonin is the hormone that tells your brain it's time to sleep. Even 20 minutes of screen use before bed can delay melatonin release by up to 1.5 hours, meaning your brain is still on "alert" mode when you're trying to sleep. This is separate from the content — it's the light itself.</p></div>
+    <div class="fbox amber"><div class="fb-tag">The "Just One More" Effect</div><p>A 2023 study in <em>JAMA Pediatrics</em> found that <strong>bedtime media use</strong> was the single strongest predictor of poor sleep quality in adolescents — stronger than total daily screen time. It's not just how much you use your phone. It's when.</p></div>
+    <p>Poor sleep has cascading effects: impaired memory consolidation (worse exam performance), increased emotional volatility, weakened immune system, and — ironically — increased craving for dopamine-stimulating activities like social media. Sleep deprivation and phone use can become a self-reinforcing cycle.</p>
+  </div>
+
+  <div class="card">
+    <h3>📚 Academic Performance — What the Data Shows</h3>
+    <p>A major 2015 study by the London School of Economics analysed 91 schools before and after introducing phone bans. Students' test scores improved by <strong>6.4%</strong> on average. For students with special educational needs, the improvement was <strong>14.23%</strong>. The effect was most pronounced for the lowest-achieving students — and there was no significant negative effect for high achievers.</p>
+    <div class="fbox blue"><div class="fb-tag">The Mere Presence Effect</div><p>A 2017 study at the University of Texas found that having a smartphone on your desk — even face-down and silent — reduces cognitive capacity. The brain expends effort actively <em>not</em> thinking about the phone. This is called <strong>brain drain</strong>. The effect was strongest in people who reported being most dependent on their phones.</p></div>
+    <div class="fbox green"><div class="fb-tag">Not All Use Is Equal</div><p>Research distinguishes between <strong>passive consumption</strong> (scrolling, watching) and <strong>active communication</strong> (texting friends, voice calls). Passive use is consistently associated with worse outcomes. Active communication shows far weaker or no negative associations — and sometimes positive ones for social connection.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>👥 Real-World Relationships</h3>
+    <p>One of the less-discussed costs of heavy phone use is its effect on <em>present-moment social connection</em>. MIT sociologist Sherry Turkle, in her book <em>Alone Together</em> (2011, updated 2015), documented how even the presence of a phone on a table during conversation changes its quality — both parties speak less personally, both feel less heard.</p>
+    <div class="fbox purple"><div class="fb-tag">The Friendship Paradox</div><p>Teenagers today have more online "friends" and "followers" than any previous generation — and simultaneously report <strong>higher rates of loneliness</strong> than any previous generation. The 2023 US Surgeon General's Advisory on Social Media noted that teens who spend more time on social media report feeling <em>more</em> socially isolated, not less — despite being more "connected".</p></div>
+  </div>
+
+  <!-- STAT SHOCK -->
+  <div class="activity">
+    <div class="act-hdr"><h3>📊 Activity — Stat Shock: Sleep &amp; Attention</h3><div class="act-tag">Interactive</div></div>
+    <p>Click each card to reveal the full context. React honestly — does the statistic surprise you?</p>
+    <div class="stat-grid" id="stat-grid-l3"></div>
+  </div>
+
+  <!-- PERSONAL SCREEN AUDIT -->
+  <div class="activity">
+    <div class="act-hdr"><h3>📋 Portfolio — Personal Screen Audit</h3><div class="act-tag">Self-Reflection</div></div>
+    <p>This requires honesty. Check your phone's screen time settings (Settings → Screen Time on iPhone, or Digital Wellbeing on Android) and fill in this audit. No one else needs to see it.</p>
+    <div class="audit-grid">
+      <div class="audit-card"><div class="ac-label">Daily average screen time</div><input type="number" placeholder="0"><div class="ac-unit">hours per day</div></div>
+      <div class="audit-card"><div class="ac-label">Time on social media</div><input type="number" placeholder="0"><div class="ac-unit">hours per day</div></div>
+      <div class="audit-card"><div class="ac-label">Times I check my phone</div><input type="number" placeholder="0"><div class="ac-unit">times per day (estimated)</div></div>
+      <div class="audit-card"><div class="ac-label">Last time I checked</div><input type="number" placeholder="0"><div class="ac-unit">minutes before bed last night</div></div>
+      <div class="audit-card"><div class="ac-label">Hours sleep last night</div><input type="number" placeholder="0"><div class="ac-unit">hours (NHS recommends 8–10)</div></div>
+      <div class="audit-card"><div class="ac-label">Phone-free hours today</div><input type="number" placeholder="0"><div class="ac-unit">hours without phone so far</div></div>
+    </div>
+    <div class="ws-field">
+      <label>What surprises you about your own data?</label>
+      <div class="s-chips">
+        <div class="s-chip" onclick="sApp(this,'I was surprised to find that I ')">I was surprised…</div>
+        <div class="s-chip" onclick="sApp(this,'I did not realise I spent so much time ')">I didn't realise…</div>
+        <div class="s-chip" onclick="sApp(this,'Compared to the research, my usage is ')">Compared to research…</div>
+      </div>
+      <textarea placeholder="Looking at my data, I was surprised that..."></textarea>
+    </div>
+    <div class="ws-field">
+      <label>One honest change you could make to your phone habits</label>
+      <textarea placeholder="One realistic change I could make is..."></textarea>
+    </div>
+    <div class="ws-field">
+      <label>Do you think your phone use is a problem? Why / why not?</label>
+      <div class="s-chips">
+        <div class="s-chip" onclick="sApp(this,'I think my phone use is a problem because ')">I think it is a problem…</div>
+        <div class="s-chip" onclick="sApp(this,'I don't think my phone use is problematic because ')">I don't think it's a problem…</div>
+        <div class="s-chip" onclick="sApp(this,'I think the issue is not the total time but ')">It's not the total time…</div>
+      </div>
+      <textarea placeholder="Honestly, I think..."></textarea>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 3</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Melatonin</div><textarea class="gl-def" placeholder="Melatonin is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Blue light</div><textarea class="gl-def" placeholder="Blue light from screens affects sleep by..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Passive consumption</div><textarea class="gl-def" placeholder="Passive consumption means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Brain drain</div><textarea class="gl-def" placeholder="The brain drain effect means..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l2',getTab('l2'))">← Back</button>
+    <button class="btn btn-blue" onclick="goTo('l4',getTab('l4'))">Next: The Big Bans →</button>
+  </div>
+</div>
+
+<!-- ════════════ L4: THE BIG BANS ════════════ -->
+<div class="panel" id="panel-l4">
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#450a0a,#1a0404);" data-num="4">
+    <div class="lb-icon">🏛️</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 4 of 6</div>
+      <h2>The Big Bans — Do They Work?</h2>
+      <p>Australia, France, the UK, Sweden, Italy — governments around the world are acting. What have they done, what does the evidence say, and who is pushing back?</p>
+      <div class="lb-output">📋 Output: Policy Brief</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Know what Australia's 2024 social media ban actually does (and doesn't do)</div>
+    <div class="obj-row"><div class="obj-n">2</div>Understand what has happened when countries ban phones in schools</div>
+    <div class="obj-row"><div class="obj-n">3</div>Analyse the arguments for and against government bans</div>
+    <div class="obj-row"><div class="obj-n">4</div>Write a policy brief arguing for or against a school phone ban</div>
+  </div>
+
+  <div class="card">
+    <h3>🇦🇺 Australia — The World's Strictest Ban (November 2024)</h3>
+    <p>In November 2024, Australia passed the <strong>Online Safety Amendment (Social Media Minimum Age) Act</strong> — the world's first national law banning children under 16 from social media platforms. Platforms face fines of up to <strong>AU$50 million</strong> for systemic failures to enforce the age limit.</p>
+    <div class="fbox red"><div class="fb-tag">What the law does</div><p>Platforms including TikTok, Instagram, Facebook, Snapchat and X must prevent under-16s from creating accounts. They cannot use existing data or "age assurance" that relies on self-declaration. Age verification is the platform's responsibility, not the parents' or the child's.</p></div>
+    <div class="fbox amber"><div class="fb-tag">What critics say</div><p>Civil liberties groups argue the law requires age verification systems that would collect biometric data from all users, not just under-16s — creating a surveillance infrastructure that harms adult privacy. Tech companies warn enforcement is technically impossible without compromising encryption. Some researchers argue it will simply push younger users to unregulated platforms.</p></div>
+    <div class="fbox green"><div class="fb-tag">What supporters say</div><p>Prime Minister Anthony Albanese argued: <em>"Social media is causing real harm to real children, and I make no apology for being a parent and a prime minister who wants to protect them."</em> Supporters note that even imperfect enforcement creates a deterrent, shifts legal liability to platforms, and sends a cultural signal about children's online safety.</p></div>
+  </div>
+
+  <!-- COUNTRY CASE CARDS -->
+  <div class="activity">
+    <div class="act-hdr"><h3>🌍 Activity — Country Case Studies</h3><div class="act-tag">Interactive</div></div>
+    <p>Click each country to see what they did, why, and what happened. Consider: does the evidence support the policy?</p>
+    <div class="country-grid" id="country-grid"></div>
+  </div>
+
+  <div class="card">
+    <h3>🇬🇧 The UK Picture</h3>
+    <p>In 2024, the UK government updated statutory guidance requiring all schools in England to have a mobile phone policy. Schools can choose their approach but must have one. Around <strong>97% of secondary schools</strong> already had some form of restriction before the guidance — but enforcement varied enormously.</p>
+    <div class="fbox blue"><div class="fb-tag">The LSE Evidence (2015 — but still relevant)</div><p>The London School of Economics study of 91 schools found a <strong>6.4% improvement in test scores</strong> after phone bans, rising to <strong>14.23% for pupils with SEN</strong>. The study is now a decade old, but its findings are frequently cited in current policy debates. Critics note that smartphones and social media were far less prevalent in 2015.</p></div>
+  </div>
+
+  <!-- DEBATE PREP -->
+  <div class="activity">
+    <div class="act-hdr"><h3>⚖️ Activity — Debate Preparation</h3><div class="act-tag">Argument Building</div></div>
+    <p>Whether you personally agree or not, try to build the strongest possible case for BOTH sides. This is a key critical thinking skill — being able to argue positions you don't personally hold.</p>
+    <div class="debate-grid">
+      <div class="debate-side for">
+        <h4>✅ FOR a total school phone ban</h4>
+        <div class="ws-field"><div class="s-chips"><div class="s-chip" onclick="sApp(this,'Research from the LSE shows that banning phones improves test scores by ')">LSE research shows…</div></div><textarea rows="2" placeholder="Evidence point 1..."></textarea></div>
+        <div class="ws-field"><textarea rows="2" placeholder="Evidence point 2..."></textarea></div>
+        <div class="ws-field"><textarea rows="2" placeholder="Counter to the main opposition argument..."></textarea></div>
+      </div>
+      <div class="debate-side against">
+        <h4>❌ AGAINST a total school phone ban</h4>
+        <div class="ws-field"><div class="s-chips"><div class="s-chip" onclick="sApp(this,'A blanket ban fails to address the real issue because ')">Doesn't address root cause…</div></div><textarea rows="2" placeholder="Evidence point 1..."></textarea></div>
+        <div class="ws-field"><textarea rows="2" placeholder="Evidence point 2..."></textarea></div>
+        <div class="ws-field"><textarea rows="2" placeholder="Counter to the main pro-ban argument..."></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO: POLICY BRIEF -->
+  <div class="policy-brief">
+    <div class="pb-header">
+      <div class="pb-header-title">📋 Policy Brief — School Phone Policy</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.6);font-family:var(--ff-mono);" id="pb-date"></div>
+    </div>
+    <div class="pb-body">
+      <div>
+        <div class="pb-label">Your recommended policy</div>
+        <textarea class="pb-textarea" placeholder="I recommend that this school should..."></textarea>
+      </div>
+      <div>
+        <div class="pb-label">The problem this solves</div>
+        <textarea class="pb-textarea" placeholder="This policy addresses..."></textarea>
+      </div>
+      <div>
+        <div class="pb-label">Evidence supporting this approach</div>
+        <textarea class="pb-textarea" placeholder="Research shows that..."></textarea>
+      </div>
+      <div>
+        <div class="pb-label">Anticipated objections</div>
+        <textarea class="pb-textarea" placeholder="Some students/parents may argue... However..."></textarea>
+      </div>
+      <div class="pb-full">
+        <div class="pb-label">Implementation — how would this actually work in practice?</div>
+        <textarea class="pb-textarea" rows="3" placeholder="In practice, this would mean..."></textarea>
+      </div>
+      <div class="pb-full">
+        <div class="pb-label">How would you measure whether it worked?</div>
+        <textarea class="pb-textarea" placeholder="Success would be measured by..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 4</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Age verification</div><textarea class="gl-def" placeholder="Age verification is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Digital rights</div><textarea class="gl-def" placeholder="Digital rights are..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Statutory guidance</div><textarea class="gl-def" placeholder="Statutory guidance means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Civil liberties</div><textarea class="gl-def" placeholder="Civil liberties are..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l3',getTab('l3'))">← Back</button>
+    <button class="btn btn-blue" onclick="goTo('l5',getTab('l5'))">Next: The Other Side →</button>
+  </div>
+</div>
+
+<!-- ════════════ L5: THE OTHER SIDE ════════════ -->
+<div class="panel" id="panel-l5">
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#022c22,#030d0a);" data-num="5">
+    <div class="lb-icon">⚖️</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 5 of 6</div>
+      <h2>The Other Side — Benefits &amp; the Moral Panic Question</h2>
+      <p>A good argument requires engaging honestly with the evidence against your position. What are the genuine benefits of smartphones? And is the panic disproportionate?</p>
+      <div class="lb-output">📋 Output: Both Sides Evidence Table</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Know the evidence for genuine benefits of smartphone and social media use</div>
+    <div class="obj-row"><div class="obj-n">2</div>Understand what a "moral panic" is and whether this qualifies</div>
+    <div class="obj-row"><div class="obj-n">3</div>Be able to hold complexity — two things being true at once</div>
+    <div class="obj-row"><div class="obj-n">4</div>Complete a Both Sides evidence table for your portfolio</div>
+  </div>
+
+  <div class="card">
+    <h3>✅ The Genuine Benefits</h3>
+    <p>Any honest analysis must include this. The technology is not categorically harmful — the picture is much more nuanced:</p>
+    <div class="fbox green"><div class="fb-tag">Mental health support</div><p>For LGBTQ+ young people in unsupportive environments, for those with social anxiety, for young people with disabilities — online communities can provide <strong>genuine, life-changing connection</strong> unavailable locally. A 2020 study found LGBTQ+ teenagers who had access to online communities had <strong>significantly lower rates of depression and suicidal ideation</strong> than those who didn't.</p></div>
+    <div class="fbox blue"><div class="fb-tag">Educational and creative tools</div><p>YouTube is the most widely used educational resource among teenagers. Khan Academy, Duolingo, Desmos — most of the most effective free learning tools are accessed via smartphone. Creative expression through video, music production, photography and writing have been democratised by smartphone access. Marginalised voices have platforms they never previously had.</p></div>
+    <div class="fbox cyan"><div class="fb-tag">Political and civic engagement</div><p>The school climate strikes (Fridays for Future), Black Lives Matter, and numerous other civic movements were organised and sustained significantly through social media. Young people are engaging with politics, activism and civic life in ways previous generations couldn't. Restricting social media access has real democratic costs.</p></div>
+    <div class="fbox purple"><div class="fb-tag">Safety</div><p>Smartphones allow young people to contact parents, emergency services, or trusted adults in dangerous situations. In 2023, a UK survey found <strong>76% of parents</strong> said the primary reason they gave their child a smartphone was safety. This is not irrational.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🚨 Is This a Moral Panic?</h3>
+    <p>Sociologist Stanley Cohen defined a <strong>moral panic</strong> in 1972 as a situation where a group or behaviour is presented as a threat to social values and interests, often disproportionate to the actual danger. He noted that moral panics typically target new, unfamiliar cultural phenomena — usually associated with youth.</p>
+    <div class="fbox amber"><div class="fb-tag">Historical precedent</div><p>Similar panics surrounded: the novel (1700s — <em>"will rot young women's minds"</em>), railways (1840s — <em>"speeds will cause psychological damage"</em>), cinema (1910s), rock and roll (1950s), video games (1990s), and the internet (2000s). In each case, the feared catastrophe did not materialise.</p></div>
+    <div class="fbox red"><div class="fb-tag">But this time might be different</div><p>Critics of the "moral panic" framing note a crucial difference: previous technologies were largely <em>passive</em>. Smartphones involve <strong>deliberately engineered addiction mechanisms</strong>, unprecedented social comparison at scale, and access during critical periods of brain development. The analogy to books or railways may simply be wrong.</p></div>
+    <p>The honest position is that <strong>both can be true</strong>: the panic may be disproportionate in some respects, AND some of the harms may be real. Complexity is not weakness — it is accuracy.</p>
+  </div>
+
+  <!-- ACTIVITY: BOTH SIDES -->
+  <div class="activity">
+    <div class="act-hdr"><h3>⚖️ Activity — Evaluate Both Sides</h3><div class="act-tag">Critical Analysis</div></div>
+    <p>For each claim below, find the best counter-argument. This is the hardest intellectual skill — steelmanning the opposing view.</p>
+    <div id="both-sides-container"></div>
+  </div>
+
+  <!-- SPECTRUM -->
+  <div class="activity">
+    <div class="act-hdr"><h3>💬 Where Do You Stand Now?</h3><div class="act-tag">Discussion</div></div>
+    <p>Having heard both sides, drag the sliders to show your current position. Compare with where you started.</p>
+    <div class="spectrum-wrap">
+      <div class="spec-q">"On balance, smartphones have done more harm than good for young people."</div>
+      <div class="spec-row"><span style="font-size:12px;color:var(--muted);">Strongly disagree</span><input type="range" min="0" max="100" value="50" oninput="this.nextElementSibling.textContent=this.value+'%'"><div class="spec-val">50%</div><span style="font-size:12px;color:var(--muted);">Strongly agree</span></div>
+    </div>
+    <div class="ws-field">
+      <label>Has your view changed since Lesson 1? Explain.</label>
+      <textarea placeholder="My view has / hasn't changed because..."></textarea>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO: BOTH SIDES TABLE -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">⚖️</div><div><h3>Portfolio — Both Sides Evidence Table</h3><p>Fill in the strongest evidence for each side. Use specific studies and examples, not just opinions.</p></div></div>
+    <div class="ws-body">
+      <div class="both-sides">
+        <div class="bs-col for">
+          <h4>📱 Genuine Benefits (with evidence)</h4>
+          <div class="ws-field"><textarea rows="2" placeholder="Benefit 1 + evidence: e.g. LGBTQ+ mental health — 2020 study found..."></textarea></div>
+          <div class="ws-field"><textarea rows="2" placeholder="Benefit 2 + evidence:"></textarea></div>
+          <div class="ws-field"><textarea rows="2" placeholder="Benefit 3 + evidence:"></textarea></div>
+        </div>
+        <div class="bs-col against">
+          <h4>⚠️ Genuine Harms (with evidence)</h4>
+          <div class="ws-field"><textarea rows="2" placeholder="Harm 1 + evidence: e.g. Sleep — JAMA Pediatrics 2023 found..."></textarea></div>
+          <div class="ws-field"><textarea rows="2" placeholder="Harm 2 + evidence:"></textarea></div>
+          <div class="ws-field"><textarea rows="2" placeholder="Harm 3 + evidence:"></textarea></div>
+        </div>
+      </div>
+      <div class="ws-field">
+        <label>Overall verdict — can both be true?</label>
+        <textarea placeholder="Looking at both columns, I think... It is possible that both [benefit] and [harm] are real because..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 5</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Moral panic</div><textarea class="gl-def" placeholder="A moral panic is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Steelmanning</div><textarea class="gl-def" placeholder="Steelmanning means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Digital literacy</div><textarea class="gl-def" placeholder="Digital literacy is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Nuance</div><textarea class="gl-def" placeholder="Having nuance in an argument means..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline btn-sm" onclick="goTo('l4',getTab('l4'))">← Back</button>
+    <button class="btn btn-amber" onclick="goTo('l6',getTab('l6'))">Final Lesson: Your Verdict →</button>
+  </div>
+</div>
+
+<!-- ════════════ L6: YOUR VERDICT ════════════ -->
+<div class="panel" id="panel-l6">
+  <div class="lesson-banner" style="background:linear-gradient(130deg,#451a03,#1a0a01);" data-num="6">
+    <div class="lb-icon">📝</div>
+    <div class="lb-meta">
+      <div class="lb-tag">Lesson 6 of 6</div>
+      <h2>Your Verdict — A Personal Position Paper</h2>
+      <p>Six lessons of research, debate, and honest reflection. Now write your own evidence-based position — the most important thing you will produce in this unit.</p>
+      <div class="lb-output">📋 Output: Position Paper</div>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h4>🎯 By the end of this lesson you will…</h4>
+    <div class="obj-row"><div class="obj-n">1</div>Synthesise evidence from all 5 previous lessons</div>
+    <div class="obj-row"><div class="obj-n">2</div>Write a structured personal position paper with evidence</div>
+    <div class="obj-row"><div class="obj-n">3</div>Engage honestly with the strongest counter-arguments to your position</div>
+    <div class="obj-row"><div class="obj-n">4</div>Propose one concrete, evidence-based action someone could take</div>
+  </div>
+
+  <div class="card">
+    <h3>📝 What Makes a Good Position Paper?</h3>
+    <p>A position paper is not an opinion piece — it is a structured argument built on evidence. The difference between a strong position paper and a weak one:</p>
+    <div class="fbox green"><div class="fb-tag">Strong position paper</div><p>States a clear, specific claim. Supports it with evidence from multiple sources. Engages honestly with opposing evidence. Acknowledges complexity. Proposes a specific, realistic action. Uses precise language.</p></div>
+    <div class="fbox red"><div class="fb-tag">Weak position paper</div><p>States a vague feeling ("I think phones are bad"). Uses no evidence, or only evidence that supports one side. Ignores or dismisses opposing views without engaging with them. Proposes sweeping, unrealistic actions. Uses emotional rather than logical appeals.</p></div>
+  </div>
+
+  <!-- SEARCH TASK: FINAL RESEARCH -->
+  <div class="search-task">
+    <div class="search-task-hdr"><div class="sn">🔍</div><h4>Final Research Task — Find One New Piece of Evidence</h4></div>
+    <p style="font-size:14px;color:#a8c0e0;line-height:1.7;margin-bottom:14px;">Before writing your position paper, find one piece of evidence we haven't covered in this unit — something that will strengthen your argument. Use a reliable source.</p>
+    <div class="search-steps">
+      <div class="search-step"><div class="ss-n">1</div><span>Decide your position — what specific claim will you argue?</span></div>
+      <div class="search-step"><div class="ss-n">2</div><span>Search for evidence: try <strong>scholar.google.com</strong>, <strong>fullfact.org</strong>, BBC Science, New Scientist, or The Guardian's Science section</span></div>
+      <div class="search-step"><div class="ss-n">3</div><span>Find one study, statistic or expert statement you haven't seen in this unit</span></div>
+    </div>
+    <div class="ws-field" style="margin-top:10px;"><label>Your new piece of evidence</label><textarea placeholder="I found that..."></textarea></div>
+    <div class="ws-field"><label>Source URL</label><input type="text" placeholder="https://..."></div>
+    <div class="ws-field"><label>How reliable is this source? Why?</label><textarea placeholder="This source is reliable/unreliable because..."></textarea></div>
+  </div>
+
+  <!-- POSITION PAPER -->
+  <div class="position-paper">
+    <div class="pp-header"><span>📄 YOUR POSITION PAPER</span></div>
+    <div class="pp-body">
+      <div>
+        <div class="pp-section-label">Your core claim (one clear, specific sentence)</div>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'The evidence shows that smartphones cause significant harm to adolescent mental health, and therefore ')">Smartphones cause harm…</div>
+          <div class="s-chip" onclick="sApp(this,'Whilst some harms are real, the benefits of smartphone access for young people outweigh them, and therefore ')">Benefits outweigh harms…</div>
+          <div class="s-chip" onclick="sApp(this,'The question of smartphone harm cannot be answered without distinguishing between types of use: ')">It depends on use type…</div>
+        </div>
+        <textarea class="pp-textarea" rows="2" placeholder="My position is that..."></textarea>
+      </div>
+      <div>
+        <div class="pp-section-label">Evidence 1 — from this unit</div>
+        <textarea class="pp-textarea" rows="3" placeholder="Research shows... (cite a specific study from lessons 1–5)..."></textarea>
+      </div>
+      <div>
+        <div class="pp-section-label">Evidence 2 — from your own research</div>
+        <textarea class="pp-textarea" rows="3" placeholder="Additionally, research I found shows... (use your new source)..."></textarea>
+      </div>
+      <div>
+        <div class="pp-section-label">The strongest counter-argument (engage with it honestly)</div>
+        <textarea class="pp-textarea" rows="3" placeholder="The strongest argument against my position is... However, I would respond that..."></textarea>
+      </div>
+      <div>
+        <div class="pp-section-label">One concrete action you recommend</div>
+        <div class="s-chips">
+          <div class="s-chip" onclick="sApp(this,'I recommend that schools should ')">Schools should…</div>
+          <div class="s-chip" onclick="sApp(this,'I recommend that the government should ')">Government should…</div>
+          <div class="s-chip" onclick="sApp(this,'I recommend that individuals should ')">Individuals should…</div>
+          <div class="s-chip" onclick="sApp(this,'I recommend that social media platforms should ')">Platforms should…</div>
+        </div>
+        <textarea class="pp-textarea" rows="2" placeholder="Based on this evidence, I recommend that..."></textarea>
+      </div>
+      <div>
+        <div class="pp-section-label">Reflection — how has your view changed?</div>
+        <textarea class="pp-textarea" rows="3" placeholder="Before this unit, I thought... Having looked at the evidence, I now think... The most important thing I've learned is..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- PEER REVIEW -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">👥</div><div><h3>Peer Review Checklist</h3><p>Swap with a partner. Tick each criterion you can see evidence of in their position paper.</p></div></div>
+    <div class="ws-body">
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Has a clear, specific claim (not just "phones are bad")</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Cites at least two specific studies or sources by name</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Engages with the strongest counter-argument (not a weak one)</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>The proposed action is specific and realistic</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Uses precise language (not "a lot" or "really bad")</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>Acknowledges complexity — doesn't pretend the answer is simple</div>
+      <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box"></div>The reflection is honest and specific</div>
+    </div>
+    <div class="ws-field" style="padding:22px;padding-top:14px;">
+      <label>One thing that works well</label>
+      <input type="text" placeholder="e.g. The counter-argument engagement is particularly strong because...">
+    </div>
+    <div class="ws-field" style="padding:0 22px 22px;">
+      <label>One thing to improve</label>
+      <input type="text" placeholder="e.g. The proposed action could be more specific — instead of 'schools should restrict phones' try 'schools should...'">
+    </div>
+  </div>
+
+  <!-- FINAL GLOSSARY -->
+  <div class="worksheet">
+    <div class="ws-header"><div class="ws-icon">📖</div><div><h3>Glossary — Lesson 6 + Unit Review</h3></div></div>
+    <div class="ws-body">
+      <div class="gl-row"><div class="gl-term">Position paper</div><textarea class="gl-def" placeholder="A position paper is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Evidence-based</div><textarea class="gl-def" placeholder="Evidence-based means..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Counter-argument</div><textarea class="gl-def" placeholder="A counter-argument is..."></textarea></div>
+      <div class="gl-row"><div class="gl-term">Disproportionate</div><textarea class="gl-def" placeholder="A disproportionate response is..."></textarea></div>
+    </div>
+  </div>
+
+  <div class="end-card">
+    <div class="ee">📱</div>
+    <h3>Unit Complete</h3>
+    <p>You've done what most adults haven't — engaged seriously with the research, heard both sides, and formed your own evidence-based view. Whatever you conclude, the thinking process is the point.</p>
+    <button class="btn btn-outline" onclick="goTo('l1',getTab('l1'))">← Back to Start</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── NAV ──
+const panels = ['l1','l2','l3','l4','l5','l6'];
+function goTo(id, btn) {
+  panels.forEach(p => document.getElementById('panel-'+p).classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  if (btn) { btn.classList.add('active','visited'); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function getTab(id) { return document.querySelector(`[data-panel="${id}"]`); }
+
+// ── QUIZ ──
+function qAns(el, correct) {
+  const block = el.closest('.quiz-q');
+  if (block.querySelector('.qok,.qno')) return;
+  const fb = block.querySelector('.quiz-fb');
+  if (correct) { el.classList.add('qok'); fb.textContent='✓ Correct!'; fb.className='quiz-fb qgood'; }
+  else {
+    el.classList.add('qno'); fb.textContent='✗ Not quite — re-read the section above!'; fb.className='quiz-fb qbad';
+    block.querySelectorAll('.quiz-opt').forEach(o=>o.classList.add('qlocked'));
+    setTimeout(()=>{ el.classList.remove('qno'); block.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('qlocked')); fb.textContent=''; },1500);
+  }
+}
+
+// ── STARTER CHIPS ──
+function sApp(el, text) {
+  if (typeof el === 'string') el = document.getElementById(el);
+  if (!el) return;
+  // Find nearest textarea sibling or within parent
+  let target = el;
+  if (!el.matches('textarea,input')) {
+    target = el.parentElement.querySelector('textarea') || el.nextElementSibling;
+    while (target && !target.matches('textarea,input[type=text]')) target = target.nextElementSibling;
+  }
+  if (!target) return;
+  target.value += (target.value && !target.value.endsWith(' ') ? ' ' : '') + text;
+  target.focus();
+}
+
+// ── CHECKLIST ──
+function toggleCL(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.cl-box').textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+// ── STAT SHOCK DATA ──
+const STATS_L1 = [
+  { num:'97min', label:'Average daily social media time for UK teens aged 12–15', source:'Ofcom 2023',
+    reveal:'This is the average. Many use significantly more. For context: 97 minutes is roughly 24 full days per year spent exclusively on social media. The figure has risen from 46 minutes in 2015.',
+    react_hint:'Does this surprise you? Is it more or less than you expected?' },
+  { num:'6×', label:'How much faster false information spreads than true information online', source:'MIT, 2018',
+    reveal:'The MIT study analysed 126,000 Twitter/X stories shared by 3 million people over 11 years. False news was 70% more likely to be retweeted than true news. This applies to all misinformation, not just about phones.',
+    react_hint:'Why do you think false information spreads faster?' },
+  { num:'46%', label:'of UK teens say they feel addicted to their smartphone', source:'Common Sense Media 2022',
+    reveal:'The same survey found 27% of parents also felt addicted to their phones. Interestingly, 52% of teens said they wished they could put their phone down more — suggesting awareness of the problem doesn't automatically create ability to address it.',
+    react_hint:'Do you feel this applies to you? Why / why not?' },
+  { num:'2016', label:'Year the UK's first major decline in teenage mental health was first documented', source:'NHS Mental Health Survey',
+    reveal:'This follows the pattern Haidt identifies in multiple countries — the decline in teen mental health begins shortly after smartphone penetration passes 50%. Correlation, not proven causation, but the timing is consistent across multiple countries with very different contexts.',
+    react_hint:'What else was happening in 2016 that might also explain this?' },
+];
+
+const STATS_L3 = [
+  { num:'1.5hrs', label:'How much melatonin release can be delayed by 20 minutes of screen use before bed', source:'Harvard Medical School',
+    reveal:'The blue light suppression of melatonin is a physiological effect, not a psychological one. Even if you're reading something relaxing, the light itself is signalling "daytime" to your brain's circadian system.',
+    react_hint:'Does knowing the mechanism (it's light, not content) change how you feel about using your phone at night?' },
+  { num:'6.4%', label:'Average improvement in test scores after school phone ban (LSE 2015)', source:'London School of Economics',
+    reveal:'The study compared 91 schools in Birmingham, London, Leicester and Manchester before and after banning phones. The effect was largest for the lowest-achieving students (14.23% improvement for pupils with SEN). There was no negative effect for high achievers.',
+    react_hint:'Does this evidence surprise you? Does it change your view on school phone policies?' },
+  { num:'72%', label:'of teenagers say their phone distracts them during homework', source:'Common Sense Media 2022',
+    reveal:'The same survey found 60% of teens actively try to limit their own phone use — and fail. This gap between intention and behaviour is characteristic of compulsive use patterns, not normal technology use.',
+    react_hint:'Do you recognise this in yourself? What does it feel like when you're trying to study and your phone is nearby?' },
+  { num:'£730', label:'Estimated annual cost of phone-related sleep deprivation in lost productivity per teenager', source:'Rand Europe (extrapolated)',
+    reveal:'RAND Europe calculated the economic cost of sleep deprivation to the UK economy at £40 billion annually. The proportion attributable to phone-related sleep disruption in teenagers is estimated, not directly measured — this figure should be treated with caution.',
+    react_hint:'Does attaching a financial cost change how you think about the issue?' },
+];
+
+function buildStatGrid(containerId, data) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  grid.innerHTML = '';
+  data.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'stat-card'; div.id = `sc-${containerId}-${i}`;
+    div.innerHTML = `
+      <div class="sc-num">${item.num}</div>
+      <div class="sc-label">${item.label}</div>
+      <div class="sc-source">${item.source}</div>
+      <button style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:var(--blue);border-radius:6px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;width:100%;font-family:var(--ff-body);" onclick="openStat('${containerId}',${i})">Click to reveal context</button>
+      <div class="sc-reveal" id="scr-${containerId}-${i}">
+        <p style="margin-bottom:8px;">${item.reveal}</p>
+        <div class="sc-react-label">YOUR REACTION</div>
+        <textarea class="sc-react" rows="2" placeholder="${item.react_hint}"></textarea>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+
+function openStat(containerId, i) {
+  const rev = document.getElementById(`scr-${containerId}-${i}`);
+  rev.classList.toggle('show');
+}
+
+// ── RESEARCH QUALITY RATER ──
+const RQ_STUDIES = [
+  { title:'Twenge et al. (2018) — "Increases in Depressive Symptoms"', detail:'Survey of over 500,000 US teenagers. Found associations between social media use and depression, especially in girls. Published in Clinical Psychological Science. Self-reported screen time data. Cross-sectional (one-time snapshot, not following people over time).', weaknesses:'Self-reported data is unreliable. Cross-sectional design cannot establish causation. Very large sample but correlation only.' },
+  { title:'Przybylski & Orben (2019) — "Screen Time Effect Size"', detail:'Re-analysis of data from 355,000 teenagers. Found effect of screen time on wellbeing is small — equivalent to wearing glasses. Preregistered methodology (researchers committed to their analysis before seeing results, preventing cherry-picking). Oxford Internet Institute.', weaknesses:'Re-analysis of existing data rather than new data collection. Critics argue they may have defined "screen time" too broadly.' },
+  { title:'LSE Study (2015) — "Mobiles and Academic Achievement"', detail:'Compared test scores in 91 schools before and after phone bans. Found 6.4% average improvement, 14.23% for students with SEN. Large sample, controlled comparison, policy-relevant. Conducted by economists, not psychologists.', weaknesses:'Now nearly 10 years old. Smartphones and social media have changed dramatically since 2015. Cannot control for all other variables that might differ between before/after.' },
+  { title:'Internal Facebook Research (leaked 2021)', detail:'Internal documents leaked by Frances Haugen showed Facebook's own research found Instagram worsened body image for 32% of teenage girls who already felt bad about their bodies. Haugen testified to the US Senate.', weaknesses:'Not peer-reviewed. Conducted by company with commercial interests in results. Methodology not publicly available. Selected by whistleblower, not randomly chosen.' },
+];
+
+let rqRatings = {};
+function buildRQContainer() {
+  const container = document.getElementById('rq-container');
+  if (!container) return;
+  container.innerHTML = '';
+  RQ_STUDIES.forEach((study, i) => {
+    const div = document.createElement('div');
+    div.className = 'rq-study';
+    div.innerHTML = `
+      <h4>${study.title}</h4>
+      <div class="rq-detail">${study.detail}</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-family:var(--ff-mono);">POTENTIAL WEAKNESSES: ${study.weaknesses}</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px;font-family:var(--ff-mono);">YOUR RELIABILITY RATING:</div>
+      <div class="rq-stars">${[1,2,3,4,5].map(n=>`<div class="rq-star" onclick="rqRate(${i},${n})" data-n="${n}">★</div>`).join('')}</div>
+      <textarea class="rq-reason" rows="2" placeholder="I gave this rating because..."></textarea>`;
+    container.appendChild(div);
+  });
+}
+
+function rqRate(studyIdx, rating) {
+  rqRatings[studyIdx] = rating;
+  const study = document.querySelectorAll('.rq-study')[studyIdx];
+  study.querySelectorAll('.rq-star').forEach((star, i) => {
+    star.classList.toggle('lit', i < rating);
+  });
+}
+
+// ── DESIGN ANALYSIS ──
+const DESIGN_FEATURES = [
+  { name:'♾️ Infinite Scroll', desc:'The feed never ends — there is no bottom of the page.' },
+  { name:'🔔 Red Notification Badge', desc:'A red dot appears on the app icon when something happens.' },
+  { name:'❤️ Public Like Counts', desc:'Everyone can see exactly how many likes a post has received.' },
+  { name:'👁️ Read Receipts', desc:'The sender can see when you have read their message.' },
+  { name:'▶️ Autoplay Videos', desc:'The next video starts automatically without you clicking anything.' },
+  { name:'📊 Follower Count', desc:'Your number of followers is displayed publicly on your profile.' },
+];
+
+function buildDesignAnalysis() {
+  const container = document.getElementById('design-analysis-container');
+  if (!container) return;
+  DESIGN_FEATURES.forEach(f => {
+    const div = document.createElement('div');
+    div.style.cssText = 'background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;';
+    div.innerHTML = `
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;">${f.name}</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">${f.desc}</div>
+      <div style="font-size:10px;font-family:var(--ff-mono);letter-spacing:1px;text-transform:uppercase;color:var(--blue);margin-bottom:5px;">Why was this designed this way?</div>
+      <textarea style="width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:7px;padding:8px 12px;font-family:var(--ff-body);font-size:13px;color:var(--text);resize:none;min-height:52px;" placeholder="This feature was designed to... It exploits our tendency to... The psychological mechanism is..."></textarea>`;
+    container.appendChild(div);
+  });
+}
+
+// ── COUNTRY CASES ──
+const COUNTRIES = [
+  { flag:'🇫🇷', country:'France', summary:'Nationwide school ban since 2018', detail:'France banned phones in primary and middle schools (up to age 15) in 2018. A 2023 review found broad compliance. The government proposed extending the ban in 2023 following a commission recommending no phones until age 13 and no social media until 18.', verdict:'mixed', vtext:'Evidence mixed — compliance good, impact on outcomes uncertain' },
+  { flag:'🇦🇺', country:'Australia', summary:'Under-16 social media ban (2024)', detail:'The Online Safety Amendment Act (November 2024) banned children under 16 from social media platforms. Fines of AU$50 million for platforms that fail to enforce. Not yet fully implemented at time of writing. Critics cite privacy concerns about age verification. Supporters argue it shifts responsibility to platforms.', verdict:'ban', vtext:'Most comprehensive ban globally — implementation pending' },
+  { flag:'🇸🇪', country:'Sweden', summary:'Government reverses pro-screen policies', detail:'Sweden pioneered using screens in education from early childhood. By 2023, mounting evidence of declining literacy and reading comprehension prompted the government to reverse course entirely. Education minister Lotta Edholm stated screens should be removed from pre-schools entirely. Sweden's case is a cautionary tale about implementing technology without evidence.', verdict:'ban', vtext:'Policy reversal after evidence of harm to literacy' },
+  { flag:'🇳🇱', country:'Netherlands', summary:'National school phone ban from 2024', detail:'The Netherlands introduced a national ban on phones in schools from January 2024. Exceptions made for medical needs and disability. Coalition of education minister, parents and schools agreed the ban was necessary for concentration and social interaction. Early data suggested improvement in classroom focus.', verdict:'mixed', vtext:'Early positive signs — full evaluation ongoing' },
+  { flag:'🇬🇧', country:'United Kingdom', summary:'Guidance requiring school phone policies (2024)', detail:'UK statutory guidance (2024) requires all schools in England to have a mobile phone policy, but leaves implementation to schools. Around 97% of secondary schools already had restrictions. Evidence from LSE (2015) study frequently cited. Government stopped short of mandating a complete ban.', verdict:'flex', vtext:'Flexible approach — policy required, method up to schools' },
+  { flag:'🇨🇳', country:'China', summary:'Comprehensive youth digital restrictions', detail:'China has introduced some of the most sweeping restrictions globally: minors under 18 face limits of 40 minutes of online gaming on weekdays (3 hours on weekends). Under-14s cannot use short video apps between 10pm–6am. State-controlled algorithm requirements. Critics note these restrictions are also useful for controlling information flow — the motivation is not purely wellbeing.', verdict:'ban', vtext:'Most restrictive globally — but motivated by more than wellbeing' },
+];
+
+function buildCountryGrid() {
+  const grid = document.getElementById('country-grid');
+  if (!grid) return;
+  COUNTRIES.forEach((c, i) => {
+    const div = document.createElement('div');
+    div.className = 'country-card'; div.id = 'cc-'+i;
+    div.innerHTML = `
+      <div class="cc-flag">${c.flag}</div>
+      <div class="cc-country">${c.country}</div>
+      <div class="cc-summary">${c.summary}</div>
+      <button style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:var(--blue);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--ff-body);" onclick="openCC(${i})">Read more</button>
+      <div class="cc-detail" id="ccd-${i}">
+        ${c.detail}
+        <div class="cc-verdict cc-v-${c.verdict}" style="margin-top:8px;">${c.vtext}</div>
+      </div>`;
+    grid.appendChild(div);
+  });
+}
+
+function openCC(i) {
+  const el = document.getElementById('ccd-'+i);
+  el.classList.toggle('show');
+}
+
+// ── BOTH SIDES ACTIVITY ──
+const BOTH_SIDES_CLAIMS = [
+  { claim:'"Heavy social media use causes depression in teenage girls."', forText:'Multiple studies including Twenge et al. (2018) find strong associations. The timing of rising teen depression correlates with smartphone adoption. Facebook's own internal research supports this.', againstText:'Correlation is not causation. Przybylski & Orben found the effect size is tiny. Depression was rising before smartphones were widespread. Depressed people may seek out social media, not the other way around (reverse causation).' },
+  { claim:'"Banning phones in schools improves academic performance."', forText:'The LSE 2015 study found a 6.4% improvement. The effect was strongest for the most disadvantaged students. Multiple schools report improvements in focus and behaviour. Netherlands early data is positive.', againstText:'The LSE study is nearly 10 years old. Technology has changed fundamentally since 2015. Some studies show no significant effect. Digital literacy skills may be harmed by blanket bans.' },
+  { claim:'"Social media is more harmful than previous youth technologies."', forText:'Unlike TV or video games, social media involves real-time social comparison, active social reward/punishment, variable reward engineering, and 24/7 access with no natural stopping point.', againstText:'Every generation has a "corrupting technology" — novels, radio, TV, video games. None caused the predicted catastrophes. Today's teens are also more aware and more able to discuss mental health than previous generations.' },
+];
+
+function buildBothSidesActivity() {
+  const container = document.getElementById('both-sides-container');
+  if (!container) return;
+  BOTH_SIDES_CLAIMS.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:14px;';
+    div.innerHTML = `
+      <div style="font-family:var(--ff-display);font-style:italic;font-size:16px;color:var(--text);margin-bottom:14px;padding:12px;background:rgba(255,255,255,0.03);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;">${item.claim}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+        <div style="padding:12px;background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.2);border-radius:8px;">
+          <div style="font-size:10px;font-family:var(--ff-mono);letter-spacing:1px;text-transform:uppercase;color:var(--green);margin-bottom:6px;">SUPPORTS THIS CLAIM</div>
+          <div style="font-size:12px;color:#a8c0e0;line-height:1.6;">${item.forText}</div>
+        </div>
+        <div style="padding:12px;background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.2);border-radius:8px;">
+          <div style="font-size:10px;font-family:var(--ff-mono);letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:6px;">CHALLENGES THIS CLAIM</div>
+          <div style="font-size:12px;color:#a8c0e0;line-height:1.6;">${item.againstText}</div>
+        </div>
+      </div>
+      <div style="font-size:10px;font-family:var(--ff-mono);letter-spacing:1px;text-transform:uppercase;color:var(--blue);margin-bottom:6px;">YOUR CONCLUSION — which evidence is stronger, and why?</div>
+      <textarea style="width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:7px;padding:9px 12px;font-family:var(--ff-body);font-size:13px;color:var(--text);resize:none;min-height:52px;" placeholder="Looking at both sides, I think... because..."></textarea>`;
+    container.appendChild(div);
+  });
+}
+
+// ── DATE ──
+function setDate() {
+  const el = document.getElementById('pb-date');
+  if (el) el.textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  buildStatGrid('stat-grid-l1', STATS_L1);
+  buildStatGrid('stat-grid-l3', STATS_L3);
+  buildRQContainer();
+  buildDesignAnalysis();
+  buildCountryGrid();
+  buildBothSidesActivity();
+  setDate();
+  getTab('l1').classList.add('visited');
+});
+</script>
+</body>
+</html>
