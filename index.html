@@ -111,6 +111,114 @@ body {
   background: var(--accent);
 }
 
+/* ── ORACY ── */
+.oracy {
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  padding: 0 2rem;
+}
+.oracy-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.oracy-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f59e0b, #ef4444, #8b5cf6, #3b82f6);
+}
+.oracy-card h2 {
+  font-family: 'Newsreader', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--accent-light);
+}
+.oracy-card .oracy-lead {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+.oracy-strands {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 600px) {
+  .oracy-strands { grid-template-columns: 1fr; }
+  .oracy-card { padding: 1.5rem; }
+}
+.strand {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+.strand-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.3rem;
+}
+.strand-desc {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.strand--physical .strand-name { color: #f59e0b; }
+.strand--linguistic .strand-name { color: #ef4444; }
+.strand--cognitive .strand-name { color: #8b5cf6; }
+.strand--social .strand-name { color: #3b82f6; }
+.oracy-card .oracy-fit {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+.oracy-card .oracy-examples {
+  list-style: none;
+  margin: 0;
+}
+.oracy-card .oracy-examples li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.oracy-card .oracy-examples li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+.oracy-card .oracy-source {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.oracy-card .oracy-source a {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+.oracy-card .oracy-source a:hover {
+  text-decoration: underline;
+}
+
 /* ── GRID ── */
 .grid-section {
   max-width: 960px;
@@ -251,6 +359,47 @@ footer {
       <li>Cross-curricular thinking &mdash; connecting science, maths, language, and ethics</li>
       <li>Independent voice &mdash; forming and defending their own position</li>
     </ul>
+  </div>
+</section>
+
+<!-- ── ORACY ── -->
+<section class="oracy">
+  <div class="oracy-card">
+    <h2>A Natural Home for Oracy</h2>
+    <p class="oracy-lead">
+      Voice 21 defines oracy as learning <strong>to talk and through talk</strong> &mdash; articulating ideas, developing understanding, and engaging with others through planned, structured spoken language. Research by the Education Endowment Foundation shows that oral language interventions deliver an average of <strong>six months&rsquo; additional progress per year</strong>, with the greatest gains for disadvantaged students.
+    </p>
+
+    <div class="oracy-strands">
+      <div class="strand strand--physical">
+        <div class="strand-name">Physical</div>
+        <div class="strand-desc">Voice projection, pace, gesture, eye contact &mdash; how students use their body and voice to communicate with clarity and confidence.</div>
+      </div>
+      <div class="strand strand--linguistic">
+        <div class="strand-name">Linguistic</div>
+        <div class="strand-desc">Vocabulary choice, register, rhetorical techniques &mdash; selecting language deliberately to suit purpose and audience.</div>
+      </div>
+      <div class="strand strand--cognitive">
+        <div class="strand-name">Cognitive</div>
+        <div class="strand-desc">Reasoning, evidence selection, self-correction &mdash; structuring and developing thinking through talk.</div>
+      </div>
+      <div class="strand strand--social">
+        <div class="strand-name">Social &amp; Emotional</div>
+        <div class="strand-desc">Active listening, turn-taking, respectful challenge &mdash; the skills that make dialogue productive rather than performative.</div>
+      </div>
+    </div>
+
+    <p class="oracy-fit">
+      These enrichment units are a <strong>strategic opportunity to embed oracy</strong> across the curriculum. Every unit already involves debate, discussion, evidence evaluation, and a final piece of student work &mdash; activities that naturally exercise all four strands of the Voice 21 Oracy Framework. With minimal adaptation, each unit could scaffold structured talk explicitly:
+    </p>
+    <ul class="oracy-examples">
+      <li><strong>Climate &amp; Phones</strong> &mdash; structured debates and Socratic seminars where students must justify positions with evidence</li>
+      <li><strong>Fake News</strong> &mdash; source-evaluation talk tasks and group deliberation on what counts as trustworthy</li>
+      <li><strong>English</strong> &mdash; rhetorical speeches, exploratory talk about connotation, and peer feedback on persuasive writing</li>
+      <li><strong>Maths</strong> &mdash; collaborative reasoning about probability puzzles and ethical discussion on algorithmic bias</li>
+      <li><strong>Weird Science</strong> &mdash; presentation skills, explaining counterintuitive facts to an audience, and defending surprising claims</li>
+    </ul>
+    <p class="oracy-source">Framework and research via <a href="https://voice21.org/" target="_blank" rel="noopener">Voice 21</a></p>
   </div>
 </section>
 
